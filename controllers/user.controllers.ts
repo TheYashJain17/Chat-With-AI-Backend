@@ -31,7 +31,23 @@ const _jwtToken = async(user: User): Promise<string | void> => {
 
 }
 
-const registerUser = async(req: Request, res: Response): Promise<void> => {
+export const healthRoute = async(req: Request, res: Response): Promise<void> => {
+
+    try {
+        
+        successResponse(req, res, 200, "Working Successfully" )
+
+    } catch (error) {
+
+        console.log(error);
+
+        errorResponse(req, res, 500, "Internal Server Error");
+        
+    }
+
+}
+
+export const registerUser = async(req: Request, res: Response): Promise<void> => {
 
     try {
 
@@ -72,7 +88,7 @@ const registerUser = async(req: Request, res: Response): Promise<void> => {
 
         console.log("The registration token is", token);
 
-        successResponse(req, res, 201, user as unknown as []);
+        successResponse(req, res, 201, user);
 
 
         
