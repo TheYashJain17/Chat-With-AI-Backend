@@ -30,11 +30,24 @@ export namespace $Enums {
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
+
+export const UserPlan: {
+  FREE: 'FREE',
+  PRO: 'PRO',
+  ENTERPRISE: 'ENTERPRISE'
+};
+
+export type UserPlan = (typeof UserPlan)[keyof typeof UserPlan]
+
 }
 
 export type UserRole = $Enums.UserRole
 
 export const UserRole: typeof $Enums.UserRole
+
+export type UserPlan = $Enums.UserPlan
+
+export const UserPlan: typeof $Enums.UserPlan
 
 /**
  * ##  Prisma Client ʲˢ
@@ -901,11 +914,13 @@ export namespace Prisma {
   export type UserAvgAggregateOutputType = {
     id: number | null
     uploadCount: number | null
+    uploadLimit: number | null
   }
 
   export type UserSumAggregateOutputType = {
     id: number | null
     uploadCount: number | null
+    uploadLimit: number | null
   }
 
   export type UserMinAggregateOutputType = {
@@ -914,6 +929,8 @@ export namespace Prisma {
     userName: string | null
     role: $Enums.UserRole | null
     uploadCount: number | null
+    uploadLimit: number | null
+    plan: $Enums.UserPlan | null
     password: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -925,6 +942,8 @@ export namespace Prisma {
     userName: string | null
     role: $Enums.UserRole | null
     uploadCount: number | null
+    uploadLimit: number | null
+    plan: $Enums.UserPlan | null
     password: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -936,6 +955,8 @@ export namespace Prisma {
     userName: number
     role: number
     uploadCount: number
+    uploadLimit: number
+    plan: number
     password: number
     createdAt: number
     updatedAt: number
@@ -946,11 +967,13 @@ export namespace Prisma {
   export type UserAvgAggregateInputType = {
     id?: true
     uploadCount?: true
+    uploadLimit?: true
   }
 
   export type UserSumAggregateInputType = {
     id?: true
     uploadCount?: true
+    uploadLimit?: true
   }
 
   export type UserMinAggregateInputType = {
@@ -959,6 +982,8 @@ export namespace Prisma {
     userName?: true
     role?: true
     uploadCount?: true
+    uploadLimit?: true
+    plan?: true
     password?: true
     createdAt?: true
     updatedAt?: true
@@ -970,6 +995,8 @@ export namespace Prisma {
     userName?: true
     role?: true
     uploadCount?: true
+    uploadLimit?: true
+    plan?: true
     password?: true
     createdAt?: true
     updatedAt?: true
@@ -981,6 +1008,8 @@ export namespace Prisma {
     userName?: true
     role?: true
     uploadCount?: true
+    uploadLimit?: true
+    plan?: true
     password?: true
     createdAt?: true
     updatedAt?: true
@@ -1079,6 +1108,8 @@ export namespace Prisma {
     userName: string
     role: $Enums.UserRole
     uploadCount: number
+    uploadLimit: number
+    plan: $Enums.UserPlan
     password: string
     createdAt: Date
     updatedAt: Date
@@ -1109,6 +1140,8 @@ export namespace Prisma {
     userName?: boolean
     role?: boolean
     uploadCount?: boolean
+    uploadLimit?: boolean
+    plan?: boolean
     password?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -1120,6 +1153,8 @@ export namespace Prisma {
     userName?: boolean
     role?: boolean
     uploadCount?: boolean
+    uploadLimit?: boolean
+    plan?: boolean
     password?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -1131,6 +1166,8 @@ export namespace Prisma {
     userName?: boolean
     role?: boolean
     uploadCount?: boolean
+    uploadLimit?: boolean
+    plan?: boolean
     password?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -1142,12 +1179,14 @@ export namespace Prisma {
     userName?: boolean
     role?: boolean
     uploadCount?: boolean
+    uploadLimit?: boolean
+    plan?: boolean
     password?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emailAddress" | "userName" | "role" | "uploadCount" | "password" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emailAddress" | "userName" | "role" | "uploadCount" | "uploadLimit" | "plan" | "password" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
@@ -1158,6 +1197,8 @@ export namespace Prisma {
       userName: string
       role: $Enums.UserRole
       uploadCount: number
+      uploadLimit: number
+      plan: $Enums.UserPlan
       password: string
       createdAt: Date
       updatedAt: Date
@@ -1589,6 +1630,8 @@ export namespace Prisma {
     readonly userName: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'UserRole'>
     readonly uploadCount: FieldRef<"User", 'Int'>
+    readonly uploadLimit: FieldRef<"User", 'Int'>
+    readonly plan: FieldRef<"User", 'UserPlan'>
     readonly password: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
@@ -1978,6 +2021,8 @@ export namespace Prisma {
     userName: 'userName',
     role: 'role',
     uploadCount: 'uploadCount',
+    uploadLimit: 'uploadLimit',
+    plan: 'plan',
     password: 'password',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -2050,6 +2095,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'UserPlan'
+   */
+  export type EnumUserPlanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserPlan'>
+    
+
+
+  /**
+   * Reference to a field of type 'UserPlan[]'
+   */
+  export type ListEnumUserPlanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserPlan[]'>
+    
+
+
+  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -2089,6 +2148,8 @@ export namespace Prisma {
     userName?: StringFilter<"User"> | string
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
     uploadCount?: IntFilter<"User"> | number
+    uploadLimit?: IntFilter<"User"> | number
+    plan?: EnumUserPlanFilter<"User"> | $Enums.UserPlan
     password?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -2100,6 +2161,8 @@ export namespace Prisma {
     userName?: SortOrder
     role?: SortOrder
     uploadCount?: SortOrder
+    uploadLimit?: SortOrder
+    plan?: SortOrder
     password?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -2114,6 +2177,8 @@ export namespace Prisma {
     id?: IntFilter<"User"> | number
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
     uploadCount?: IntFilter<"User"> | number
+    uploadLimit?: IntFilter<"User"> | number
+    plan?: EnumUserPlanFilter<"User"> | $Enums.UserPlan
     password?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -2125,6 +2190,8 @@ export namespace Prisma {
     userName?: SortOrder
     role?: SortOrder
     uploadCount?: SortOrder
+    uploadLimit?: SortOrder
+    plan?: SortOrder
     password?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -2144,6 +2211,8 @@ export namespace Prisma {
     userName?: StringWithAggregatesFilter<"User"> | string
     role?: EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
     uploadCount?: IntWithAggregatesFilter<"User"> | number
+    uploadLimit?: IntWithAggregatesFilter<"User"> | number
+    plan?: EnumUserPlanWithAggregatesFilter<"User"> | $Enums.UserPlan
     password?: StringWithAggregatesFilter<"User"> | string
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -2155,6 +2224,8 @@ export namespace Prisma {
     userName: string
     role?: $Enums.UserRole
     uploadCount: number
+    uploadLimit: number
+    plan?: $Enums.UserPlan
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -2166,6 +2237,8 @@ export namespace Prisma {
     userName: string
     role?: $Enums.UserRole
     uploadCount: number
+    uploadLimit: number
+    plan?: $Enums.UserPlan
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -2177,6 +2250,8 @@ export namespace Prisma {
     userName?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     uploadCount?: IntFieldUpdateOperationsInput | number
+    uploadLimit?: IntFieldUpdateOperationsInput | number
+    plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
     password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -2188,6 +2263,8 @@ export namespace Prisma {
     userName?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     uploadCount?: IntFieldUpdateOperationsInput | number
+    uploadLimit?: IntFieldUpdateOperationsInput | number
+    plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
     password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -2199,6 +2276,8 @@ export namespace Prisma {
     userName: string
     role?: $Enums.UserRole
     uploadCount: number
+    uploadLimit: number
+    plan?: $Enums.UserPlan
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -2210,6 +2289,8 @@ export namespace Prisma {
     userName?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     uploadCount?: IntFieldUpdateOperationsInput | number
+    uploadLimit?: IntFieldUpdateOperationsInput | number
+    plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
     password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -2221,6 +2302,8 @@ export namespace Prisma {
     userName?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     uploadCount?: IntFieldUpdateOperationsInput | number
+    uploadLimit?: IntFieldUpdateOperationsInput | number
+    plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
     password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -2259,6 +2342,13 @@ export namespace Prisma {
     not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
   }
 
+  export type EnumUserPlanFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserPlan | EnumUserPlanFieldRefInput<$PrismaModel>
+    in?: $Enums.UserPlan[] | ListEnumUserPlanFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserPlan[] | ListEnumUserPlanFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserPlanFilter<$PrismaModel> | $Enums.UserPlan
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -2276,6 +2366,8 @@ export namespace Prisma {
     userName?: SortOrder
     role?: SortOrder
     uploadCount?: SortOrder
+    uploadLimit?: SortOrder
+    plan?: SortOrder
     password?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -2284,6 +2376,7 @@ export namespace Prisma {
   export type UserAvgOrderByAggregateInput = {
     id?: SortOrder
     uploadCount?: SortOrder
+    uploadLimit?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -2292,6 +2385,8 @@ export namespace Prisma {
     userName?: SortOrder
     role?: SortOrder
     uploadCount?: SortOrder
+    uploadLimit?: SortOrder
+    plan?: SortOrder
     password?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -2303,6 +2398,8 @@ export namespace Prisma {
     userName?: SortOrder
     role?: SortOrder
     uploadCount?: SortOrder
+    uploadLimit?: SortOrder
+    plan?: SortOrder
     password?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -2311,6 +2408,7 @@ export namespace Prisma {
   export type UserSumOrderByAggregateInput = {
     id?: SortOrder
     uploadCount?: SortOrder
+    uploadLimit?: SortOrder
   }
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -2357,6 +2455,16 @@ export namespace Prisma {
     _max?: NestedEnumUserRoleFilter<$PrismaModel>
   }
 
+  export type EnumUserPlanWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserPlan | EnumUserPlanFieldRefInput<$PrismaModel>
+    in?: $Enums.UserPlan[] | ListEnumUserPlanFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserPlan[] | ListEnumUserPlanFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserPlanWithAggregatesFilter<$PrismaModel> | $Enums.UserPlan
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumUserPlanFilter<$PrismaModel>
+    _max?: NestedEnumUserPlanFilter<$PrismaModel>
+  }
+
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -2385,6 +2493,10 @@ export namespace Prisma {
 
   export type EnumUserRoleFieldUpdateOperationsInput = {
     set?: $Enums.UserRole
+  }
+
+  export type EnumUserPlanFieldUpdateOperationsInput = {
+    set?: $Enums.UserPlan
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -2421,6 +2533,13 @@ export namespace Prisma {
     in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
     notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
     not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
+  }
+
+  export type NestedEnumUserPlanFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserPlan | EnumUserPlanFieldRefInput<$PrismaModel>
+    in?: $Enums.UserPlan[] | ListEnumUserPlanFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserPlan[] | ListEnumUserPlanFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserPlanFilter<$PrismaModel> | $Enums.UserPlan
   }
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
@@ -2486,6 +2605,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumUserRoleFilter<$PrismaModel>
     _max?: NestedEnumUserRoleFilter<$PrismaModel>
+  }
+
+  export type NestedEnumUserPlanWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserPlan | EnumUserPlanFieldRefInput<$PrismaModel>
+    in?: $Enums.UserPlan[] | ListEnumUserPlanFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserPlan[] | ListEnumUserPlanFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserPlanWithAggregatesFilter<$PrismaModel> | $Enums.UserPlan
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumUserPlanFilter<$PrismaModel>
+    _max?: NestedEnumUserPlanFilter<$PrismaModel>
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {

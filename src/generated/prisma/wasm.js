@@ -126,6 +126,8 @@ exports.Prisma.UserScalarFieldEnum = {
   userName: 'userName',
   role: 'role',
   uploadCount: 'uploadCount',
+  uploadLimit: 'uploadLimit',
+  plan: 'plan',
   password: 'password',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -143,6 +145,12 @@ exports.Prisma.QueryMode = {
 exports.UserRole = exports.$Enums.UserRole = {
   USER: 'USER',
   ADMIN: 'ADMIN'
+};
+
+exports.UserPlan = exports.$Enums.UserPlan = {
+  FREE: 'FREE',
+  PRO: 'PRO',
+  ENTERPRISE: 'ENTERPRISE'
 };
 
 exports.Prisma.ModelName = {
