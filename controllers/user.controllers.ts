@@ -8,6 +8,7 @@ import successResponse from "../src/utils/successResponse";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
+
 configDotenv();
 const prisma = new PrismaClient();
 
@@ -30,6 +31,7 @@ const _jwtToken = async(user: User): Promise<string | void> => {
     }
 
 }
+
 
 export const healthRoute = async(req: Request, res: Response): Promise<void> => {
 
@@ -101,3 +103,5 @@ export const registerUser = async(req: Request, res: Response): Promise<void> =>
     }
 
 }
+
+

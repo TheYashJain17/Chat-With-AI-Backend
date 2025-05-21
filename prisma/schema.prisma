@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
   output   = "../src/generated/prisma"
@@ -14,33 +8,37 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-
-model User{
-
-  id Int @default(autoincrement())
-  emailAddress String @unique
-  userName String @unique
-  role UserRole @default(USER)
-  uploadCount Int 
-  uploadLimit Int
-  plan UserPlan @default(FREE)
-  password String 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
+model User {
+  id           Int      @default(autoincrement())
+  emailAddress String   @unique
+  userName     String   @unique
+  role         UserRole @default(USER)
+  uploadCount  Int
+  password     String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  plan         UserPlan @default(FREE)
+  uploadLimit  Int
 }
 
-enum UserRole{
+model Otp {
+  id           Int      @id @default(autoincrement())
+  emailAddress String
+  otpHash      String
+  createdAt    DateTime @default(now())
+  expireAt     DateTime
+  used         Boolean  @default(false)
 
+  @@index([emailAddress])
+}
+
+enum UserRole {
   USER
   ADMIN
-
 }
 
-enum UserPlan{
-
+enum UserPlan {
   FREE
   PRO
   ENTERPRISE
-
 }

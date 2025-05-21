@@ -133,6 +133,15 @@ exports.Prisma.UserScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.OtpScalarFieldEnum = {
+  id: 'id',
+  emailAddress: 'emailAddress',
+  otpHash: 'otpHash',
+  createdAt: 'createdAt',
+  expireAt: 'expireAt',
+  used: 'used'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -154,7 +163,8 @@ exports.UserPlan = exports.$Enums.UserPlan = {
 };
 
 exports.Prisma.ModelName = {
-  User: 'User'
+  User: 'User',
+  Otp: 'Otp'
 };
 
 /**
