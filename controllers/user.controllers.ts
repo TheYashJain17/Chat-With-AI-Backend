@@ -3,13 +3,14 @@ import { PrismaClient, User } from "../src/generated/prisma";
 import { configDotenv } from "dotenv";
 
 
-import errorResponse from "../src/utils/errorResponse";
-import successResponse from "../src/utils/successResponse";
+import errorResponse from "../src/utils/utilities/errorResponse";
+import successResponse from "../src/utils/utilities/successResponse";
 
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import otpGenerator from "otp-generator";
 import cron from "node-cron";
+import { sendEmail } from "../src/utils/utilities/sendEmail";
 
 configDotenv();
 const prisma = new PrismaClient();
@@ -61,11 +62,11 @@ const _deleteOtps = async(): Promise<void> => {
 
 }
 
-const requestOtp = async(req: Request, res: Response): Promise<void> => {
+export const requestOtp = async(req: Request, res: Response): Promise<void> => {
 
     try {
 
-        const {emailAddress, } = req?.body;
+        const {emailAddress} = req?.body;
 
         if(!emailAddress){
 
@@ -86,6 +87,8 @@ const requestOtp = async(req: Request, res: Response): Promise<void> => {
             return;
 
         }
+
+        await sendEmail(emailAddress, generatedOtp);
 
         const createdOtp = await prisma?.otp?.create({
 
@@ -119,7 +122,7 @@ const requestOtp = async(req: Request, res: Response): Promise<void> => {
 
 }
 
-const verifyOtp = async(req: Request, res: Response): Promise<void> => {
+export const verifyOtp = async(req: Request, res: Response): Promise<void> => {
 
     try {
 
