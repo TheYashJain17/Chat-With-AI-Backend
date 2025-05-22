@@ -2,12 +2,14 @@ import {Request, Response} from "express";
 import { PrismaClient, User } from "../src/generated/prisma";
 import { configDotenv } from "dotenv";
 
+
 import errorResponse from "../src/utils/errorResponse";
 import successResponse from "../src/utils/successResponse";
 
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import otpGenerator from "otp-generator";
+import cron from "node-cron";
 
 configDotenv();
 const prisma = new PrismaClient();
@@ -24,6 +26,33 @@ const _jwtToken = async(user: User): Promise<string | void> => {
 
         return token;
         
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+const _deleteOtps = async(): Promise<void> => {
+
+    try {
+        
+        const deletedOtps = await prisma?.otp?.deleteMany({
+
+            where: {
+
+                OR:[
+
+                    {used: true},
+                    {expireAt: {lt: new Date()}}
+
+                ]
+            }
+        });
+
+        console.log(`${deletedOtps?.count} Otps has been deleted`);
+
     } catch (error) {
 
         console.log(error);
@@ -234,4 +263,12 @@ export const registerUser = async(req: Request, res: Response): Promise<void> =>
 
 }
 
+
+cron?.schedule("0 0 * * *", async() => {
+
+    await _deleteOtps();
+
+    console.log('Cron Job Done Successfully');
+
+});
 
