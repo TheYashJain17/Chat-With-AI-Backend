@@ -8,6 +8,9 @@ export const sendEmail = async (to: string, otp: string): Promise<void> => {
 
     const {EMAIL_ID, EMAIL_PASSWORD} = process.env;
 
+    console.log("The email id we are getting is", EMAIL_ID);
+    console.log("The password we are getting is", EMAIL_PASSWORD);
+
     try {
 
         const transporter = nodemailer?.createTransport({
