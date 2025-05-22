@@ -7,7 +7,7 @@ import successResponse from "../src/utils/successResponse";
 
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-
+import otpGenerator from "otp-generator";
 
 configDotenv();
 const prisma = new PrismaClient();
@@ -32,6 +32,136 @@ const _jwtToken = async(user: User): Promise<string | void> => {
 
 }
 
+const requestOtp = async(req: Request, res: Response): Promise<void> => {
+
+    try {
+
+        const {emailAddress, } = req?.body;
+
+        if(!emailAddress){
+
+            errorResponse(req, res, 400, "Please Provide Email Address");
+
+            return;
+
+        }
+
+        const generatedOtp = otpGenerator.generate(6, {digits: true, lowerCaseAlphabets: false, specialChars: false, upperCaseAlphabets: false});
+        console.log("The generated Otp is " , generatedOtp);
+
+        const otpHash = await bcrypt?.hash(generatedOtp, 12);
+
+        if(!otpHash){
+
+            errorResponse(req, res, 404, "Failed To Generate The OTP , Please Try Again");
+            return;
+
+        }
+
+        const createdOtp = await prisma?.otp?.create({
+
+            data: {
+
+                emailAddress: emailAddress,
+                otpHash: otpHash,
+                expireAt: new Date((Date.now() + (10 * 60 * 1000))),
+                
+            }   
+
+        });
+
+        if(!createdOtp){
+
+            errorResponse(req, res, 404 , "Failed To Send OTP, Please Try Again");
+
+        }
+
+        successResponse(req,res, 201, {otp: generatedOtp, sent: true});
+
+
+
+    } catch (error) {
+
+        console.log(error);
+
+        errorResponse(req, res, 500, "Internal Server Error")
+        
+    }
+
+}
+
+const verifyOtp = async(req: Request, res: Response): Promise<void> => {
+
+    try {
+
+        const {otp, emailAddress} = req?.body;
+
+        if(!otp || !emailAddress){
+
+            errorResponse(req,res, 400, "Please Provide OTP And Email Address");
+            return;
+
+        }
+
+        const requestedOtp = await prisma?.otp?.findFirst({
+
+            where: {
+
+                emailAddress: emailAddress,
+                used: false,
+                expireAt: {gt: new Date()}
+
+            },
+            orderBy: {
+
+                createdAt: "desc",
+
+            }
+
+        },
+    
+    );
+
+    if(!requestedOtp){
+
+        errorResponse(req, res, 404, "Invalid Or Expired OTP");
+        return;
+
+    }
+
+    const isOtpCorrect: boolean = await bcrypt.compare(otp, requestedOtp?.otpHash);
+
+    if(!isOtpCorrect){
+
+        errorResponse(req, res, 404, "Please Enter Correct OTP");
+        return;
+
+    };
+
+    await prisma?.otp?.update({
+
+        where: {id: requestedOtp?.id},
+        data: {
+
+            used: true,
+
+        }
+
+    })
+
+    successResponse(req, res, 200, {isOtpCorrect:isOtpCorrect})
+
+
+        
+    } catch (error) {
+
+        console.log(error);
+
+        errorResponse(req, res, 500, "Internal Server Error");
+        
+    }
+
+}
 
 export const healthRoute = async(req: Request, res: Response): Promise<void> => {
 
