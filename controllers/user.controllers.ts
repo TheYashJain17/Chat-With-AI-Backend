@@ -21,7 +21,7 @@ const _jwtToken = async(user: User): Promise<string | void> => {
 
         const token = jwt?.sign(user, process.env.JWT_SECRET_KEY as string, {
 
-            expiresIn: "1d"
+            expiresIn: "1d",
 
         })
 
@@ -227,7 +227,7 @@ export const registerUser = async(req: Request, res: Response): Promise<void> =>
 
         const hashedPassword = await bcrypt?.hash(password, 12);
 
-        const user: User = await prisma?.user?.create({
+        const user = await prisma?.user?.create({
 
             data: {
 
@@ -237,6 +237,14 @@ export const registerUser = async(req: Request, res: Response): Promise<void> =>
                 uploadCount: 0,
                 uploadLimit: 5,
                 
+            },
+            select: {
+
+                emailAddress: true,
+                userName: true,
+                uploadCount: true,
+                uploadLimit: true,
+                createdAt: true,
             }
 
         })
@@ -248,7 +256,7 @@ export const registerUser = async(req: Request, res: Response): Promise<void> =>
         }
 
 
-        const token = await _jwtToken(user);
+        const token = await _jwtToken(user as unknown as User);
 
         console.log("The registration token is", token);
 
@@ -256,6 +264,63 @@ export const registerUser = async(req: Request, res: Response): Promise<void> =>
 
 
         
+    } catch (error) {
+
+        console.log(error);
+
+        errorResponse(req, res, 500, "Internal Server Error");
+        
+    }
+
+}
+
+export const loginUser = async(req: Request, res: Response): Promise<void> => {
+
+    try {
+        
+        const {emailAddress, password} = req?.body;
+
+        if(!emailAddress || !password){
+
+            errorResponse(req, res, 400, "Please Provide All Credentials");
+            return;
+
+        }
+
+        const existingUser = await prisma?.user?.findUnique({
+
+            where: {
+
+                emailAddress: emailAddress,
+
+            }
+
+        })
+
+        if(!existingUser){
+
+            errorResponse(req, res, 404, "User Doesnt Exist");
+            return;
+
+        }
+
+        const userPassword = existingUser?.password;
+
+        const isPasswordSame = await bcrypt.compare(password, userPassword);
+
+        if(!isPasswordSame){
+
+            errorResponse(req, res, 401, "Incorrect Email Or Password");
+            return;
+
+        }
+
+        const loginToken = await _jwtToken(existingUser);
+
+        successResponse(req, res, 200, {isLoggedIn: true, loginToken});
+
+
+
     } catch (error) {
 
         console.log(error);
