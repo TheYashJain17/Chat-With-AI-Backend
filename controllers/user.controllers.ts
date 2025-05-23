@@ -1,5 +1,5 @@
 import {Request, Response} from "express";
-import { PrismaClient, User } from "../src/generated/prisma";
+import { PrismaClient, User, UserPlan } from "../src/generated/prisma";
 import { configDotenv } from "dotenv";
 
 
@@ -66,7 +66,7 @@ export const requestOtp = async(req: Request, res: Response): Promise<void> => {
 
     try {
 
-        const {emailAddress} = req?.body;
+        const {emailAddress}: {emailAddress: string} = req?.body;
 
         if(!emailAddress){
 
@@ -126,7 +126,7 @@ export const verifyOtp = async(req: Request, res: Response): Promise<void> => {
 
     try {
 
-        const {otp, emailAddress} = req?.body;
+        const {otp, emailAddress}: {otp: string, emailAddress: string} = req?.body;
 
         if(!otp || !emailAddress){
 
@@ -215,9 +215,9 @@ export const registerUser = async(req: Request, res: Response): Promise<void> =>
 
     try {
 
-        const {email, userName, password} = req?.body;
+        const {emailAddress, userName, password}: {emailAddress: string, userName: string, password: string } = req?.body;
 
-        if(!email || !userName || !password){
+        if(!emailAddress || !userName || !password){
 
             errorResponse(req, res, 400, "Please Provide All Data");
 
@@ -231,7 +231,7 @@ export const registerUser = async(req: Request, res: Response): Promise<void> =>
 
             data: {
 
-                emailAddress: email,
+                emailAddress: emailAddress,
                 userName: userName,
                 password: hashedPassword,
                 uploadCount: 0,
@@ -278,7 +278,7 @@ export const loginUser = async(req: Request, res: Response): Promise<void> => {
 
     try {
         
-        const {emailAddress, password} = req?.body;
+        const {emailAddress, password}: {emailAddress: string , password: string} = req?.body;
 
         if(!emailAddress || !password){
 
@@ -331,7 +331,75 @@ export const loginUser = async(req: Request, res: Response): Promise<void> => {
 
 }
 
+export const updateUserPlan = async(req: Request, res: Response): Promise<void> => {
 
+    try {
+        
+        const {emailAddress, plan}: {emailAddress: string, plan: UserPlan} = req.body;
+
+        if(!emailAddress || !plan){
+
+            errorResponse(req, res, 400, "Please Provide Email Address And Plan");
+            return;
+
+        }
+
+        const user = await prisma?.user?.findUnique({
+
+            where: {
+
+                emailAddress: emailAddress,
+
+            }
+
+        })
+
+        if(!user){
+
+            errorResponse(req, res, 404 , "User Doesnt Exist");
+            return;
+
+        }
+
+        let userUploadLimit = user.uploadLimit;
+
+        if(plan === UserPlan.PRO){
+
+            userUploadLimit = 30
+
+        }else if (plan === UserPlan.ENTERPRISE){
+
+            userUploadLimit = 50
+
+        }
+
+        await prisma?.user?.update({
+
+            where:{
+
+                emailAddress: emailAddress,
+
+            },
+            data: {
+
+                plan,
+                uploadLimit: userUploadLimit,
+
+            }
+
+        })
+
+        successResponse(req, res, 200, "User Plan Updated Successfully");
+
+    } catch (error) {
+
+        console.log(error);
+
+        errorResponse(req, res, 500, "Internal Server Error");
+        
+    }
+
+}
 
 
 cron?.schedule("0 0 * * *", async() => {
