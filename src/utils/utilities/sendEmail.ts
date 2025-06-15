@@ -4,7 +4,7 @@ import { configDotenv } from "dotenv";
 
 configDotenv();
 
-export const sendEmail = async (to: string, otp: string): Promise<void> => {
+export const sendEmail = async (to: string, otp: string): Promise<boolean | void> => {
 
     const {EMAIL_ID, EMAIL_PASSWORD} = process.env;
 
@@ -36,19 +36,31 @@ export const sendEmail = async (to: string, otp: string): Promise<void> => {
 
         }
 
-        transporter?.sendMail(mailOptions , function(error){
+        // transporter?.sendMail(mailOptions , function(error){
 
-            if(error){
+        //     if(error){
 
-                console.log(error);
+        //         console.log(error);
 
-            }else{
+        //     }else{
 
-                console.log("Email Sent Successfully");
+        //         console.log("Email Sent Successfully");
 
-            }
+        //     }
 
-        })
+        // })
+
+        const mailSent = await transporter?.sendMail(mailOptions);
+
+        if(mailSent?.rejected?.length === 0){
+
+            return true;
+
+        }else{
+
+            return false;
+
+        }
 
     } catch (error) {
 
