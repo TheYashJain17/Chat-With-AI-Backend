@@ -286,6 +286,113 @@ export const registerUser = async (req: Request, res: Response): Promise<void> =
 
 }
 
+export const checkIfRegisteredUser = async(req: Request, res: Response): Promise<void> => {
+
+    try {
+        
+        const {emailAddress} = req.params;
+
+        if(!emailAddress){
+
+            errorResponse(req,res,400,"Please Provide Email Address");
+            return;
+
+        }
+
+        const user = await prisma.user.findUnique({
+
+            where: {
+
+                emailAddress: emailAddress
+
+            }
+
+        })
+
+        if(!user?.emailAddress){
+
+            errorResponse(req,res,404,"This Email Is Not Registered");
+            return;
+
+        }
+
+        successResponse(req,res,200,{isEmailRegistered:true});
+
+    } catch (error) {
+
+        console.log(error);
+        errorResponse(req,res,500,"Internal Server Error");
+        
+    }
+
+}
+
+export const resetUserPassword = async(req:Request, res: Response): Promise<void> => {
+
+    try {
+
+        const {emailAddress, newPassword} = req.body;
+
+        if(!emailAddress || !newPassword){
+
+            errorResponse(req,res,400,"Please Provide All Details");
+            return;
+
+        }
+
+        const user = await prisma.user.findUnique({
+
+            where:{
+
+                emailAddress: emailAddress,
+
+            }
+
+        })
+
+
+        if(!user){
+
+            errorResponse(req,res,404,"User Doesnt exist");
+            return;
+
+        }
+
+        const updateUserPassword = await prisma.user.update({
+
+            where: {
+
+                emailAddress: emailAddress,
+
+            },
+            data: {
+
+
+                password: newPassword
+
+            }
+
+        })
+
+        if(!updateUserPassword){
+
+            errorResponse(req,res,400,"Failed To Update User Password");
+            return;
+
+        }
+
+        successResponse(req,res,200,updateUserPassword);
+        
+    } catch (error) {
+
+        console.log(error);
+
+        errorResponse(req,res,500,"Internal Server Error");
+        
+    }
+
+}
+
 export const loginUser = async (req: Request, res: Response): Promise<void> => {
 
     try {
