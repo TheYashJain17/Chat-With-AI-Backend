@@ -358,6 +358,8 @@ export const resetUserPassword = async(req:Request, res: Response): Promise<void
 
         }
 
+        const hashedPassword = await bcrypt?.hash(newPassword, 12)
+
         const updateUserPassword = await prisma.user.update({
 
             where: {
@@ -366,9 +368,14 @@ export const resetUserPassword = async(req:Request, res: Response): Promise<void
 
             },
             data: {
+                password: hashedPassword
+            },
+            select: {
 
-
-                password: newPassword
+                userName: true,
+                createdAt: true,
+                emailAddress: true,
+                role: true,
 
             }
 
