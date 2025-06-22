@@ -243,7 +243,7 @@ export const registerUser = async (req: Request, res: Response): Promise<void> =
 
             data: {
 
-                emailAddress: emailAddress,
+                emailAddress: emailAddress?.trim()?.toLowerCase(),
                 userName: userName,
                 password: hashedPassword,
                 uploadCount: 0,
@@ -292,6 +292,8 @@ export const checkIfRegisteredUser = async(req: Request, res: Response): Promise
         
         const {emailAddress} = req.params;
 
+        console.log("The email address i am getting in the backend is", emailAddress)
+
         if(!emailAddress){
 
             errorResponse(req,res,400,"Please Provide Email Address");
@@ -303,20 +305,30 @@ export const checkIfRegisteredUser = async(req: Request, res: Response): Promise
 
             where: {
 
-                emailAddress: emailAddress
+                emailAddress: emailAddress?.trim()?.toLowerCase(),
 
             }
 
         })
 
-        if(!user?.emailAddress){
+        console.log("The user i am getting is", !!user)
 
-            errorResponse(req,res,404,"This Email Is Not Registered");
-            return;
+        console.log("Is it reaching here in this line 314")
 
-        }
 
-        successResponse(req,res,200,{isEmailRegistered:true});
+            successResponse(req,res,200,{isEmailRegistered:!!user});
+            // return;
+
+        
+        // if(user?.emailAddress !== emailAddress){
+            
+        //     console.log("Is it reaching here in this line 318")
+
+        //     errorResponse(req,res,404,"This Email Is Not Registered");
+        //     return;
+
+        // }
+
 
     } catch (error) {
 
@@ -417,7 +429,7 @@ export const loginUser = async (req: Request, res: Response): Promise<void> => {
 
             where: {
 
-                emailAddress: emailAddress,
+                emailAddress: emailAddress?.trim()?.toLowerCase(),
 
             }
 

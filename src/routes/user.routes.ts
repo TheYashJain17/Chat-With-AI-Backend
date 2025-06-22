@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { healthRoute, loginUser, registerUser, requestOtp, resetUserPassword, updateUserPlan, verifyOtp } from "../../controllers/user.controllers";
+import { checkIfRegisteredUser, healthRoute, loginUser, registerUser, requestOtp, resetUserPassword, updateUserPlan, verifyOtp } from "../../controllers/user.controllers";
 import { authMiddleware } from "../middleware/middleware";
 
 const router = Router();
@@ -10,6 +10,7 @@ router?.route("/user/signup").post(registerUser)
 router?.route("/user/login").post(loginUser)
 router?.route("/user/request/otp").post(requestOtp)
 router?.route("/user/verify/otp").post(verifyOtp)
+router?.route("/user/verifyRegisteredUser/:emailAddress").get(checkIfRegisteredUser);
 router?.route("/user/resetPassword").post(resetUserPassword)
 
 router?.route("/user/updateplan").post(authMiddleware, updateUserPlan);
