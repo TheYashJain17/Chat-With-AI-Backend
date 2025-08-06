@@ -6,6 +6,7 @@ import fileRouter from "./routes/file.routes";
 import {serve} from "inngest/express";
 import { onFileUpload } from "./utils/inngest/inngestEvents/uploadToSupabase.event";
 import getInngestClient from "./utils/inngest/inngestClient/innngest.client";
+import { chunkFileData } from "./utils/inngest/inngestEvents/chunkAndUploadPdfData.event";
 
 
 const app = express();
@@ -22,7 +23,7 @@ app?.use("/api/v1/rag", fileRouter);
 app?.use("/api/inngest", serve({
 
     client: getInngestClient,
-    functions: [onFileUpload]
+    functions: [onFileUpload,chunkFileData]
 
 }));
 

@@ -20,6 +20,9 @@ import { StorageClient } from "@supabase/storage-js";
 import { Document } from "langchain/document";
 import getAIResponse from "../src/utils/utilities/generateAIClient";
 import getInngestClient from "../src/utils/inngest/inngestClient/innngest.client";
+import getAIEmbeddings from "../src/utils/utilities/getAIEmbeddings";
+import getQdrantClient from "../src/utils/utilities/getQdrantClient";
+import getTextSplitter from "../src/utils/utilities/getTextSplitter";
 
 config();
 
@@ -151,66 +154,83 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 
         successResponse(req, res, 200, "File Uploaded Successfully");
 
-        // let fileExentsion = path.extname(file.originalname).toLowerCase();
-        // console.log("file extension is", fileExentsion)
+        let fileExentsion = path.extname(file.originalname).toLowerCase();
+        console.log("file extension is", fileExentsion)
 
-        // const filePath = file.path;
+        const filePath = file.path;
 
-        // if (fileExentsion === ".pdf") {
+        if (fileExentsion === ".pdf") {
 
-        //     const docsLoader = new PDFLoader(filePath);
+            // const docsLoader = new PDFLoader(filePath);
 
-        //     const docs = await docsLoader.load();
+            // const docs = await docsLoader.load();
 
-        //     console.log("Files  are", docs[0]);
+            // console.log("Files  are", docs[0]);
 
-        //     // const  pageLength = docs.length;
+            // const  pageLength = docs.length;
 
-        //     const textSplitter = new CharacterTextSplitter({
-        //         chunkSize: 300,
-        //         chunkOverlap: 0,
-        //     });
+            // const textSplitter = new CharacterTextSplitter({
+            //     chunkSize: 300,
+            //     chunkOverlap: 0,
+            // });
 
-        //     const allDocs: Document[] = [];
+            // const textSplitter = getTextSplitter(300);
 
-        //     for (const doc of docs) {
+            // const allDocs: Document[] = [];
 
-        //         const texts = await textSplitter.splitText(doc.pageContent);
+            // for (const doc of docs) {
 
-        //         for (const text of texts) {
+            //     const texts = await (textSplitter as CharacterTextSplitter).splitText(doc.pageContent);
 
-        //             allDocs.push(new Document({ pageContent: text }));
+            //     for (const text of texts) {
 
-        //         }
+            //         allDocs.push(new Document({ pageContent: text }));
 
-        //     }
+            //     }
 
-        //     console.log("chunked data is", allDocs)
+            // }
 
-        //     embeddings = new GoogleGenerativeAIEmbeddings({
+            // console.log("chunked data is", allDocs)
 
-        //         model: "gemini-embedding-001",
-        //         apiKey: process.env.GEMINI_API_KEY,
+            // embeddings = new GoogleGenerativeAIEmbeddings({
 
-        //     })
+            //     model: "gemini-embedding-001",
+            //     apiKey: process.env.GEMINI_API_KEY,
 
-        //     console.log("the embeddings we are getting are", embeddings)
+            // })
 
-        //     const quadrantClient = new QdrantVectorStore(embeddings, {
+            // const embeddings = getAIEmbeddings();
 
-        //         url: "http://localhost:6333",
-        //         collectionName: "User Docs"
+            // console.log("the embeddings we are getting are", embeddings)
 
-        //     })
+            // const quadrantClient = new QdrantVectorStore(embeddings!, {
 
-        //     await quadrantClient.addDocuments(allDocs);
+            //     url: "http://localhost:6333",
+            //     collectionName: "User Docs"
 
-        //     console.log("The docs uploaded successfully");
+            // })
+            // const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
+
+            // await (quadrantClient as QdrantVectorStore).addDocuments(allDocs);
+
+            // console.log("The docs uploaded successfully");
+
+            await getInngestClient.send({
+
+                name: "file/chunkAndUploadPdfData",
+                data: {
+
+                    filePath,
+                    chunkSize: 300
+
+                }
+
+            })
 
 
-        // } else if (fileExentsion === ".jpeg" || fileExentsion === ".png") {
+        } else if (fileExentsion === ".jpeg" || fileExentsion === ".png") {
 
-        //     const imageDocLoader = await tesseract.recognize(file.path, "eng");
+            const imageDocLoader = await tesseract.recognize(file.path, "eng");
 
         //     console.log("image doc loader data", imageDocLoader.data.text);
 
@@ -221,11 +241,13 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 
         //     })
 
-        //     const texts = await textSplitter.splitText(imageDocLoader.data.text);
+        const textSplitter = getTextSplitter(300);
 
-        //     console.log("data getting from image", texts);
+            const texts = await (textSplitter as CharacterTextSplitter).splitText(imageDocLoader.data.text);
 
-        // }
+            console.log("data getting from image", texts);
+
+        }
 
 
 
