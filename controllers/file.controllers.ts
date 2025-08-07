@@ -1,30 +1,19 @@
-import { Request, Response } from "express";
 import { config } from "dotenv";
+import { Request, Response } from "express";
 
 import multer from "multer";
+import path from "path";
 import errorResponse from "../src/utils/utilities/errorResponse";
 import successResponse from "../src/utils/utilities/successResponse";
-import path from "path"
 
-import { PDFLoader } from "@langchain/community/document_loaders/fs/pdf";
-import { CharacterTextSplitter } from "@langchain/textsplitters";
 
 import { QdrantVectorStore } from "@langchain/qdrant";
+import getInngestClient from "../src/utils/inngest/inngestClient/innngest.client";
+import getAIResponse from "../src/utils/utilities/generateAIClient";
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
 
-import tesseract from "tesseract.js";
-import fs from "fs";
-
-import { StorageClient } from "@supabase/storage-js";
-
-import { Document } from "langchain/document";
-import getAIResponse from "../src/utils/utilities/generateAIClient";
-import getInngestClient from "../src/utils/inngest/inngestClient/innngest.client";
-import getAIEmbeddings from "../src/utils/utilities/getAIEmbeddings";
-import getQdrantClient from "../src/utils/utilities/getQdrantClient";
-import getTextSplitter from "../src/utils/utilities/getTextSplitter";
-
 config();
+
 
 let embeddings: GoogleGenerativeAIEmbeddings;
 
@@ -123,31 +112,18 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 
         }
 
-        // const storageClient = new StorageClient(process.env.SUPABASE_PROJECT_URL ?? "", {
-
-        //     apiKey: process.env.SUPABASE_API_KEY ?? "",
-        //     Authorization: `Bearer ${process.env.SUPABASE_API_KEY}`
-
-        // });
-
-        // const fileBody = fs.readFileSync(file.path)
-        // const { data, error } = await storageClient.from("userfiles").upload(file.path, fileBody)
-
-        // console.log("The bucket is", data);
-        // console.log("The error is", error);
-
-        const {ids} = await getInngestClient.send({
+        const { ids } = await getInngestClient.send({
 
             name: "file/uploadToSupabase",
-            data: {file}
+            data: { file }
 
         })
 
         console.log("The ids we are getting as response is", ids);
 
-        if(ids?.length <= 0){
+        if (ids?.length <= 0) {
 
-            errorResponse(req,res,400,"Failed To Upload File");
+            errorResponse(req, res, 400, "Failed To Upload File");
             return;
 
         }
@@ -160,60 +136,6 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
         const filePath = file.path;
 
         if (fileExentsion === ".pdf") {
-
-            // const docsLoader = new PDFLoader(filePath);
-
-            // const docs = await docsLoader.load();
-
-            // console.log("Files  are", docs[0]);
-
-            // const  pageLength = docs.length;
-
-            // const textSplitter = new CharacterTextSplitter({
-            //     chunkSize: 300,
-            //     chunkOverlap: 0,
-            // });
-
-            // const textSplitter = getTextSplitter(300);
-
-            // const allDocs: Document[] = [];
-
-            // for (const doc of docs) {
-
-            //     const texts = await (textSplitter as CharacterTextSplitter).splitText(doc.pageContent);
-
-            //     for (const text of texts) {
-
-            //         allDocs.push(new Document({ pageContent: text }));
-
-            //     }
-
-            // }
-
-            // console.log("chunked data is", allDocs)
-
-            // embeddings = new GoogleGenerativeAIEmbeddings({
-
-            //     model: "gemini-embedding-001",
-            //     apiKey: process.env.GEMINI_API_KEY,
-
-            // })
-
-            // const embeddings = getAIEmbeddings();
-
-            // console.log("the embeddings we are getting are", embeddings)
-
-            // const quadrantClient = new QdrantVectorStore(embeddings!, {
-
-            //     url: "http://localhost:6333",
-            //     collectionName: "User Docs"
-
-            // })
-            // const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
-
-            // await (quadrantClient as QdrantVectorStore).addDocuments(allDocs);
-
-            // console.log("The docs uploaded successfully");
 
             await getInngestClient.send({
 
@@ -230,26 +152,18 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 
         } else if (fileExentsion === ".jpeg" || fileExentsion === ".png") {
 
-            const imageDocLoader = await tesseract.recognize(file.path, "eng");
+            await getInngestClient.send({
 
-        //     console.log("image doc loader data", imageDocLoader.data.text);
+                name: "file/chunkAndUploadImageData",
+                data: {
 
-        //     const textSplitter = new CharacterTextSplitter({
+                    filePath
 
-        //         chunkSize: 300,
-        //         chunkOverlap: 0
+                }
 
-        //     })
-
-        const textSplitter = getTextSplitter(300);
-
-            const texts = await (textSplitter as CharacterTextSplitter).splitText(imageDocLoader.data.text);
-
-            console.log("data getting from image", texts);
+            })
 
         }
-
-
 
     } catch (error) {
 
@@ -259,89 +173,85 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 
 }
 
-// export const contentRetrieverFromUploadedFile = async (req: Request, res: Response): Promise<void> => {
+export const contentRetrieverFromUploadedFile = async (req: Request, res: Response): Promise<void> => {
 
-//     try {
+    try {
 
-//         const { userQuery } = req.query;
+        const { userQuery } = req.query;
 
-//         const query: string = userQuery?.toString()?.toLowerCase() as string;
-//         const keywords: string[] = ["summary", "summarisation", "summarization"]
+        const query: string = userQuery?.toString()?.toLowerCase() as string;
+        const keywords: string[] = ["summary", "summarisation", "summarization"]
 
-//         if (!userQuery) {
+        if (!userQuery) {
 
-//             errorResponse(req, res, 400, "Please Provide Your query");
-//             return;
+            errorResponse(req, res, 400, "Please Provide Your query");
+            return;
 
-//         }
+        }
 
-//         const quadrantClient = new QdrantVectorStore(embeddings, {
+        const quadrantClient = new QdrantVectorStore(embeddings!, {
 
-//             url: "http://localhost:6333",
-//             collectionName: "User Docs"
-
-
-//         })
-
-//         const allChunkedData = await _fetchAllChunkedData("User Docs", quadrantClient);
-
-//         if (!allChunkedData) {
-
-//             errorResponse(req, res, 404, "Information Doesnt Exist");
-//             return;
-
-//         }
-
-//         if (keywords.some(keyword => query.includes(keyword))) {
-
-//             const response: string = await _generateSummaryOfTheContent(allChunkedData as string[]) as string;
-
-//             console.log("the result we are getting from content retriever from file upload is", response);
-
-//             successResponse(req, res, 200, response);
-
-//             return;
+            url: "http://localhost:6333",
+            collectionName: "User Docs"
 
 
-//         } else {
+        })
 
-//             const retriever = quadrantClient.asRetriever({
+        const allChunkedData = await _fetchAllChunkedData("User Docs", quadrantClient);
 
-//                 k: 2,
+        if (!allChunkedData) {
 
-//             })
+            errorResponse(req, res, 404, "Information Doesnt Exist");
+            return;
 
+        }
 
-//             const result = await retriever.invoke(userQuery?.toString());
+        if (keywords.some(keyword => query.includes(keyword))) {
 
-//             if (!result) {
+            const response: string = await _generateSummaryOfTheContent(allChunkedData as string[]) as string;
 
-//                 errorResponse(req, res, 404, "There is no data to match with your query");
-//                 return;
+            console.log("the result we are getting from content retriever from file upload is", response);
 
-//             }
+            successResponse(req, res, 200, response);
 
-//             successResponse(req, res, 200, result);
-
-//             return;
-
-
-//         }
+            return;
 
 
+        } else {
+
+            const retriever = quadrantClient.asRetriever({
+
+                k: 2,
+
+            })
 
 
+            const result = await retriever.invoke(userQuery?.toString());
 
-//     } catch (error) {
+            if (!result) {
 
-//         console.log(error);
-//         errorResponse(req, res, 500, "Internal Server Error");
+                errorResponse(req, res, 404, "There is no data to match with your query");
+                return;
 
-//     }
+            }
 
-// }
+            successResponse(req, res, 200, result);
+
+            return;
+
+
+        }
 
 
 
 
-export const contentRetrieverFromUploadedFile = async (req: Request, res: Response): Promise<void> => {}
+
+    } catch (error) {
+
+        console.log(error);
+        errorResponse(req, res, 500, "Internal Server Error");
+
+    }
+
+}
+

@@ -8,7 +8,7 @@ import { QdrantVectorStore } from "@langchain/qdrant";
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
 import getAIEmbeddings from "../../utilities/getAIEmbeddings";
 
-export const chunkFileData = getInngestClient.createFunction(
+export const chunkAndUploadPdfData = getInngestClient.createFunction(
 
 
     { id: "chunk-and-upload-pdf-data" },
