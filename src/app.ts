@@ -8,6 +8,7 @@ import { onFileUpload } from "./utils/inngest/inngestEvents/uploadToSupabase.eve
 import getInngestClient from "./utils/inngest/inngestClient/innngest.client";
 import { chunkAndUploadPdfData} from "./utils/inngest/inngestEvents/chunkAndUploadPdfData.event";
 import { chunkAndUploadImageData } from "./utils/inngest/inngestEvents/chunkAndUploadImageData.event";
+import { fetchChunkedDataAndSummarize } from "./utils/inngest/inngestEvents/fetchChunkedDataAndSummarize.event";
 
 
 const app = express();
@@ -24,7 +25,7 @@ app?.use("/api/v1/rag", fileRouter);
 app?.use("/api/inngest", serve({
 
     client: getInngestClient,
-    functions: [onFileUpload,chunkAndUploadPdfData,chunkAndUploadImageData]
+    functions: [onFileUpload,chunkAndUploadPdfData,chunkAndUploadImageData,fetchChunkedDataAndSummarize]
 
 }));
 

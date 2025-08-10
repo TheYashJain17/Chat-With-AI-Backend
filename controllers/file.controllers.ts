@@ -11,11 +11,13 @@ import { QdrantVectorStore } from "@langchain/qdrant";
 import getInngestClient from "../src/utils/inngest/inngestClient/innngest.client";
 import getAIResponse from "../src/utils/utilities/generateAIClient";
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
+import getAIEmbeddings from "../src/utils/utilities/getAIEmbeddings";
+import getQdrantClient from "../src/utils/utilities/getQdrantClient";
 
 config();
 
 
-let embeddings: GoogleGenerativeAIEmbeddings;
+
 
 export const storage = multer.diskStorage({
 
@@ -189,15 +191,11 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
 
         }
 
-        const quadrantClient = new QdrantVectorStore(embeddings!, {
+        const embeddings = getAIEmbeddings();
 
-            url: "http://localhost:6333",
-            collectionName: "User Docs"
+        const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
 
-
-        })
-
-        const allChunkedData = await _fetchAllChunkedData("User Docs", quadrantClient);
+        const allChunkedData = await _fetchAllChunkedData("User Docs", quadrantClient as QdrantVectorStore);
 
         if (!allChunkedData) {
 
@@ -219,7 +217,7 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
 
         } else {
 
-            const retriever = quadrantClient.asRetriever({
+            const retriever = (quadrantClient as QdrantVectorStore).asRetriever({
 
                 k: 2,
 
