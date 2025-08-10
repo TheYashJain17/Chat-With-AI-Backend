@@ -213,30 +213,56 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
             // successResponse(req, res, 200, response);
 
             // return;
-            
 
+            await getInngestClient.send({
 
-        } else {
+                name: "file/fetchChunkedDataAndSummarize",
+                data: {
 
-            const retriever = (quadrantClient as QdrantVectorStore).asRetriever({
+                    req,
+                    res,
+                    quadrantClient,
 
-                k: 2,
+                }
 
             })
 
 
-            const result = await retriever.invoke(userQuery?.toString());
+        } else {
 
-            if (!result) {
+            // const retriever = (quadrantClient as QdrantVectorStore).asRetriever({
 
-                errorResponse(req, res, 404, "There is no data to match with your query");
-                return;
+            //     k: 2,
 
-            }
+            // })
 
-            successResponse(req, res, 200, result);
 
-            return;
+            // const result = await retriever.invoke(userQuery?.toString());
+
+            // if (!result) {
+
+            //     errorResponse(req, res, 404, "There is no data to match with your query");
+            //     return;
+
+            // }
+
+            // successResponse(req, res, 200, result);
+
+            // return;
+
+            await getInngestClient.send({
+
+                name: "file/fetchChunkedDataAndSend",
+                data: {
+
+                    userQuery,
+                    req,
+                    res,
+                    quadrantClient
+
+                }
+
+            })
 
 
         }
