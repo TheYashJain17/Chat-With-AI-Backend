@@ -79,16 +79,16 @@ export const fetchChunkedDataAndSummarize = getInngestClient.createFunction(
 
     async ({ event, step }) => {
 
-        const { userQuery, req, res } = event?.data;
+        const { req, res,quadrantClient } = event?.data;
 
         try {
 
             const allChunkedData =
                 await step.run("fetchAllChunkedData", async () => {
 
-                    const embeddings = getAIEmbeddings();
+                    // const embeddings = getAIEmbeddings();
 
-                    const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
+                    // const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
 
                     const allChunkedData = await _fetchAllChunkedData("User Docs", quadrantClient as QdrantVectorStore);
 

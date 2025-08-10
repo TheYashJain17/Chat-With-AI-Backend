@@ -195,24 +195,25 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
 
         const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
 
-        const allChunkedData = await _fetchAllChunkedData("User Docs", quadrantClient as QdrantVectorStore);
+        // const allChunkedData = await _fetchAllChunkedData("User Docs", quadrantClient as QdrantVectorStore);
 
-        if (!allChunkedData) {
+        // if (!allChunkedData) {
 
-            errorResponse(req, res, 404, "Information Doesnt Exist");
-            return;
+        //     errorResponse(req, res, 404, "Information Doesnt Exist");
+        //     return;
 
-        }
+        // }
 
         if (keywords.some(keyword => query.includes(keyword))) {
 
-            const response: string = await _generateSummaryOfTheContent(allChunkedData as string[]) as string;
+            // const response: string = await _generateSummaryOfTheContent(allChunkedData as string[]) as string;
 
-            console.log("the result we are getting from content retriever from file upload is", response);
+            // console.log("the result we are getting from content retriever from file upload is", response);
 
-            successResponse(req, res, 200, response);
+            // successResponse(req, res, 200, response);
 
-            return;
+            // return;
+            
 
 
         } else {
