@@ -13,6 +13,7 @@ import getAIResponse from "../src/utils/utilities/generateAIClient";
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
 import getAIEmbeddings from "../src/utils/utilities/getAIEmbeddings";
 import getQdrantClient from "../src/utils/utilities/getQdrantClient";
+import { GENERATE_SUMMARY } from "../src/utils/prompts/prompts";
 
 config();
 
@@ -85,7 +86,7 @@ const _generateSummaryOfTheContent = async (content: string[]): Promise<string |
 
         const parseContent = content.join(" ");
 
-        const response = await getAIResponse("You are a helpfull content anaylyzer , so i am providing you some content kindly generate a short and helpful summary with it", parseContent as string);
+        const response = await getAIResponse(GENERATE_SUMMARY, parseContent as string);
 
         console.log("The response getting in generate summary of the content is", response);
 
@@ -195,86 +196,55 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
 
         const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
 
-        // const allChunkedData = await _fetchAllChunkedData("User Docs", quadrantClient as QdrantVectorStore);
-
-        // if (!allChunkedData) {
-
-        //     errorResponse(req, res, 404, "Information Doesnt Exist");
-        //     return;
-
-        // }
 
         if (keywords.some(keyword => query.includes(keyword))) {
+            const allChunkedData = await _fetchAllChunkedData("User Docs", quadrantClient as QdrantVectorStore);
 
-            // const response: string = await _generateSummaryOfTheContent(allChunkedData as string[]) as string;
+            if (!allChunkedData) {
 
-            // console.log("the result we are getting from content retriever from file upload is", response);
+                errorResponse(req, res, 404, "Information Doesnt Exist");
+                return;
 
-            // successResponse(req, res, 200, response);
+            }
 
-            // return;
+            const response: string = await _generateSummaryOfTheContent(allChunkedData as string[]) as string;
 
-            await getInngestClient.send({
+            console.log("the result we are getting from content retriever from file upload is", response);
 
-                name: "file/fetchChunkedDataAndSummarize",
-                data: {
+            successResponse(req, res, 200, response);
 
-                    req,
-                    res,
-                    quadrantClient,
-
-                }
-
-            })
-
+            return;
 
         } else {
 
-            // const retriever = (quadrantClient as QdrantVectorStore).asRetriever({
+            const retriever = (quadrantClient as QdrantVectorStore).asRetriever({
 
-            //     k: 2,
-
-            // })
-
-
-            // const result = await retriever.invoke(userQuery?.toString());
-
-            // if (!result) {
-
-            //     errorResponse(req, res, 404, "There is no data to match with your query");
-            //     return;
-
-            // }
-
-            // successResponse(req, res, 200, result);
-
-            // return;
-
-            await getInngestClient.send({
-
-                name: "file/fetchChunkedDataAndSend",
-                data: {
-
-                    userQuery,
-                    req,
-                    res,
-                    quadrantClient
-
-                }
+                k: 2,
 
             })
+
+
+            const result = await retriever.invoke(userQuery?.toString());
+
+            if (!result) {
+
+                errorResponse(req, res, 404, "There is no data to match with your query");
+                return;
+
+            }
+
+            successResponse(req, res, 200, result);
+
+            return;
 
 
         }
 
 
-
-
-
     } catch (error) {
 
         console.log(error);
-        errorResponse(req, res, 500, "Internal Server Error");
+        errorResponse(req, res, 500, JSON.stringify(error));
 
     }
 

@@ -6,6 +6,8 @@ import errorResponse from "../../utilities/errorResponse";
 import successResponse from "../../utilities/successResponse";
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
 
+import { Request, Response } from "express";
+
 export const fetchChunkedDataAndSend = getInngestClient.createFunction(
 
     {id: "fetch-chunked-data-and-send"},
@@ -13,13 +15,13 @@ export const fetchChunkedDataAndSend = getInngestClient.createFunction(
 
     async({event}) => {
 
-        const {userQuery,req,res,quadrantClient} = event?.data;
+        const {userQuery}: {userQuery: string} = event?.data;
 
         try {
 
-            // const embeddings = getAIEmbeddings();
+            const embeddings = getAIEmbeddings();
 
-            // const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
+            const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
 
             const retriever = (quadrantClient as QdrantVectorStore).asRetriever({
 
@@ -32,14 +34,8 @@ export const fetchChunkedDataAndSend = getInngestClient.createFunction(
 
             if (!result) {
 
-                errorResponse(req, res, 404, "There is no data to match with your query");
-                return;
-
+                throw new Error("There is no data to match with your query");
             }
-
-            successResponse(req, res, 200, result);
-
-            return;
 
             
         } catch (error) {

@@ -6,6 +6,7 @@ import { QdrantVectorStore } from "@langchain/qdrant";
 import getAIResponse from "../../utilities/generateAIClient";
 import errorResponse from "../../utilities/errorResponse";
 import successResponse from "../../utilities/successResponse";
+import express,  { Request, Response } from "express";
 
 const _fetchAllChunkedData = async (collectionName: string, quadrantClient: QdrantVectorStore): Promise<string[] | void> => {
 
@@ -17,6 +18,8 @@ const _fetchAllChunkedData = async (collectionName: string, quadrantClient: Qdra
 
         while (true) {
 
+            // console.log("The client from qdrantClient is", quadrantClient?.client);
+
             const { points, next_page_offset } = await quadrantClient?.client?.scroll(collectionName, {
 
                 limit: 100,
@@ -26,7 +29,7 @@ const _fetchAllChunkedData = async (collectionName: string, quadrantClient: Qdra
 
             })
 
-            // console.log("The points we are getting are", points?.map((data)=> data?.payload?.content))
+            // console.log("The points we are getting are", points?.map((data)=> data?.payload?.content));
 
             // allDataPoints = allDataPoints.concat(points);
             allDataPoints.push(JSON.stringify(points?.map(data => data?.payload?.content)));
@@ -72,6 +75,7 @@ const _generateSummaryOfTheContent = async (content: string[]): Promise<string |
 
 }
 
+
 export const fetchChunkedDataAndSummarize = getInngestClient.createFunction(
 
     { id: "fetch-chunked-data-and-summarize" },
@@ -79,7 +83,14 @@ export const fetchChunkedDataAndSummarize = getInngestClient.createFunction(
 
     async ({ event, step }) => {
 
-        const { req, res,quadrantClient } = event?.data;
+        // const { req, res }: {req: Request, res: Response} = event?.data;
+
+        const embeddings = getAIEmbeddings();
+
+        const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
+
+            // console.log("The client from qdrantClient is from line 87", quadrantClient?.client);
+
 
         try {
 
@@ -94,8 +105,7 @@ export const fetchChunkedDataAndSummarize = getInngestClient.createFunction(
 
                     if (!allChunkedData) {
 
-                        errorResponse(req, res, 404, "Information Doesnt Exist");
-                        return;
+                        throw new Error("There is no chunked Data");
 
                     }
 
@@ -110,9 +120,6 @@ export const fetchChunkedDataAndSummarize = getInngestClient.createFunction(
 
                 console.log("the result we are getting from content retriever from file upload is", response);
 
-                successResponse(req, res, 200, response);
-
-                return;
             })
 
 
