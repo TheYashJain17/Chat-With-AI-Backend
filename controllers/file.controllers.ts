@@ -183,9 +183,8 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
         const { userQuery } = req.query;
 
         const query: string = userQuery?.toString()?.toLowerCase() as string;
-        const keywords: string[] = ["summary", "summarisation", "summarization"]
 
-        if (!userQuery) {
+        if (!query) {
 
             errorResponse(req, res, 400, "Please Provide Your query");
             return;
@@ -196,57 +195,67 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
 
         const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
 
+        const retriever = (quadrantClient as QdrantVectorStore).asRetriever({ k: 2 })
 
-        if (keywords.some(keyword => query.includes(keyword))) {
-            const allChunkedData = await _fetchAllChunkedData("User Docs", quadrantClient as QdrantVectorStore);
+        const result = await retriever.invoke(query?.toString());
 
-            if (!allChunkedData) {
+        if (!result) {
 
-                errorResponse(req, res, 404, "Information Doesnt Exist");
-                return;
-
-            }
-
-            const response: string = await _generateSummaryOfTheContent(allChunkedData as string[]) as string;
-
-            console.log("the result we are getting from content retriever from file upload is", response);
-
-            successResponse(req, res, 200, response);
-
+            errorResponse(req, res, 404, "There is no data to match with your query");
             return;
-
-        } else {
-
-            const retriever = (quadrantClient as QdrantVectorStore).asRetriever({
-
-                k: 2,
-
-            })
-
-
-            const result = await retriever.invoke(userQuery?.toString());
-
-            if (!result) {
-
-                errorResponse(req, res, 404, "There is no data to match with your query");
-                return;
-
-            }
-
-            successResponse(req, res, 200, result);
-
-            return;
-
 
         }
+
+        successResponse(req, res, 200, result);
+
+        return;
+
 
 
     } catch (error) {
 
         console.log(error);
-        errorResponse(req, res, 500, JSON.stringify(error));
+        errorResponse(req, res, 500, error ? JSON.stringify(error) : "Internal Server Error");
 
     }
 
 }
 
+export const getSummaryOfUploadedFile = async (req: Request, res: Response): Promise<void> => {
+
+    try {
+
+        const embeddings = getAIEmbeddings();
+        const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
+
+        const allChunkedData = await _fetchAllChunkedData("User Docs", quadrantClient as QdrantVectorStore);
+
+        if (!allChunkedData) {
+
+            errorResponse(req, res, 404, "Information Doesnt Exist");
+            return;
+
+        }
+
+        const response: string = await _generateSummaryOfTheContent(allChunkedData as string[]) as string;
+
+        if (!response) {
+
+            errorResponse(req, res, 404, "Failed To Genererate The Summary");
+            return;
+
+        }
+
+        successResponse(req, res, 200, response);
+
+        return;
+
+    } catch (error) {
+
+        console.log(error);
+
+        errorResponse(req, res, 500, error ? JSON.stringify(error) : "Internal Server Error");
+
+    }
+
+}
