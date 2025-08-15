@@ -206,7 +206,12 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
 
         }
 
-        successResponse(req, res, 200, result);
+        successResponse(req, res, 200, {
+            
+            role: "AI",
+            message: result,
+
+        });
 
         return;
 
@@ -246,7 +251,12 @@ export const getSummaryOfUploadedFile = async (req: Request, res: Response): Pro
 
         }
 
-        successResponse(req, res, 200, response);
+        successResponse(req, res, 200, {
+            
+            role: "AI",
+            message: response
+
+        });
 
         return;
 
