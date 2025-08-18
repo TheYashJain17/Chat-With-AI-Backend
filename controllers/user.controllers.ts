@@ -19,7 +19,7 @@ const _jwtToken = async (user: User): Promise<string | void> => {
 
     try {
 
-        const token = jwt?.sign(user, process.env.JWT_SECRET_KEY as string, {
+        const token = jwt?.sign({id: user?.id}, process.env.JWT_SECRET_KEY as string, {
 
             expiresIn: "1d",
 
@@ -165,10 +165,12 @@ export const verifyOtp = async (req: Request, res: Response): Promise<void> => {
         },
 
         );
+        
+        console.log("The requested OTP we are getting is", requestedOtp);
 
         if (!requestedOtp) {
 
-            errorResponse(req, res, 404, "Invalid Or Expired OTP");
+            errorResponse(req, res, 400, "Invalid Or Expired OTP");
             return;
 
         }
@@ -177,7 +179,7 @@ export const verifyOtp = async (req: Request, res: Response): Promise<void> => {
 
         if (!isOtpCorrect) {
 
-            errorResponse(req, res, 404, "Please Enter Correct OTP");
+            errorResponse(req, res, 400, "Please Enter Correct OTP");
             return;
 
         };
@@ -454,6 +456,8 @@ export const loginUser = async (req: Request, res: Response): Promise<void> => {
         }
 
         const loginToken = await _jwtToken(existingUser);
+
+        console.log("the login token we are getting is", loginToken)
 
         successResponse(req, res, 200, { isLoggedIn: true, loginToken });
 

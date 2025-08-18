@@ -35,7 +35,7 @@ export const chunkAndUploadPdfData = getInngestClient.createFunction(
 
                 const docs = await docsLoader.load();
 
-                console.log("Files  are", docs[0]);
+                // console.log("Files  are", docs[0]);
 
                 const textSplitter = getTextSplitter(chunkSize);
 
@@ -53,7 +53,7 @@ export const chunkAndUploadPdfData = getInngestClient.createFunction(
 
                 }
 
-                console.log("chunked data is", allDocs);
+                // console.log("chunked data is", allDocs);
                 return allDocs;
 
             });
@@ -62,7 +62,7 @@ export const chunkAndUploadPdfData = getInngestClient.createFunction(
 
                 const allDocs = chunkedData;
 
-                console.log("The chunked all docs data is",allDocs);
+                // console.log("The chunked all docs data is",allDocs);
 
                 const embeddings = getAIEmbeddings();
 

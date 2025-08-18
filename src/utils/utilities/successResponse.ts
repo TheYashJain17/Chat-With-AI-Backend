@@ -6,11 +6,7 @@ const successResponse = async(req: Request, res: Response, statusCode: number, d
 
         status: "success",
         success: true,
-        data: {
-
-            data,
-        
-        }
+        data
 
     })
 

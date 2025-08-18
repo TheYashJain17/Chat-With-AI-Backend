@@ -115,6 +115,11 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 
         }
 
+        const user = req.user?.id;
+
+        console.log("The user id i am getting from req.user.id is", user);
+
+
         const { ids } = await getInngestClient.send({
 
             name: "file/uploadToSupabase",

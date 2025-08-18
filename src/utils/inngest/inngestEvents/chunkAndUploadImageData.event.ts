@@ -51,7 +51,7 @@ export const chunkAndUploadImageData = getInngestClient.createFunction(
 
                 const allDocs = chunkedData;
 
-                console.log("The chunked all docs data is",allDocs);
+                // console.log("The chunked all docs data is",allDocs);
 
                 const embeddings = getAIEmbeddings();
 

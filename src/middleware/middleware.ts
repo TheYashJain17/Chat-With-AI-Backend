@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import jwt from "jsonwebtoken";
+import jwt, { JwtPayload } from "jsonwebtoken";
 
 import errorResponse from "../utils/utilities/errorResponse";
 
@@ -9,7 +9,11 @@ declare global{
 
         interface Request{
 
-            user?: string | jwt.JwtPayload,
+            user?:{
+
+                id?: string | jwt.JwtPayload,
+
+            } 
 
         }
 
@@ -41,7 +45,18 @@ export const authMiddleware = async(req: Request, res: Response, next: NextFunct
 
             }
 
-            req.user = decoded;
+            const {id} = decoded as JwtPayload;
+
+            // req.user = decoded;
+
+            if(!id){
+
+                errorResponse(req,res,403,"Invalid User");
+                return;
+
+            }
+
+            req.user = {id};
 
             next();
 
