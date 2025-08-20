@@ -17,7 +17,7 @@ export const chunkAndUploadImageData = getInngestClient.createFunction(
 
     async({event, step}) => {
 
-        const {filePath} = event.data;
+        const {filePath, userId} = event.data;
 
         try {
 
@@ -55,7 +55,7 @@ export const chunkAndUploadImageData = getInngestClient.createFunction(
 
                 const embeddings = getAIEmbeddings();
 
-                const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
+                const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings, userId);
 
                 await (quadrantClient as QdrantVectorStore).addDocuments(allDocs);
 

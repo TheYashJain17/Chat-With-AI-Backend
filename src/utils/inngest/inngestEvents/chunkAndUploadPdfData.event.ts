@@ -16,16 +16,18 @@ export const chunkAndUploadPdfData = getInngestClient.createFunction(
 
     async ({ event, step }) => {
 
-        const { filePath, chunkSize } = event.data;
+        const { filePath, chunkSize, userId } = event.data;
 
-        if(!filePath || !chunkSize){
+        if(!filePath || !chunkSize || !userId){
 
-            throw new Error("Please Provide All Required Data");
+            throw new Error("Please Provide FilePath, chunksize And userId");
 
         }
 
         console.log("filepath", filePath);
         console.log("chunk size", chunkSize);
+
+        console.log("The user id we are getting in chunkAndUploadPdfData is", userId);
 
         try {
 
@@ -66,7 +68,7 @@ export const chunkAndUploadPdfData = getInngestClient.createFunction(
 
                 const embeddings = getAIEmbeddings();
 
-                const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
+                const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings, userId);
 
                 await (quadrantClient as QdrantVectorStore).addDocuments(allDocs);
 

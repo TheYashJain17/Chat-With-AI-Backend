@@ -85,9 +85,11 @@ export const fetchChunkedDataAndSummarize = getInngestClient.createFunction(
 
         // const { req, res }: {req: Request, res: Response} = event?.data;
 
+        const {userId} = event.data;
+
         const embeddings = getAIEmbeddings();
 
-        const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
+        const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings, userId);
 
             // console.log("The client from qdrantClient is from line 87", quadrantClient?.client);
 
@@ -101,7 +103,7 @@ export const fetchChunkedDataAndSummarize = getInngestClient.createFunction(
 
                     // const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
 
-                    const allChunkedData = await _fetchAllChunkedData("User Docs", quadrantClient as QdrantVectorStore);
+                    const allChunkedData = await _fetchAllChunkedData(`User_${userId}_Docs`, quadrantClient as QdrantVectorStore);
 
                     if (!allChunkedData) {
 

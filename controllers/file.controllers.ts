@@ -115,15 +115,15 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 
         }
 
-        const user = req.user?.id;
+        const userId = req.user?.id;
 
-        console.log("The user id i am getting from req.user.id is", user);
+        console.log("The user id i am getting from req.user.id is", userId);
 
 
         const { ids } = await getInngestClient.send({
 
             name: "file/uploadToSupabase",
-            data: { file }
+            data: { file, userId }
 
         })
 
@@ -151,7 +151,8 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
                 data: {
 
                     filePath,
-                    chunkSize: 300
+                    chunkSize: 300,
+                    userId
 
                 }
 
@@ -165,7 +166,8 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
                 name: "file/chunkAndUploadImageData",
                 data: {
 
-                    filePath
+                    filePath,
+                    userId
 
                 }
 
@@ -196,9 +198,18 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
 
         }
 
+        const userId: string = req.user?.id as string;
+
+        if(!userId){
+
+            errorResponse(req,res,401,"Invalid User");
+            return;
+                
+        }
+
         const embeddings = getAIEmbeddings();
 
-        const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
+        const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings, userId);
 
         const retriever = (quadrantClient as QdrantVectorStore).asRetriever({ k: 2 })
 
@@ -235,10 +246,21 @@ export const getSummaryOfUploadedFile = async (req: Request, res: Response): Pro
 
     try {
 
-        const embeddings = getAIEmbeddings();
-        const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings);
+        const userId: string = req.user?.id as string;
 
-        const allChunkedData = await _fetchAllChunkedData("User Docs", quadrantClient as QdrantVectorStore);
+        if(!userId){
+
+            errorResponse(req,res,401,"Invalid User");
+            return;
+
+        }
+
+
+
+        const embeddings = getAIEmbeddings();
+        const quadrantClient = getQdrantClient(embeddings as GoogleGenerativeAIEmbeddings, userId);
+
+        const allChunkedData = await _fetchAllChunkedData(`User_${userId}_Docs`, quadrantClient as QdrantVectorStore);
 
         if (!allChunkedData) {
 

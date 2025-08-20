@@ -1,14 +1,14 @@
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
 import { QdrantVectorStore } from "@langchain/qdrant";
 
-const getQdrantClient = (embeddings: GoogleGenerativeAIEmbeddings): QdrantVectorStore | void => {
+const getQdrantClient = (embeddings: GoogleGenerativeAIEmbeddings, userId: string): QdrantVectorStore | void => {
 
     try {
 
         const quadrantClient = new QdrantVectorStore(embeddings, {
 
             url: "http://localhost:6333",
-            collectionName: "User Docs"
+            collectionName: `User_${userId}_Docs`
 
         });
 
