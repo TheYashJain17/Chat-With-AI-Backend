@@ -76,6 +76,8 @@ export const requestOtp = async (req: Request, res: Response): Promise<void> => 
 
         }
 
+        console.log("The email we are getting in request otp is", emailAddress);
+
         const generatedOtp = otpGenerator.generate(6, { digits: true, lowerCaseAlphabets: false, specialChars: false, upperCaseAlphabets: false });
         console.log("The generated Otp is ", generatedOtp);
 
@@ -539,6 +541,63 @@ export const updateUserPlan = async (req: Request, res: Response): Promise<void>
 
         errorResponse(req, res, 500, "Internal Server Error");
 
+    }
+
+}
+
+export const updateUploadCountAndFilePath = async(req: Request, res: Response): Promise<void> => {
+
+    try {
+        
+        const {userId, filePath} = req.query;
+
+        if(!userId || !filePath){
+
+            errorResponse(req,res,400, "Please Provide User Id And File Path");
+            return;
+
+        }
+
+        const updatedDoc = await prisma.user.update({
+
+            where: {
+
+                id: Number(userId),
+
+            },
+            data: {
+
+                uploadedDocs: {
+
+                    push: filePath as string,
+
+                },
+                uploadCount: {
+
+                    increment: 1
+
+                }
+
+            }
+
+        })
+
+        if(!updatedDoc){
+
+            errorResponse(req,res,404, "Failed To Add The Doc To User Profile");
+            return;
+
+        }
+
+        successResponse(req,res,200,updatedDoc);
+
+
+    } catch (error) {
+
+        console.log(error);
+
+        errorResponse(req,res, 500, "Internal Server Error");
+        
     }
 
 }

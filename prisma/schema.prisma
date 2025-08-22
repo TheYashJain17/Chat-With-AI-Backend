@@ -9,7 +9,7 @@ datasource db {
 }
 
 model User {
-  id           Int      @default(autoincrement())
+  id           Int     @id @default(autoincrement())
   emailAddress String   @unique
   userName     String   @unique
   role         UserRole @default(USER)
@@ -19,6 +19,9 @@ model User {
   updatedAt    DateTime @updatedAt
   plan         UserPlan @default(FREE)
   uploadLimit  Int
+  uploadedDocs String[]
+
+
 }
 
 model Otp {

@@ -43,7 +43,7 @@ export const onFileUpload = getInngestClient?.createFunction(
             // const {data,error} = await storageClient.listBuckets();
 
 
-            // console.log("The bucket is", data);
+            console.log("The bucket is", data);
             // console.log("The error is", error);
 
             return {data,error};
