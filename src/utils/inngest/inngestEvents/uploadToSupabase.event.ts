@@ -3,6 +3,7 @@ import getInngestClient from "../inngestClient/innngest.client";
 import fs from "fs";
 
 import { config } from "dotenv";
+import { _updateUploadCountAndFilePath } from "../../../../controllers/user.controllers";
 
 config();
 
@@ -15,13 +16,13 @@ export const onFileUpload = getInngestClient?.createFunction(
 
         try {
 
-            const {file} = event?.data;
+            const {file, userId} = event?.data;
 
             // console.log("The file we are getting is line 20 inngest event",file);
 
-            if(!file){
+            if(!file || !userId){
 
-                throw new Error("Please Provide File");
+                throw new Error("Please Provide File And User Id");
 
             }
             const storageClient = new StorageClient(process.env.SUPABASE_PROJECT_URL ?? "", {
@@ -41,6 +42,21 @@ export const onFileUpload = getInngestClient?.createFunction(
             const { data, error } = await storageClient.from("userfiles").upload(file.path, fileBody)
 
             // const {data,error} = await storageClient.listBuckets();
+
+            if(data){
+
+                const updatedUser = await _updateUploadCountAndFilePath(userId, data?.path);
+
+                if(!updatedUser){
+
+                    console.log("Failed to add the file");
+
+                }
+
+                console.log("File added successfully");
+
+            }
+
 
 
             console.log("The bucket is", data);

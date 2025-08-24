@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+import { json, Request, Response } from "express";
 import { PrismaClient, User, UserPlan } from "../src/generated/prisma";
 import { configDotenv } from "dotenv";
 
@@ -545,16 +545,14 @@ export const updateUserPlan = async (req: Request, res: Response): Promise<void>
 
 }
 
-export const updateUploadCountAndFilePath = async(req: Request, res: Response): Promise<void> => {
+export const _updateUploadCountAndFilePath = async(userId: string, filePath: string): Promise<User | void> => {
 
     try {
         
-        const {userId, filePath} = req.query;
 
         if(!userId || !filePath){
 
-            errorResponse(req,res,400, "Please Provide User Id And File Path");
-            return;
+            throw new Error("Please Provide User Id And File Path");
 
         }
 
@@ -584,19 +582,18 @@ export const updateUploadCountAndFilePath = async(req: Request, res: Response): 
 
         if(!updatedDoc){
 
-            errorResponse(req,res,404, "Failed To Add The Doc To User Profile");
-            return;
+            throw new Error("Failed To Add The Doc To User Profile");
 
         }
 
-        successResponse(req,res,200,updatedDoc);
+        return updatedDoc;
 
 
     } catch (error) {
 
         console.log(error);
 
-        errorResponse(req,res, 500, "Internal Server Error");
+        throw new Error(JSON.stringify(error));
         
     }
 
