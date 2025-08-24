@@ -35,6 +35,14 @@ model Otp {
   @@index([emailAddress])
 }
 
+model Chat{
+
+  id String @id
+  messages String[]
+  associatedFilePath String
+
+}
+
 enum UserRole {
   USER
   ADMIN
