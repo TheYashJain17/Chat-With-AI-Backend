@@ -130,8 +130,7 @@ exports.Prisma.UserScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   plan: 'plan',
-  uploadLimit: 'uploadLimit',
-  uploadedDocs: 'uploadedDocs'
+  uploadLimit: 'uploadLimit'
 };
 
 exports.Prisma.OtpScalarFieldEnum = {
@@ -141,6 +140,22 @@ exports.Prisma.OtpScalarFieldEnum = {
   createdAt: 'createdAt',
   expireAt: 'expireAt',
   used: 'used'
+};
+
+exports.Prisma.ChatScalarFieldEnum = {
+  id: 'id',
+  messages: 'messages',
+  chatSummary: 'chatSummary',
+  uploadedDocId: 'uploadedDocId',
+  userId: 'userId',
+  timestamp: 'timestamp'
+};
+
+exports.Prisma.UploadedDocScalarFieldEnum = {
+  id: 'id',
+  relatedFile: 'relatedFile',
+  timestamp: 'timestamp',
+  userId: 'userId'
 };
 
 exports.Prisma.SortOrder = {
@@ -165,7 +180,9 @@ exports.UserPlan = exports.$Enums.UserPlan = {
 
 exports.Prisma.ModelName = {
   User: 'User',
-  Otp: 'Otp'
+  Otp: 'Otp',
+  Chat: 'Chat',
+  UploadedDoc: 'UploadedDoc'
 };
 
 /**

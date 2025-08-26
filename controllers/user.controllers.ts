@@ -567,9 +567,14 @@ export const _updateUploadCountAndFilePath = async(userId: string, filePath: str
 
                 uploadedDocs: {
 
-                    push: filePath as string,
+                    create: {
+
+                        filePath
+
+                    }
 
                 },
+
                 uploadCount: {
 
                     increment: 1

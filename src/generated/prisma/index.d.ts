@@ -23,6 +23,16 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  * 
  */
 export type Otp = $Result.DefaultSelection<Prisma.$OtpPayload>
+/**
+ * Model Chat
+ * 
+ */
+export type Chat = $Result.DefaultSelection<Prisma.$ChatPayload>
+/**
+ * Model UploadedDoc
+ * 
+ */
+export type UploadedDoc = $Result.DefaultSelection<Prisma.$UploadedDocPayload>
 
 /**
  * Enums
@@ -191,6 +201,26 @@ export class PrismaClient<
     * ```
     */
   get otp(): Prisma.OtpDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.chat`: Exposes CRUD operations for the **Chat** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Chats
+    * const chats = await prisma.chat.findMany()
+    * ```
+    */
+  get chat(): Prisma.ChatDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.uploadedDoc`: Exposes CRUD operations for the **UploadedDoc** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UploadedDocs
+    * const uploadedDocs = await prisma.uploadedDoc.findMany()
+    * ```
+    */
+  get uploadedDoc(): Prisma.UploadedDocDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -632,7 +662,9 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
-    Otp: 'Otp'
+    Otp: 'Otp',
+    Chat: 'Chat',
+    UploadedDoc: 'UploadedDoc'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -651,7 +683,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "otp"
+      modelProps: "user" | "otp" | "chat" | "uploadedDoc"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -803,6 +835,154 @@ export namespace Prisma {
           }
         }
       }
+      Chat: {
+        payload: Prisma.$ChatPayload<ExtArgs>
+        fields: Prisma.ChatFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ChatFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ChatFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatPayload>
+          }
+          findFirst: {
+            args: Prisma.ChatFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ChatFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatPayload>
+          }
+          findMany: {
+            args: Prisma.ChatFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatPayload>[]
+          }
+          create: {
+            args: Prisma.ChatCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatPayload>
+          }
+          createMany: {
+            args: Prisma.ChatCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ChatCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatPayload>[]
+          }
+          delete: {
+            args: Prisma.ChatDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatPayload>
+          }
+          update: {
+            args: Prisma.ChatUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatPayload>
+          }
+          deleteMany: {
+            args: Prisma.ChatDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ChatUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ChatUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatPayload>[]
+          }
+          upsert: {
+            args: Prisma.ChatUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatPayload>
+          }
+          aggregate: {
+            args: Prisma.ChatAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateChat>
+          }
+          groupBy: {
+            args: Prisma.ChatGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ChatGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ChatCountArgs<ExtArgs>
+            result: $Utils.Optional<ChatCountAggregateOutputType> | number
+          }
+        }
+      }
+      UploadedDoc: {
+        payload: Prisma.$UploadedDocPayload<ExtArgs>
+        fields: Prisma.UploadedDocFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UploadedDocFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedDocPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UploadedDocFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedDocPayload>
+          }
+          findFirst: {
+            args: Prisma.UploadedDocFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedDocPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UploadedDocFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedDocPayload>
+          }
+          findMany: {
+            args: Prisma.UploadedDocFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedDocPayload>[]
+          }
+          create: {
+            args: Prisma.UploadedDocCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedDocPayload>
+          }
+          createMany: {
+            args: Prisma.UploadedDocCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UploadedDocCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedDocPayload>[]
+          }
+          delete: {
+            args: Prisma.UploadedDocDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedDocPayload>
+          }
+          update: {
+            args: Prisma.UploadedDocUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedDocPayload>
+          }
+          deleteMany: {
+            args: Prisma.UploadedDocDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UploadedDocUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.UploadedDocUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedDocPayload>[]
+          }
+          upsert: {
+            args: Prisma.UploadedDocUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedDocPayload>
+          }
+          aggregate: {
+            args: Prisma.UploadedDocAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUploadedDoc>
+          }
+          groupBy: {
+            args: Prisma.UploadedDocGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UploadedDocGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UploadedDocCountArgs<ExtArgs>
+            result: $Utils.Optional<UploadedDocCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -897,6 +1077,8 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     user?: UserOmit
     otp?: OtpOmit
+    chat?: ChatOmit
+    uploadedDoc?: UploadedDocOmit
   }
 
   /* Types for Logging */
@@ -972,6 +1154,45 @@ export namespace Prisma {
    */
 
 
+  /**
+   * Count Type UserCountOutputType
+   */
+
+  export type UserCountOutputType = {
+    allChats: number
+    allUploadedDocs: number
+  }
+
+  export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    allChats?: boolean | UserCountOutputTypeCountAllChatsArgs
+    allUploadedDocs?: boolean | UserCountOutputTypeCountAllUploadedDocsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCountOutputType
+     */
+    select?: UserCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAllChatsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChatWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAllUploadedDocsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UploadedDocWhereInput
+  }
+
 
   /**
    * Models
@@ -1038,7 +1259,6 @@ export namespace Prisma {
     updatedAt: number
     plan: number
     uploadLimit: number
-    uploadedDocs: number
     _all: number
   }
 
@@ -1092,7 +1312,6 @@ export namespace Prisma {
     updatedAt?: true
     plan?: true
     uploadLimit?: true
-    uploadedDocs?: true
     _all?: true
   }
 
@@ -1193,7 +1412,6 @@ export namespace Prisma {
     updatedAt: Date
     plan: $Enums.UserPlan
     uploadLimit: number
-    uploadedDocs: string[]
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -1226,7 +1444,9 @@ export namespace Prisma {
     updatedAt?: boolean
     plan?: boolean
     uploadLimit?: boolean
-    uploadedDocs?: boolean
+    allChats?: boolean | User$allChatsArgs<ExtArgs>
+    allUploadedDocs?: boolean | User$allUploadedDocsArgs<ExtArgs>
+    _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1240,7 +1460,6 @@ export namespace Prisma {
     updatedAt?: boolean
     plan?: boolean
     uploadLimit?: boolean
-    uploadedDocs?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1254,7 +1473,6 @@ export namespace Prisma {
     updatedAt?: boolean
     plan?: boolean
     uploadLimit?: boolean
-    uploadedDocs?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -1268,14 +1486,23 @@ export namespace Prisma {
     updatedAt?: boolean
     plan?: boolean
     uploadLimit?: boolean
-    uploadedDocs?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emailAddress" | "userName" | "role" | "uploadCount" | "password" | "createdAt" | "updatedAt" | "plan" | "uploadLimit" | "uploadedDocs", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emailAddress" | "userName" | "role" | "uploadCount" | "password" | "createdAt" | "updatedAt" | "plan" | "uploadLimit", ExtArgs["result"]["user"]>
+  export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    allChats?: boolean | User$allChatsArgs<ExtArgs>
+    allUploadedDocs?: boolean | User$allUploadedDocsArgs<ExtArgs>
+    _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type UserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
-    objects: {}
+    objects: {
+      allChats: Prisma.$ChatPayload<ExtArgs>[]
+      allUploadedDocs: Prisma.$UploadedDocPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: number
       emailAddress: string
@@ -1287,7 +1514,6 @@ export namespace Prisma {
       updatedAt: Date
       plan: $Enums.UserPlan
       uploadLimit: number
-      uploadedDocs: string[]
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -1682,6 +1908,8 @@ export namespace Prisma {
    */
   export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    allChats<T extends User$allChatsArgs<ExtArgs> = {}>(args?: Subset<T, User$allChatsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    allUploadedDocs<T extends User$allUploadedDocsArgs<ExtArgs> = {}>(args?: Subset<T, User$allUploadedDocsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UploadedDocPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1721,7 +1949,6 @@ export namespace Prisma {
     readonly updatedAt: FieldRef<"User", 'DateTime'>
     readonly plan: FieldRef<"User", 'UserPlan'>
     readonly uploadLimit: FieldRef<"User", 'Int'>
-    readonly uploadedDocs: FieldRef<"User", 'String[]'>
   }
     
 
@@ -1738,6 +1965,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
     /**
      * Filter, which User to fetch.
      */
@@ -1757,6 +1988,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * Filter, which User to fetch.
      */
     where: UserWhereUniqueInput
@@ -1774,6 +2009,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
     /**
      * Filter, which User to fetch.
      */
@@ -1823,6 +2062,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * Filter, which User to fetch.
      */
     where?: UserWhereInput
@@ -1871,6 +2114,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * Filter, which Users to fetch.
      */
     where?: UserWhereInput
@@ -1913,6 +2160,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
     /**
      * The data needed to create a User.
      */
@@ -1961,6 +2212,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
     /**
      * The data needed to update a User.
      */
@@ -2028,6 +2283,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * The filter to search for the User to update in case it exists.
      */
     where: UserWhereUniqueInput
@@ -2054,6 +2313,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * Filter which User to delete.
      */
     where: UserWhereUniqueInput
@@ -2074,6 +2337,54 @@ export namespace Prisma {
   }
 
   /**
+   * User.allChats
+   */
+  export type User$allChatsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatInclude<ExtArgs> | null
+    where?: ChatWhereInput
+    orderBy?: ChatOrderByWithRelationInput | ChatOrderByWithRelationInput[]
+    cursor?: ChatWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ChatScalarFieldEnum | ChatScalarFieldEnum[]
+  }
+
+  /**
+   * User.allUploadedDocs
+   */
+  export type User$allUploadedDocsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedDoc
+     */
+    select?: UploadedDocSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedDoc
+     */
+    omit?: UploadedDocOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UploadedDocInclude<ExtArgs> | null
+    where?: UploadedDocWhereInput
+    orderBy?: UploadedDocOrderByWithRelationInput | UploadedDocOrderByWithRelationInput[]
+    cursor?: UploadedDocWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UploadedDocScalarFieldEnum | UploadedDocScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2085,6 +2396,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
   }
 
 
@@ -3131,6 +3446,2229 @@ export namespace Prisma {
 
 
   /**
+   * Model Chat
+   */
+
+  export type AggregateChat = {
+    _count: ChatCountAggregateOutputType | null
+    _avg: ChatAvgAggregateOutputType | null
+    _sum: ChatSumAggregateOutputType | null
+    _min: ChatMinAggregateOutputType | null
+    _max: ChatMaxAggregateOutputType | null
+  }
+
+  export type ChatAvgAggregateOutputType = {
+    id: number | null
+    uploadedDocId: number | null
+    userId: number | null
+  }
+
+  export type ChatSumAggregateOutputType = {
+    id: number | null
+    uploadedDocId: number | null
+    userId: number | null
+  }
+
+  export type ChatMinAggregateOutputType = {
+    id: number | null
+    chatSummary: string | null
+    uploadedDocId: number | null
+    userId: number | null
+    timestamp: Date | null
+  }
+
+  export type ChatMaxAggregateOutputType = {
+    id: number | null
+    chatSummary: string | null
+    uploadedDocId: number | null
+    userId: number | null
+    timestamp: Date | null
+  }
+
+  export type ChatCountAggregateOutputType = {
+    id: number
+    messages: number
+    chatSummary: number
+    uploadedDocId: number
+    userId: number
+    timestamp: number
+    _all: number
+  }
+
+
+  export type ChatAvgAggregateInputType = {
+    id?: true
+    uploadedDocId?: true
+    userId?: true
+  }
+
+  export type ChatSumAggregateInputType = {
+    id?: true
+    uploadedDocId?: true
+    userId?: true
+  }
+
+  export type ChatMinAggregateInputType = {
+    id?: true
+    chatSummary?: true
+    uploadedDocId?: true
+    userId?: true
+    timestamp?: true
+  }
+
+  export type ChatMaxAggregateInputType = {
+    id?: true
+    chatSummary?: true
+    uploadedDocId?: true
+    userId?: true
+    timestamp?: true
+  }
+
+  export type ChatCountAggregateInputType = {
+    id?: true
+    messages?: true
+    chatSummary?: true
+    uploadedDocId?: true
+    userId?: true
+    timestamp?: true
+    _all?: true
+  }
+
+  export type ChatAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Chat to aggregate.
+     */
+    where?: ChatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Chats to fetch.
+     */
+    orderBy?: ChatOrderByWithRelationInput | ChatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ChatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Chats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Chats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Chats
+    **/
+    _count?: true | ChatCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ChatAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ChatSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ChatMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ChatMaxAggregateInputType
+  }
+
+  export type GetChatAggregateType<T extends ChatAggregateArgs> = {
+        [P in keyof T & keyof AggregateChat]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateChat[P]>
+      : GetScalarType<T[P], AggregateChat[P]>
+  }
+
+
+
+
+  export type ChatGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChatWhereInput
+    orderBy?: ChatOrderByWithAggregationInput | ChatOrderByWithAggregationInput[]
+    by: ChatScalarFieldEnum[] | ChatScalarFieldEnum
+    having?: ChatScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ChatCountAggregateInputType | true
+    _avg?: ChatAvgAggregateInputType
+    _sum?: ChatSumAggregateInputType
+    _min?: ChatMinAggregateInputType
+    _max?: ChatMaxAggregateInputType
+  }
+
+  export type ChatGroupByOutputType = {
+    id: number
+    messages: string[]
+    chatSummary: string
+    uploadedDocId: number
+    userId: number
+    timestamp: Date
+    _count: ChatCountAggregateOutputType | null
+    _avg: ChatAvgAggregateOutputType | null
+    _sum: ChatSumAggregateOutputType | null
+    _min: ChatMinAggregateOutputType | null
+    _max: ChatMaxAggregateOutputType | null
+  }
+
+  type GetChatGroupByPayload<T extends ChatGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ChatGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ChatGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ChatGroupByOutputType[P]>
+            : GetScalarType<T[P], ChatGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ChatSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    messages?: boolean
+    chatSummary?: boolean
+    uploadedDocId?: boolean
+    userId?: boolean
+    timestamp?: boolean
+    relatedDoc?: boolean | UploadedDocDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chat"]>
+
+  export type ChatSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    messages?: boolean
+    chatSummary?: boolean
+    uploadedDocId?: boolean
+    userId?: boolean
+    timestamp?: boolean
+    relatedDoc?: boolean | UploadedDocDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chat"]>
+
+  export type ChatSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    messages?: boolean
+    chatSummary?: boolean
+    uploadedDocId?: boolean
+    userId?: boolean
+    timestamp?: boolean
+    relatedDoc?: boolean | UploadedDocDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chat"]>
+
+  export type ChatSelectScalar = {
+    id?: boolean
+    messages?: boolean
+    chatSummary?: boolean
+    uploadedDocId?: boolean
+    userId?: boolean
+    timestamp?: boolean
+  }
+
+  export type ChatOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "messages" | "chatSummary" | "uploadedDocId" | "userId" | "timestamp", ExtArgs["result"]["chat"]>
+  export type ChatInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    relatedDoc?: boolean | UploadedDocDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ChatIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    relatedDoc?: boolean | UploadedDocDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ChatIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    relatedDoc?: boolean | UploadedDocDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ChatPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Chat"
+    objects: {
+      relatedDoc: Prisma.$UploadedDocPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      messages: string[]
+      chatSummary: string
+      uploadedDocId: number
+      userId: number
+      timestamp: Date
+    }, ExtArgs["result"]["chat"]>
+    composites: {}
+  }
+
+  type ChatGetPayload<S extends boolean | null | undefined | ChatDefaultArgs> = $Result.GetResult<Prisma.$ChatPayload, S>
+
+  type ChatCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ChatFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ChatCountAggregateInputType | true
+    }
+
+  export interface ChatDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Chat'], meta: { name: 'Chat' } }
+    /**
+     * Find zero or one Chat that matches the filter.
+     * @param {ChatFindUniqueArgs} args - Arguments to find a Chat
+     * @example
+     * // Get one Chat
+     * const chat = await prisma.chat.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ChatFindUniqueArgs>(args: SelectSubset<T, ChatFindUniqueArgs<ExtArgs>>): Prisma__ChatClient<$Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Chat that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ChatFindUniqueOrThrowArgs} args - Arguments to find a Chat
+     * @example
+     * // Get one Chat
+     * const chat = await prisma.chat.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ChatFindUniqueOrThrowArgs>(args: SelectSubset<T, ChatFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ChatClient<$Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Chat that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatFindFirstArgs} args - Arguments to find a Chat
+     * @example
+     * // Get one Chat
+     * const chat = await prisma.chat.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ChatFindFirstArgs>(args?: SelectSubset<T, ChatFindFirstArgs<ExtArgs>>): Prisma__ChatClient<$Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Chat that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatFindFirstOrThrowArgs} args - Arguments to find a Chat
+     * @example
+     * // Get one Chat
+     * const chat = await prisma.chat.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ChatFindFirstOrThrowArgs>(args?: SelectSubset<T, ChatFindFirstOrThrowArgs<ExtArgs>>): Prisma__ChatClient<$Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Chats that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Chats
+     * const chats = await prisma.chat.findMany()
+     * 
+     * // Get first 10 Chats
+     * const chats = await prisma.chat.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const chatWithIdOnly = await prisma.chat.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ChatFindManyArgs>(args?: SelectSubset<T, ChatFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Chat.
+     * @param {ChatCreateArgs} args - Arguments to create a Chat.
+     * @example
+     * // Create one Chat
+     * const Chat = await prisma.chat.create({
+     *   data: {
+     *     // ... data to create a Chat
+     *   }
+     * })
+     * 
+     */
+    create<T extends ChatCreateArgs>(args: SelectSubset<T, ChatCreateArgs<ExtArgs>>): Prisma__ChatClient<$Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Chats.
+     * @param {ChatCreateManyArgs} args - Arguments to create many Chats.
+     * @example
+     * // Create many Chats
+     * const chat = await prisma.chat.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ChatCreateManyArgs>(args?: SelectSubset<T, ChatCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Chats and returns the data saved in the database.
+     * @param {ChatCreateManyAndReturnArgs} args - Arguments to create many Chats.
+     * @example
+     * // Create many Chats
+     * const chat = await prisma.chat.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Chats and only return the `id`
+     * const chatWithIdOnly = await prisma.chat.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ChatCreateManyAndReturnArgs>(args?: SelectSubset<T, ChatCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Chat.
+     * @param {ChatDeleteArgs} args - Arguments to delete one Chat.
+     * @example
+     * // Delete one Chat
+     * const Chat = await prisma.chat.delete({
+     *   where: {
+     *     // ... filter to delete one Chat
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ChatDeleteArgs>(args: SelectSubset<T, ChatDeleteArgs<ExtArgs>>): Prisma__ChatClient<$Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Chat.
+     * @param {ChatUpdateArgs} args - Arguments to update one Chat.
+     * @example
+     * // Update one Chat
+     * const chat = await prisma.chat.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ChatUpdateArgs>(args: SelectSubset<T, ChatUpdateArgs<ExtArgs>>): Prisma__ChatClient<$Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Chats.
+     * @param {ChatDeleteManyArgs} args - Arguments to filter Chats to delete.
+     * @example
+     * // Delete a few Chats
+     * const { count } = await prisma.chat.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ChatDeleteManyArgs>(args?: SelectSubset<T, ChatDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Chats.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Chats
+     * const chat = await prisma.chat.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ChatUpdateManyArgs>(args: SelectSubset<T, ChatUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Chats and returns the data updated in the database.
+     * @param {ChatUpdateManyAndReturnArgs} args - Arguments to update many Chats.
+     * @example
+     * // Update many Chats
+     * const chat = await prisma.chat.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Chats and only return the `id`
+     * const chatWithIdOnly = await prisma.chat.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ChatUpdateManyAndReturnArgs>(args: SelectSubset<T, ChatUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Chat.
+     * @param {ChatUpsertArgs} args - Arguments to update or create a Chat.
+     * @example
+     * // Update or create a Chat
+     * const chat = await prisma.chat.upsert({
+     *   create: {
+     *     // ... data to create a Chat
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Chat we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ChatUpsertArgs>(args: SelectSubset<T, ChatUpsertArgs<ExtArgs>>): Prisma__ChatClient<$Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Chats.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatCountArgs} args - Arguments to filter Chats to count.
+     * @example
+     * // Count the number of Chats
+     * const count = await prisma.chat.count({
+     *   where: {
+     *     // ... the filter for the Chats we want to count
+     *   }
+     * })
+    **/
+    count<T extends ChatCountArgs>(
+      args?: Subset<T, ChatCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ChatCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Chat.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ChatAggregateArgs>(args: Subset<T, ChatAggregateArgs>): Prisma.PrismaPromise<GetChatAggregateType<T>>
+
+    /**
+     * Group by Chat.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ChatGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ChatGroupByArgs['orderBy'] }
+        : { orderBy?: ChatGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ChatGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetChatGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Chat model
+   */
+  readonly fields: ChatFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Chat.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ChatClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    relatedDoc<T extends UploadedDocDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UploadedDocDefaultArgs<ExtArgs>>): Prisma__UploadedDocClient<$Result.GetResult<Prisma.$UploadedDocPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Chat model
+   */
+  interface ChatFieldRefs {
+    readonly id: FieldRef<"Chat", 'Int'>
+    readonly messages: FieldRef<"Chat", 'String[]'>
+    readonly chatSummary: FieldRef<"Chat", 'String'>
+    readonly uploadedDocId: FieldRef<"Chat", 'Int'>
+    readonly userId: FieldRef<"Chat", 'Int'>
+    readonly timestamp: FieldRef<"Chat", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Chat findUnique
+   */
+  export type ChatFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatInclude<ExtArgs> | null
+    /**
+     * Filter, which Chat to fetch.
+     */
+    where: ChatWhereUniqueInput
+  }
+
+  /**
+   * Chat findUniqueOrThrow
+   */
+  export type ChatFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatInclude<ExtArgs> | null
+    /**
+     * Filter, which Chat to fetch.
+     */
+    where: ChatWhereUniqueInput
+  }
+
+  /**
+   * Chat findFirst
+   */
+  export type ChatFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatInclude<ExtArgs> | null
+    /**
+     * Filter, which Chat to fetch.
+     */
+    where?: ChatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Chats to fetch.
+     */
+    orderBy?: ChatOrderByWithRelationInput | ChatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Chats.
+     */
+    cursor?: ChatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Chats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Chats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Chats.
+     */
+    distinct?: ChatScalarFieldEnum | ChatScalarFieldEnum[]
+  }
+
+  /**
+   * Chat findFirstOrThrow
+   */
+  export type ChatFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatInclude<ExtArgs> | null
+    /**
+     * Filter, which Chat to fetch.
+     */
+    where?: ChatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Chats to fetch.
+     */
+    orderBy?: ChatOrderByWithRelationInput | ChatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Chats.
+     */
+    cursor?: ChatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Chats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Chats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Chats.
+     */
+    distinct?: ChatScalarFieldEnum | ChatScalarFieldEnum[]
+  }
+
+  /**
+   * Chat findMany
+   */
+  export type ChatFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatInclude<ExtArgs> | null
+    /**
+     * Filter, which Chats to fetch.
+     */
+    where?: ChatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Chats to fetch.
+     */
+    orderBy?: ChatOrderByWithRelationInput | ChatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Chats.
+     */
+    cursor?: ChatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Chats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Chats.
+     */
+    skip?: number
+    distinct?: ChatScalarFieldEnum | ChatScalarFieldEnum[]
+  }
+
+  /**
+   * Chat create
+   */
+  export type ChatCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Chat.
+     */
+    data: XOR<ChatCreateInput, ChatUncheckedCreateInput>
+  }
+
+  /**
+   * Chat createMany
+   */
+  export type ChatCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Chats.
+     */
+    data: ChatCreateManyInput | ChatCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Chat createManyAndReturn
+   */
+  export type ChatCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * The data used to create many Chats.
+     */
+    data: ChatCreateManyInput | ChatCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Chat update
+   */
+  export type ChatUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Chat.
+     */
+    data: XOR<ChatUpdateInput, ChatUncheckedUpdateInput>
+    /**
+     * Choose, which Chat to update.
+     */
+    where: ChatWhereUniqueInput
+  }
+
+  /**
+   * Chat updateMany
+   */
+  export type ChatUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Chats.
+     */
+    data: XOR<ChatUpdateManyMutationInput, ChatUncheckedUpdateManyInput>
+    /**
+     * Filter which Chats to update
+     */
+    where?: ChatWhereInput
+    /**
+     * Limit how many Chats to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Chat updateManyAndReturn
+   */
+  export type ChatUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * The data used to update Chats.
+     */
+    data: XOR<ChatUpdateManyMutationInput, ChatUncheckedUpdateManyInput>
+    /**
+     * Filter which Chats to update
+     */
+    where?: ChatWhereInput
+    /**
+     * Limit how many Chats to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Chat upsert
+   */
+  export type ChatUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Chat to update in case it exists.
+     */
+    where: ChatWhereUniqueInput
+    /**
+     * In case the Chat found by the `where` argument doesn't exist, create a new Chat with this data.
+     */
+    create: XOR<ChatCreateInput, ChatUncheckedCreateInput>
+    /**
+     * In case the Chat was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ChatUpdateInput, ChatUncheckedUpdateInput>
+  }
+
+  /**
+   * Chat delete
+   */
+  export type ChatDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatInclude<ExtArgs> | null
+    /**
+     * Filter which Chat to delete.
+     */
+    where: ChatWhereUniqueInput
+  }
+
+  /**
+   * Chat deleteMany
+   */
+  export type ChatDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Chats to delete
+     */
+    where?: ChatWhereInput
+    /**
+     * Limit how many Chats to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Chat without action
+   */
+  export type ChatDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model UploadedDoc
+   */
+
+  export type AggregateUploadedDoc = {
+    _count: UploadedDocCountAggregateOutputType | null
+    _avg: UploadedDocAvgAggregateOutputType | null
+    _sum: UploadedDocSumAggregateOutputType | null
+    _min: UploadedDocMinAggregateOutputType | null
+    _max: UploadedDocMaxAggregateOutputType | null
+  }
+
+  export type UploadedDocAvgAggregateOutputType = {
+    id: number | null
+    userId: number | null
+  }
+
+  export type UploadedDocSumAggregateOutputType = {
+    id: number | null
+    userId: number | null
+  }
+
+  export type UploadedDocMinAggregateOutputType = {
+    id: number | null
+    relatedFile: string | null
+    timestamp: Date | null
+    userId: number | null
+  }
+
+  export type UploadedDocMaxAggregateOutputType = {
+    id: number | null
+    relatedFile: string | null
+    timestamp: Date | null
+    userId: number | null
+  }
+
+  export type UploadedDocCountAggregateOutputType = {
+    id: number
+    relatedFile: number
+    timestamp: number
+    userId: number
+    _all: number
+  }
+
+
+  export type UploadedDocAvgAggregateInputType = {
+    id?: true
+    userId?: true
+  }
+
+  export type UploadedDocSumAggregateInputType = {
+    id?: true
+    userId?: true
+  }
+
+  export type UploadedDocMinAggregateInputType = {
+    id?: true
+    relatedFile?: true
+    timestamp?: true
+    userId?: true
+  }
+
+  export type UploadedDocMaxAggregateInputType = {
+    id?: true
+    relatedFile?: true
+    timestamp?: true
+    userId?: true
+  }
+
+  export type UploadedDocCountAggregateInputType = {
+    id?: true
+    relatedFile?: true
+    timestamp?: true
+    userId?: true
+    _all?: true
+  }
+
+  export type UploadedDocAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UploadedDoc to aggregate.
+     */
+    where?: UploadedDocWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UploadedDocs to fetch.
+     */
+    orderBy?: UploadedDocOrderByWithRelationInput | UploadedDocOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UploadedDocWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UploadedDocs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UploadedDocs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UploadedDocs
+    **/
+    _count?: true | UploadedDocCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: UploadedDocAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UploadedDocSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UploadedDocMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UploadedDocMaxAggregateInputType
+  }
+
+  export type GetUploadedDocAggregateType<T extends UploadedDocAggregateArgs> = {
+        [P in keyof T & keyof AggregateUploadedDoc]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUploadedDoc[P]>
+      : GetScalarType<T[P], AggregateUploadedDoc[P]>
+  }
+
+
+
+
+  export type UploadedDocGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UploadedDocWhereInput
+    orderBy?: UploadedDocOrderByWithAggregationInput | UploadedDocOrderByWithAggregationInput[]
+    by: UploadedDocScalarFieldEnum[] | UploadedDocScalarFieldEnum
+    having?: UploadedDocScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UploadedDocCountAggregateInputType | true
+    _avg?: UploadedDocAvgAggregateInputType
+    _sum?: UploadedDocSumAggregateInputType
+    _min?: UploadedDocMinAggregateInputType
+    _max?: UploadedDocMaxAggregateInputType
+  }
+
+  export type UploadedDocGroupByOutputType = {
+    id: number
+    relatedFile: string
+    timestamp: Date
+    userId: number
+    _count: UploadedDocCountAggregateOutputType | null
+    _avg: UploadedDocAvgAggregateOutputType | null
+    _sum: UploadedDocSumAggregateOutputType | null
+    _min: UploadedDocMinAggregateOutputType | null
+    _max: UploadedDocMaxAggregateOutputType | null
+  }
+
+  type GetUploadedDocGroupByPayload<T extends UploadedDocGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UploadedDocGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UploadedDocGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UploadedDocGroupByOutputType[P]>
+            : GetScalarType<T[P], UploadedDocGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UploadedDocSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    relatedFile?: boolean
+    timestamp?: boolean
+    userId?: boolean
+    chatInstance?: boolean | UploadedDoc$chatInstanceArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["uploadedDoc"]>
+
+  export type UploadedDocSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    relatedFile?: boolean
+    timestamp?: boolean
+    userId?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["uploadedDoc"]>
+
+  export type UploadedDocSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    relatedFile?: boolean
+    timestamp?: boolean
+    userId?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["uploadedDoc"]>
+
+  export type UploadedDocSelectScalar = {
+    id?: boolean
+    relatedFile?: boolean
+    timestamp?: boolean
+    userId?: boolean
+  }
+
+  export type UploadedDocOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "relatedFile" | "timestamp" | "userId", ExtArgs["result"]["uploadedDoc"]>
+  export type UploadedDocInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    chatInstance?: boolean | UploadedDoc$chatInstanceArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type UploadedDocIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type UploadedDocIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $UploadedDocPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UploadedDoc"
+    objects: {
+      chatInstance: Prisma.$ChatPayload<ExtArgs> | null
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      relatedFile: string
+      timestamp: Date
+      userId: number
+    }, ExtArgs["result"]["uploadedDoc"]>
+    composites: {}
+  }
+
+  type UploadedDocGetPayload<S extends boolean | null | undefined | UploadedDocDefaultArgs> = $Result.GetResult<Prisma.$UploadedDocPayload, S>
+
+  type UploadedDocCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UploadedDocFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: UploadedDocCountAggregateInputType | true
+    }
+
+  export interface UploadedDocDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UploadedDoc'], meta: { name: 'UploadedDoc' } }
+    /**
+     * Find zero or one UploadedDoc that matches the filter.
+     * @param {UploadedDocFindUniqueArgs} args - Arguments to find a UploadedDoc
+     * @example
+     * // Get one UploadedDoc
+     * const uploadedDoc = await prisma.uploadedDoc.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UploadedDocFindUniqueArgs>(args: SelectSubset<T, UploadedDocFindUniqueArgs<ExtArgs>>): Prisma__UploadedDocClient<$Result.GetResult<Prisma.$UploadedDocPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one UploadedDoc that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {UploadedDocFindUniqueOrThrowArgs} args - Arguments to find a UploadedDoc
+     * @example
+     * // Get one UploadedDoc
+     * const uploadedDoc = await prisma.uploadedDoc.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UploadedDocFindUniqueOrThrowArgs>(args: SelectSubset<T, UploadedDocFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UploadedDocClient<$Result.GetResult<Prisma.$UploadedDocPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UploadedDoc that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedDocFindFirstArgs} args - Arguments to find a UploadedDoc
+     * @example
+     * // Get one UploadedDoc
+     * const uploadedDoc = await prisma.uploadedDoc.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UploadedDocFindFirstArgs>(args?: SelectSubset<T, UploadedDocFindFirstArgs<ExtArgs>>): Prisma__UploadedDocClient<$Result.GetResult<Prisma.$UploadedDocPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UploadedDoc that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedDocFindFirstOrThrowArgs} args - Arguments to find a UploadedDoc
+     * @example
+     * // Get one UploadedDoc
+     * const uploadedDoc = await prisma.uploadedDoc.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UploadedDocFindFirstOrThrowArgs>(args?: SelectSubset<T, UploadedDocFindFirstOrThrowArgs<ExtArgs>>): Prisma__UploadedDocClient<$Result.GetResult<Prisma.$UploadedDocPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more UploadedDocs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedDocFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UploadedDocs
+     * const uploadedDocs = await prisma.uploadedDoc.findMany()
+     * 
+     * // Get first 10 UploadedDocs
+     * const uploadedDocs = await prisma.uploadedDoc.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const uploadedDocWithIdOnly = await prisma.uploadedDoc.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UploadedDocFindManyArgs>(args?: SelectSubset<T, UploadedDocFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UploadedDocPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a UploadedDoc.
+     * @param {UploadedDocCreateArgs} args - Arguments to create a UploadedDoc.
+     * @example
+     * // Create one UploadedDoc
+     * const UploadedDoc = await prisma.uploadedDoc.create({
+     *   data: {
+     *     // ... data to create a UploadedDoc
+     *   }
+     * })
+     * 
+     */
+    create<T extends UploadedDocCreateArgs>(args: SelectSubset<T, UploadedDocCreateArgs<ExtArgs>>): Prisma__UploadedDocClient<$Result.GetResult<Prisma.$UploadedDocPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many UploadedDocs.
+     * @param {UploadedDocCreateManyArgs} args - Arguments to create many UploadedDocs.
+     * @example
+     * // Create many UploadedDocs
+     * const uploadedDoc = await prisma.uploadedDoc.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UploadedDocCreateManyArgs>(args?: SelectSubset<T, UploadedDocCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UploadedDocs and returns the data saved in the database.
+     * @param {UploadedDocCreateManyAndReturnArgs} args - Arguments to create many UploadedDocs.
+     * @example
+     * // Create many UploadedDocs
+     * const uploadedDoc = await prisma.uploadedDoc.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UploadedDocs and only return the `id`
+     * const uploadedDocWithIdOnly = await prisma.uploadedDoc.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UploadedDocCreateManyAndReturnArgs>(args?: SelectSubset<T, UploadedDocCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UploadedDocPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a UploadedDoc.
+     * @param {UploadedDocDeleteArgs} args - Arguments to delete one UploadedDoc.
+     * @example
+     * // Delete one UploadedDoc
+     * const UploadedDoc = await prisma.uploadedDoc.delete({
+     *   where: {
+     *     // ... filter to delete one UploadedDoc
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UploadedDocDeleteArgs>(args: SelectSubset<T, UploadedDocDeleteArgs<ExtArgs>>): Prisma__UploadedDocClient<$Result.GetResult<Prisma.$UploadedDocPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one UploadedDoc.
+     * @param {UploadedDocUpdateArgs} args - Arguments to update one UploadedDoc.
+     * @example
+     * // Update one UploadedDoc
+     * const uploadedDoc = await prisma.uploadedDoc.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UploadedDocUpdateArgs>(args: SelectSubset<T, UploadedDocUpdateArgs<ExtArgs>>): Prisma__UploadedDocClient<$Result.GetResult<Prisma.$UploadedDocPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more UploadedDocs.
+     * @param {UploadedDocDeleteManyArgs} args - Arguments to filter UploadedDocs to delete.
+     * @example
+     * // Delete a few UploadedDocs
+     * const { count } = await prisma.uploadedDoc.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UploadedDocDeleteManyArgs>(args?: SelectSubset<T, UploadedDocDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UploadedDocs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedDocUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UploadedDocs
+     * const uploadedDoc = await prisma.uploadedDoc.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UploadedDocUpdateManyArgs>(args: SelectSubset<T, UploadedDocUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UploadedDocs and returns the data updated in the database.
+     * @param {UploadedDocUpdateManyAndReturnArgs} args - Arguments to update many UploadedDocs.
+     * @example
+     * // Update many UploadedDocs
+     * const uploadedDoc = await prisma.uploadedDoc.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more UploadedDocs and only return the `id`
+     * const uploadedDocWithIdOnly = await prisma.uploadedDoc.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends UploadedDocUpdateManyAndReturnArgs>(args: SelectSubset<T, UploadedDocUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UploadedDocPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one UploadedDoc.
+     * @param {UploadedDocUpsertArgs} args - Arguments to update or create a UploadedDoc.
+     * @example
+     * // Update or create a UploadedDoc
+     * const uploadedDoc = await prisma.uploadedDoc.upsert({
+     *   create: {
+     *     // ... data to create a UploadedDoc
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UploadedDoc we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UploadedDocUpsertArgs>(args: SelectSubset<T, UploadedDocUpsertArgs<ExtArgs>>): Prisma__UploadedDocClient<$Result.GetResult<Prisma.$UploadedDocPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of UploadedDocs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedDocCountArgs} args - Arguments to filter UploadedDocs to count.
+     * @example
+     * // Count the number of UploadedDocs
+     * const count = await prisma.uploadedDoc.count({
+     *   where: {
+     *     // ... the filter for the UploadedDocs we want to count
+     *   }
+     * })
+    **/
+    count<T extends UploadedDocCountArgs>(
+      args?: Subset<T, UploadedDocCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UploadedDocCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UploadedDoc.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedDocAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UploadedDocAggregateArgs>(args: Subset<T, UploadedDocAggregateArgs>): Prisma.PrismaPromise<GetUploadedDocAggregateType<T>>
+
+    /**
+     * Group by UploadedDoc.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedDocGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UploadedDocGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UploadedDocGroupByArgs['orderBy'] }
+        : { orderBy?: UploadedDocGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UploadedDocGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUploadedDocGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UploadedDoc model
+   */
+  readonly fields: UploadedDocFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UploadedDoc.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UploadedDocClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    chatInstance<T extends UploadedDoc$chatInstanceArgs<ExtArgs> = {}>(args?: Subset<T, UploadedDoc$chatInstanceArgs<ExtArgs>>): Prisma__ChatClient<$Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UploadedDoc model
+   */
+  interface UploadedDocFieldRefs {
+    readonly id: FieldRef<"UploadedDoc", 'Int'>
+    readonly relatedFile: FieldRef<"UploadedDoc", 'String'>
+    readonly timestamp: FieldRef<"UploadedDoc", 'DateTime'>
+    readonly userId: FieldRef<"UploadedDoc", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UploadedDoc findUnique
+   */
+  export type UploadedDocFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedDoc
+     */
+    select?: UploadedDocSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedDoc
+     */
+    omit?: UploadedDocOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UploadedDocInclude<ExtArgs> | null
+    /**
+     * Filter, which UploadedDoc to fetch.
+     */
+    where: UploadedDocWhereUniqueInput
+  }
+
+  /**
+   * UploadedDoc findUniqueOrThrow
+   */
+  export type UploadedDocFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedDoc
+     */
+    select?: UploadedDocSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedDoc
+     */
+    omit?: UploadedDocOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UploadedDocInclude<ExtArgs> | null
+    /**
+     * Filter, which UploadedDoc to fetch.
+     */
+    where: UploadedDocWhereUniqueInput
+  }
+
+  /**
+   * UploadedDoc findFirst
+   */
+  export type UploadedDocFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedDoc
+     */
+    select?: UploadedDocSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedDoc
+     */
+    omit?: UploadedDocOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UploadedDocInclude<ExtArgs> | null
+    /**
+     * Filter, which UploadedDoc to fetch.
+     */
+    where?: UploadedDocWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UploadedDocs to fetch.
+     */
+    orderBy?: UploadedDocOrderByWithRelationInput | UploadedDocOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UploadedDocs.
+     */
+    cursor?: UploadedDocWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UploadedDocs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UploadedDocs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UploadedDocs.
+     */
+    distinct?: UploadedDocScalarFieldEnum | UploadedDocScalarFieldEnum[]
+  }
+
+  /**
+   * UploadedDoc findFirstOrThrow
+   */
+  export type UploadedDocFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedDoc
+     */
+    select?: UploadedDocSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedDoc
+     */
+    omit?: UploadedDocOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UploadedDocInclude<ExtArgs> | null
+    /**
+     * Filter, which UploadedDoc to fetch.
+     */
+    where?: UploadedDocWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UploadedDocs to fetch.
+     */
+    orderBy?: UploadedDocOrderByWithRelationInput | UploadedDocOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UploadedDocs.
+     */
+    cursor?: UploadedDocWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UploadedDocs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UploadedDocs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UploadedDocs.
+     */
+    distinct?: UploadedDocScalarFieldEnum | UploadedDocScalarFieldEnum[]
+  }
+
+  /**
+   * UploadedDoc findMany
+   */
+  export type UploadedDocFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedDoc
+     */
+    select?: UploadedDocSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedDoc
+     */
+    omit?: UploadedDocOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UploadedDocInclude<ExtArgs> | null
+    /**
+     * Filter, which UploadedDocs to fetch.
+     */
+    where?: UploadedDocWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UploadedDocs to fetch.
+     */
+    orderBy?: UploadedDocOrderByWithRelationInput | UploadedDocOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UploadedDocs.
+     */
+    cursor?: UploadedDocWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UploadedDocs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UploadedDocs.
+     */
+    skip?: number
+    distinct?: UploadedDocScalarFieldEnum | UploadedDocScalarFieldEnum[]
+  }
+
+  /**
+   * UploadedDoc create
+   */
+  export type UploadedDocCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedDoc
+     */
+    select?: UploadedDocSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedDoc
+     */
+    omit?: UploadedDocOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UploadedDocInclude<ExtArgs> | null
+    /**
+     * The data needed to create a UploadedDoc.
+     */
+    data: XOR<UploadedDocCreateInput, UploadedDocUncheckedCreateInput>
+  }
+
+  /**
+   * UploadedDoc createMany
+   */
+  export type UploadedDocCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UploadedDocs.
+     */
+    data: UploadedDocCreateManyInput | UploadedDocCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UploadedDoc createManyAndReturn
+   */
+  export type UploadedDocCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedDoc
+     */
+    select?: UploadedDocSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedDoc
+     */
+    omit?: UploadedDocOmit<ExtArgs> | null
+    /**
+     * The data used to create many UploadedDocs.
+     */
+    data: UploadedDocCreateManyInput | UploadedDocCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UploadedDocIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UploadedDoc update
+   */
+  export type UploadedDocUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedDoc
+     */
+    select?: UploadedDocSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedDoc
+     */
+    omit?: UploadedDocOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UploadedDocInclude<ExtArgs> | null
+    /**
+     * The data needed to update a UploadedDoc.
+     */
+    data: XOR<UploadedDocUpdateInput, UploadedDocUncheckedUpdateInput>
+    /**
+     * Choose, which UploadedDoc to update.
+     */
+    where: UploadedDocWhereUniqueInput
+  }
+
+  /**
+   * UploadedDoc updateMany
+   */
+  export type UploadedDocUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UploadedDocs.
+     */
+    data: XOR<UploadedDocUpdateManyMutationInput, UploadedDocUncheckedUpdateManyInput>
+    /**
+     * Filter which UploadedDocs to update
+     */
+    where?: UploadedDocWhereInput
+    /**
+     * Limit how many UploadedDocs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * UploadedDoc updateManyAndReturn
+   */
+  export type UploadedDocUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedDoc
+     */
+    select?: UploadedDocSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedDoc
+     */
+    omit?: UploadedDocOmit<ExtArgs> | null
+    /**
+     * The data used to update UploadedDocs.
+     */
+    data: XOR<UploadedDocUpdateManyMutationInput, UploadedDocUncheckedUpdateManyInput>
+    /**
+     * Filter which UploadedDocs to update
+     */
+    where?: UploadedDocWhereInput
+    /**
+     * Limit how many UploadedDocs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UploadedDocIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UploadedDoc upsert
+   */
+  export type UploadedDocUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedDoc
+     */
+    select?: UploadedDocSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedDoc
+     */
+    omit?: UploadedDocOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UploadedDocInclude<ExtArgs> | null
+    /**
+     * The filter to search for the UploadedDoc to update in case it exists.
+     */
+    where: UploadedDocWhereUniqueInput
+    /**
+     * In case the UploadedDoc found by the `where` argument doesn't exist, create a new UploadedDoc with this data.
+     */
+    create: XOR<UploadedDocCreateInput, UploadedDocUncheckedCreateInput>
+    /**
+     * In case the UploadedDoc was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UploadedDocUpdateInput, UploadedDocUncheckedUpdateInput>
+  }
+
+  /**
+   * UploadedDoc delete
+   */
+  export type UploadedDocDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedDoc
+     */
+    select?: UploadedDocSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedDoc
+     */
+    omit?: UploadedDocOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UploadedDocInclude<ExtArgs> | null
+    /**
+     * Filter which UploadedDoc to delete.
+     */
+    where: UploadedDocWhereUniqueInput
+  }
+
+  /**
+   * UploadedDoc deleteMany
+   */
+  export type UploadedDocDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UploadedDocs to delete
+     */
+    where?: UploadedDocWhereInput
+    /**
+     * Limit how many UploadedDocs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * UploadedDoc.chatInstance
+   */
+  export type UploadedDoc$chatInstanceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chat
+     */
+    select?: ChatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chat
+     */
+    omit?: ChatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatInclude<ExtArgs> | null
+    where?: ChatWhereInput
+  }
+
+  /**
+   * UploadedDoc without action
+   */
+  export type UploadedDocDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedDoc
+     */
+    select?: UploadedDocSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedDoc
+     */
+    omit?: UploadedDocOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UploadedDocInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -3154,8 +5692,7 @@ export namespace Prisma {
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     plan: 'plan',
-    uploadLimit: 'uploadLimit',
-    uploadedDocs: 'uploadedDocs'
+    uploadLimit: 'uploadLimit'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -3171,6 +5708,28 @@ export namespace Prisma {
   };
 
   export type OtpScalarFieldEnum = (typeof OtpScalarFieldEnum)[keyof typeof OtpScalarFieldEnum]
+
+
+  export const ChatScalarFieldEnum: {
+    id: 'id',
+    messages: 'messages',
+    chatSummary: 'chatSummary',
+    uploadedDocId: 'uploadedDocId',
+    userId: 'userId',
+    timestamp: 'timestamp'
+  };
+
+  export type ChatScalarFieldEnum = (typeof ChatScalarFieldEnum)[keyof typeof ChatScalarFieldEnum]
+
+
+  export const UploadedDocScalarFieldEnum: {
+    id: 'id',
+    relatedFile: 'relatedFile',
+    timestamp: 'timestamp',
+    userId: 'userId'
+  };
+
+  export type UploadedDocScalarFieldEnum = (typeof UploadedDocScalarFieldEnum)[keyof typeof UploadedDocScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -3302,7 +5861,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     plan?: EnumUserPlanFilter<"User"> | $Enums.UserPlan
     uploadLimit?: IntFilter<"User"> | number
-    uploadedDocs?: StringNullableListFilter<"User">
+    allChats?: ChatListRelationFilter
+    allUploadedDocs?: UploadedDocListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -3316,7 +5876,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     plan?: SortOrder
     uploadLimit?: SortOrder
-    uploadedDocs?: SortOrder
+    allChats?: ChatOrderByRelationAggregateInput
+    allUploadedDocs?: UploadedDocOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -3333,7 +5894,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     plan?: EnumUserPlanFilter<"User"> | $Enums.UserPlan
     uploadLimit?: IntFilter<"User"> | number
-    uploadedDocs?: StringNullableListFilter<"User">
+    allChats?: ChatListRelationFilter
+    allUploadedDocs?: UploadedDocListRelationFilter
   }, "id" | "emailAddress" | "userName">
 
   export type UserOrderByWithAggregationInput = {
@@ -3347,7 +5909,6 @@ export namespace Prisma {
     updatedAt?: SortOrder
     plan?: SortOrder
     uploadLimit?: SortOrder
-    uploadedDocs?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -3369,7 +5930,6 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     plan?: EnumUserPlanWithAggregatesFilter<"User"> | $Enums.UserPlan
     uploadLimit?: IntWithAggregatesFilter<"User"> | number
-    uploadedDocs?: StringNullableListFilter<"User">
   }
 
   export type OtpWhereInput = {
@@ -3431,6 +5991,126 @@ export namespace Prisma {
     used?: BoolWithAggregatesFilter<"Otp"> | boolean
   }
 
+  export type ChatWhereInput = {
+    AND?: ChatWhereInput | ChatWhereInput[]
+    OR?: ChatWhereInput[]
+    NOT?: ChatWhereInput | ChatWhereInput[]
+    id?: IntFilter<"Chat"> | number
+    messages?: StringNullableListFilter<"Chat">
+    chatSummary?: StringFilter<"Chat"> | string
+    uploadedDocId?: IntFilter<"Chat"> | number
+    userId?: IntFilter<"Chat"> | number
+    timestamp?: DateTimeFilter<"Chat"> | Date | string
+    relatedDoc?: XOR<UploadedDocScalarRelationFilter, UploadedDocWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type ChatOrderByWithRelationInput = {
+    id?: SortOrder
+    messages?: SortOrder
+    chatSummary?: SortOrder
+    uploadedDocId?: SortOrder
+    userId?: SortOrder
+    timestamp?: SortOrder
+    relatedDoc?: UploadedDocOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type ChatWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    uploadedDocId?: number
+    AND?: ChatWhereInput | ChatWhereInput[]
+    OR?: ChatWhereInput[]
+    NOT?: ChatWhereInput | ChatWhereInput[]
+    messages?: StringNullableListFilter<"Chat">
+    chatSummary?: StringFilter<"Chat"> | string
+    userId?: IntFilter<"Chat"> | number
+    timestamp?: DateTimeFilter<"Chat"> | Date | string
+    relatedDoc?: XOR<UploadedDocScalarRelationFilter, UploadedDocWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "uploadedDocId">
+
+  export type ChatOrderByWithAggregationInput = {
+    id?: SortOrder
+    messages?: SortOrder
+    chatSummary?: SortOrder
+    uploadedDocId?: SortOrder
+    userId?: SortOrder
+    timestamp?: SortOrder
+    _count?: ChatCountOrderByAggregateInput
+    _avg?: ChatAvgOrderByAggregateInput
+    _max?: ChatMaxOrderByAggregateInput
+    _min?: ChatMinOrderByAggregateInput
+    _sum?: ChatSumOrderByAggregateInput
+  }
+
+  export type ChatScalarWhereWithAggregatesInput = {
+    AND?: ChatScalarWhereWithAggregatesInput | ChatScalarWhereWithAggregatesInput[]
+    OR?: ChatScalarWhereWithAggregatesInput[]
+    NOT?: ChatScalarWhereWithAggregatesInput | ChatScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Chat"> | number
+    messages?: StringNullableListFilter<"Chat">
+    chatSummary?: StringWithAggregatesFilter<"Chat"> | string
+    uploadedDocId?: IntWithAggregatesFilter<"Chat"> | number
+    userId?: IntWithAggregatesFilter<"Chat"> | number
+    timestamp?: DateTimeWithAggregatesFilter<"Chat"> | Date | string
+  }
+
+  export type UploadedDocWhereInput = {
+    AND?: UploadedDocWhereInput | UploadedDocWhereInput[]
+    OR?: UploadedDocWhereInput[]
+    NOT?: UploadedDocWhereInput | UploadedDocWhereInput[]
+    id?: IntFilter<"UploadedDoc"> | number
+    relatedFile?: StringFilter<"UploadedDoc"> | string
+    timestamp?: DateTimeFilter<"UploadedDoc"> | Date | string
+    userId?: IntFilter<"UploadedDoc"> | number
+    chatInstance?: XOR<ChatNullableScalarRelationFilter, ChatWhereInput> | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type UploadedDocOrderByWithRelationInput = {
+    id?: SortOrder
+    relatedFile?: SortOrder
+    timestamp?: SortOrder
+    userId?: SortOrder
+    chatInstance?: ChatOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type UploadedDocWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: UploadedDocWhereInput | UploadedDocWhereInput[]
+    OR?: UploadedDocWhereInput[]
+    NOT?: UploadedDocWhereInput | UploadedDocWhereInput[]
+    relatedFile?: StringFilter<"UploadedDoc"> | string
+    timestamp?: DateTimeFilter<"UploadedDoc"> | Date | string
+    userId?: IntFilter<"UploadedDoc"> | number
+    chatInstance?: XOR<ChatNullableScalarRelationFilter, ChatWhereInput> | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type UploadedDocOrderByWithAggregationInput = {
+    id?: SortOrder
+    relatedFile?: SortOrder
+    timestamp?: SortOrder
+    userId?: SortOrder
+    _count?: UploadedDocCountOrderByAggregateInput
+    _avg?: UploadedDocAvgOrderByAggregateInput
+    _max?: UploadedDocMaxOrderByAggregateInput
+    _min?: UploadedDocMinOrderByAggregateInput
+    _sum?: UploadedDocSumOrderByAggregateInput
+  }
+
+  export type UploadedDocScalarWhereWithAggregatesInput = {
+    AND?: UploadedDocScalarWhereWithAggregatesInput | UploadedDocScalarWhereWithAggregatesInput[]
+    OR?: UploadedDocScalarWhereWithAggregatesInput[]
+    NOT?: UploadedDocScalarWhereWithAggregatesInput | UploadedDocScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"UploadedDoc"> | number
+    relatedFile?: StringWithAggregatesFilter<"UploadedDoc"> | string
+    timestamp?: DateTimeWithAggregatesFilter<"UploadedDoc"> | Date | string
+    userId?: IntWithAggregatesFilter<"UploadedDoc"> | number
+  }
+
   export type UserCreateInput = {
     emailAddress: string
     userName: string
@@ -3441,7 +6121,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
     uploadLimit: number
-    uploadedDocs?: UserCreateuploadedDocsInput | string[]
+    allChats?: ChatCreateNestedManyWithoutUserInput
+    allUploadedDocs?: UploadedDocCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -3455,7 +6136,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
     uploadLimit: number
-    uploadedDocs?: UserCreateuploadedDocsInput | string[]
+    allChats?: ChatUncheckedCreateNestedManyWithoutUserInput
+    allUploadedDocs?: UploadedDocUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -3468,7 +6150,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
     uploadLimit?: IntFieldUpdateOperationsInput | number
-    uploadedDocs?: UserUpdateuploadedDocsInput | string[]
+    allChats?: ChatUpdateManyWithoutUserNestedInput
+    allUploadedDocs?: UploadedDocUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -3482,7 +6165,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
     uploadLimit?: IntFieldUpdateOperationsInput | number
-    uploadedDocs?: UserUpdateuploadedDocsInput | string[]
+    allChats?: ChatUncheckedUpdateManyWithoutUserNestedInput
+    allUploadedDocs?: UploadedDocUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -3496,7 +6180,6 @@ export namespace Prisma {
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
     uploadLimit: number
-    uploadedDocs?: UserCreateuploadedDocsInput | string[]
   }
 
   export type UserUpdateManyMutationInput = {
@@ -3509,7 +6192,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
     uploadLimit?: IntFieldUpdateOperationsInput | number
-    uploadedDocs?: UserUpdateuploadedDocsInput | string[]
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -3523,7 +6205,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
     uploadLimit?: IntFieldUpdateOperationsInput | number
-    uploadedDocs?: UserUpdateuploadedDocsInput | string[]
   }
 
   export type OtpCreateInput = {
@@ -3586,6 +6267,115 @@ export namespace Prisma {
     used?: BoolFieldUpdateOperationsInput | boolean
   }
 
+  export type ChatCreateInput = {
+    id?: number
+    messages?: ChatCreatemessagesInput | string[]
+    chatSummary: string
+    timestamp?: Date | string
+    relatedDoc: UploadedDocCreateNestedOneWithoutChatInstanceInput
+    user: UserCreateNestedOneWithoutAllChatsInput
+  }
+
+  export type ChatUncheckedCreateInput = {
+    id?: number
+    messages?: ChatCreatemessagesInput | string[]
+    chatSummary: string
+    uploadedDocId: number
+    userId: number
+    timestamp?: Date | string
+  }
+
+  export type ChatUpdateInput = {
+    messages?: ChatUpdatemessagesInput | string[]
+    chatSummary?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    relatedDoc?: UploadedDocUpdateOneRequiredWithoutChatInstanceNestedInput
+    user?: UserUpdateOneRequiredWithoutAllChatsNestedInput
+  }
+
+  export type ChatUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    messages?: ChatUpdatemessagesInput | string[]
+    chatSummary?: StringFieldUpdateOperationsInput | string
+    uploadedDocId?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChatCreateManyInput = {
+    id?: number
+    messages?: ChatCreatemessagesInput | string[]
+    chatSummary: string
+    uploadedDocId: number
+    userId: number
+    timestamp?: Date | string
+  }
+
+  export type ChatUpdateManyMutationInput = {
+    messages?: ChatUpdatemessagesInput | string[]
+    chatSummary?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChatUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    messages?: ChatUpdatemessagesInput | string[]
+    chatSummary?: StringFieldUpdateOperationsInput | string
+    uploadedDocId?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UploadedDocCreateInput = {
+    id?: number
+    relatedFile: string
+    timestamp?: Date | string
+    chatInstance?: ChatCreateNestedOneWithoutRelatedDocInput
+    user: UserCreateNestedOneWithoutAllUploadedDocsInput
+  }
+
+  export type UploadedDocUncheckedCreateInput = {
+    id?: number
+    relatedFile: string
+    timestamp?: Date | string
+    userId: number
+    chatInstance?: ChatUncheckedCreateNestedOneWithoutRelatedDocInput
+  }
+
+  export type UploadedDocUpdateInput = {
+    relatedFile?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    chatInstance?: ChatUpdateOneWithoutRelatedDocNestedInput
+    user?: UserUpdateOneRequiredWithoutAllUploadedDocsNestedInput
+  }
+
+  export type UploadedDocUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    relatedFile?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: IntFieldUpdateOperationsInput | number
+    chatInstance?: ChatUncheckedUpdateOneWithoutRelatedDocNestedInput
+  }
+
+  export type UploadedDocCreateManyInput = {
+    id?: number
+    relatedFile: string
+    timestamp?: Date | string
+    userId: number
+  }
+
+  export type UploadedDocUpdateManyMutationInput = {
+    relatedFile?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UploadedDocUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    relatedFile?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: IntFieldUpdateOperationsInput | number
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -3637,12 +6427,24 @@ export namespace Prisma {
     not?: NestedEnumUserPlanFilter<$PrismaModel> | $Enums.UserPlan
   }
 
-  export type StringNullableListFilter<$PrismaModel = never> = {
-    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    has?: string | StringFieldRefInput<$PrismaModel> | null
-    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
-    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
-    isEmpty?: boolean
+  export type ChatListRelationFilter = {
+    every?: ChatWhereInput
+    some?: ChatWhereInput
+    none?: ChatWhereInput
+  }
+
+  export type UploadedDocListRelationFilter = {
+    every?: UploadedDocWhereInput
+    some?: UploadedDocWhereInput
+    none?: UploadedDocWhereInput
+  }
+
+  export type ChatOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type UploadedDocOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type UserCountOrderByAggregateInput = {
@@ -3656,7 +6458,6 @@ export namespace Prisma {
     updatedAt?: SortOrder
     plan?: SortOrder
     uploadLimit?: SortOrder
-    uploadedDocs?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
@@ -3813,8 +6614,123 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
-  export type UserCreateuploadedDocsInput = {
-    set: string[]
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type UploadedDocScalarRelationFilter = {
+    is?: UploadedDocWhereInput
+    isNot?: UploadedDocWhereInput
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type ChatCountOrderByAggregateInput = {
+    id?: SortOrder
+    messages?: SortOrder
+    chatSummary?: SortOrder
+    uploadedDocId?: SortOrder
+    userId?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type ChatAvgOrderByAggregateInput = {
+    id?: SortOrder
+    uploadedDocId?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type ChatMaxOrderByAggregateInput = {
+    id?: SortOrder
+    chatSummary?: SortOrder
+    uploadedDocId?: SortOrder
+    userId?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type ChatMinOrderByAggregateInput = {
+    id?: SortOrder
+    chatSummary?: SortOrder
+    uploadedDocId?: SortOrder
+    userId?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type ChatSumOrderByAggregateInput = {
+    id?: SortOrder
+    uploadedDocId?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type ChatNullableScalarRelationFilter = {
+    is?: ChatWhereInput | null
+    isNot?: ChatWhereInput | null
+  }
+
+  export type UploadedDocCountOrderByAggregateInput = {
+    id?: SortOrder
+    relatedFile?: SortOrder
+    timestamp?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type UploadedDocAvgOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type UploadedDocMaxOrderByAggregateInput = {
+    id?: SortOrder
+    relatedFile?: SortOrder
+    timestamp?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type UploadedDocMinOrderByAggregateInput = {
+    id?: SortOrder
+    relatedFile?: SortOrder
+    timestamp?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type UploadedDocSumOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type ChatCreateNestedManyWithoutUserInput = {
+    create?: XOR<ChatCreateWithoutUserInput, ChatUncheckedCreateWithoutUserInput> | ChatCreateWithoutUserInput[] | ChatUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChatCreateOrConnectWithoutUserInput | ChatCreateOrConnectWithoutUserInput[]
+    createMany?: ChatCreateManyUserInputEnvelope
+    connect?: ChatWhereUniqueInput | ChatWhereUniqueInput[]
+  }
+
+  export type UploadedDocCreateNestedManyWithoutUserInput = {
+    create?: XOR<UploadedDocCreateWithoutUserInput, UploadedDocUncheckedCreateWithoutUserInput> | UploadedDocCreateWithoutUserInput[] | UploadedDocUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UploadedDocCreateOrConnectWithoutUserInput | UploadedDocCreateOrConnectWithoutUserInput[]
+    createMany?: UploadedDocCreateManyUserInputEnvelope
+    connect?: UploadedDocWhereUniqueInput | UploadedDocWhereUniqueInput[]
+  }
+
+  export type ChatUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ChatCreateWithoutUserInput, ChatUncheckedCreateWithoutUserInput> | ChatCreateWithoutUserInput[] | ChatUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChatCreateOrConnectWithoutUserInput | ChatCreateOrConnectWithoutUserInput[]
+    createMany?: ChatCreateManyUserInputEnvelope
+    connect?: ChatWhereUniqueInput | ChatWhereUniqueInput[]
+  }
+
+  export type UploadedDocUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<UploadedDocCreateWithoutUserInput, UploadedDocUncheckedCreateWithoutUserInput> | UploadedDocCreateWithoutUserInput[] | UploadedDocUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UploadedDocCreateOrConnectWithoutUserInput | UploadedDocCreateOrConnectWithoutUserInput[]
+    createMany?: UploadedDocCreateManyUserInputEnvelope
+    connect?: UploadedDocWhereUniqueInput | UploadedDocWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -3841,13 +6757,147 @@ export namespace Prisma {
     set?: $Enums.UserPlan
   }
 
-  export type UserUpdateuploadedDocsInput = {
-    set?: string[]
-    push?: string | string[]
+  export type ChatUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ChatCreateWithoutUserInput, ChatUncheckedCreateWithoutUserInput> | ChatCreateWithoutUserInput[] | ChatUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChatCreateOrConnectWithoutUserInput | ChatCreateOrConnectWithoutUserInput[]
+    upsert?: ChatUpsertWithWhereUniqueWithoutUserInput | ChatUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ChatCreateManyUserInputEnvelope
+    set?: ChatWhereUniqueInput | ChatWhereUniqueInput[]
+    disconnect?: ChatWhereUniqueInput | ChatWhereUniqueInput[]
+    delete?: ChatWhereUniqueInput | ChatWhereUniqueInput[]
+    connect?: ChatWhereUniqueInput | ChatWhereUniqueInput[]
+    update?: ChatUpdateWithWhereUniqueWithoutUserInput | ChatUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ChatUpdateManyWithWhereWithoutUserInput | ChatUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ChatScalarWhereInput | ChatScalarWhereInput[]
+  }
+
+  export type UploadedDocUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UploadedDocCreateWithoutUserInput, UploadedDocUncheckedCreateWithoutUserInput> | UploadedDocCreateWithoutUserInput[] | UploadedDocUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UploadedDocCreateOrConnectWithoutUserInput | UploadedDocCreateOrConnectWithoutUserInput[]
+    upsert?: UploadedDocUpsertWithWhereUniqueWithoutUserInput | UploadedDocUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UploadedDocCreateManyUserInputEnvelope
+    set?: UploadedDocWhereUniqueInput | UploadedDocWhereUniqueInput[]
+    disconnect?: UploadedDocWhereUniqueInput | UploadedDocWhereUniqueInput[]
+    delete?: UploadedDocWhereUniqueInput | UploadedDocWhereUniqueInput[]
+    connect?: UploadedDocWhereUniqueInput | UploadedDocWhereUniqueInput[]
+    update?: UploadedDocUpdateWithWhereUniqueWithoutUserInput | UploadedDocUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UploadedDocUpdateManyWithWhereWithoutUserInput | UploadedDocUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UploadedDocScalarWhereInput | UploadedDocScalarWhereInput[]
+  }
+
+  export type ChatUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ChatCreateWithoutUserInput, ChatUncheckedCreateWithoutUserInput> | ChatCreateWithoutUserInput[] | ChatUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChatCreateOrConnectWithoutUserInput | ChatCreateOrConnectWithoutUserInput[]
+    upsert?: ChatUpsertWithWhereUniqueWithoutUserInput | ChatUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ChatCreateManyUserInputEnvelope
+    set?: ChatWhereUniqueInput | ChatWhereUniqueInput[]
+    disconnect?: ChatWhereUniqueInput | ChatWhereUniqueInput[]
+    delete?: ChatWhereUniqueInput | ChatWhereUniqueInput[]
+    connect?: ChatWhereUniqueInput | ChatWhereUniqueInput[]
+    update?: ChatUpdateWithWhereUniqueWithoutUserInput | ChatUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ChatUpdateManyWithWhereWithoutUserInput | ChatUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ChatScalarWhereInput | ChatScalarWhereInput[]
+  }
+
+  export type UploadedDocUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UploadedDocCreateWithoutUserInput, UploadedDocUncheckedCreateWithoutUserInput> | UploadedDocCreateWithoutUserInput[] | UploadedDocUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UploadedDocCreateOrConnectWithoutUserInput | UploadedDocCreateOrConnectWithoutUserInput[]
+    upsert?: UploadedDocUpsertWithWhereUniqueWithoutUserInput | UploadedDocUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UploadedDocCreateManyUserInputEnvelope
+    set?: UploadedDocWhereUniqueInput | UploadedDocWhereUniqueInput[]
+    disconnect?: UploadedDocWhereUniqueInput | UploadedDocWhereUniqueInput[]
+    delete?: UploadedDocWhereUniqueInput | UploadedDocWhereUniqueInput[]
+    connect?: UploadedDocWhereUniqueInput | UploadedDocWhereUniqueInput[]
+    update?: UploadedDocUpdateWithWhereUniqueWithoutUserInput | UploadedDocUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UploadedDocUpdateManyWithWhereWithoutUserInput | UploadedDocUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UploadedDocScalarWhereInput | UploadedDocScalarWhereInput[]
   }
 
   export type BoolFieldUpdateOperationsInput = {
     set?: boolean
+  }
+
+  export type ChatCreatemessagesInput = {
+    set: string[]
+  }
+
+  export type UploadedDocCreateNestedOneWithoutChatInstanceInput = {
+    create?: XOR<UploadedDocCreateWithoutChatInstanceInput, UploadedDocUncheckedCreateWithoutChatInstanceInput>
+    connectOrCreate?: UploadedDocCreateOrConnectWithoutChatInstanceInput
+    connect?: UploadedDocWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutAllChatsInput = {
+    create?: XOR<UserCreateWithoutAllChatsInput, UserUncheckedCreateWithoutAllChatsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAllChatsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ChatUpdatemessagesInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type UploadedDocUpdateOneRequiredWithoutChatInstanceNestedInput = {
+    create?: XOR<UploadedDocCreateWithoutChatInstanceInput, UploadedDocUncheckedCreateWithoutChatInstanceInput>
+    connectOrCreate?: UploadedDocCreateOrConnectWithoutChatInstanceInput
+    upsert?: UploadedDocUpsertWithoutChatInstanceInput
+    connect?: UploadedDocWhereUniqueInput
+    update?: XOR<XOR<UploadedDocUpdateToOneWithWhereWithoutChatInstanceInput, UploadedDocUpdateWithoutChatInstanceInput>, UploadedDocUncheckedUpdateWithoutChatInstanceInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutAllChatsNestedInput = {
+    create?: XOR<UserCreateWithoutAllChatsInput, UserUncheckedCreateWithoutAllChatsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAllChatsInput
+    upsert?: UserUpsertWithoutAllChatsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAllChatsInput, UserUpdateWithoutAllChatsInput>, UserUncheckedUpdateWithoutAllChatsInput>
+  }
+
+  export type ChatCreateNestedOneWithoutRelatedDocInput = {
+    create?: XOR<ChatCreateWithoutRelatedDocInput, ChatUncheckedCreateWithoutRelatedDocInput>
+    connectOrCreate?: ChatCreateOrConnectWithoutRelatedDocInput
+    connect?: ChatWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutAllUploadedDocsInput = {
+    create?: XOR<UserCreateWithoutAllUploadedDocsInput, UserUncheckedCreateWithoutAllUploadedDocsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAllUploadedDocsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ChatUncheckedCreateNestedOneWithoutRelatedDocInput = {
+    create?: XOR<ChatCreateWithoutRelatedDocInput, ChatUncheckedCreateWithoutRelatedDocInput>
+    connectOrCreate?: ChatCreateOrConnectWithoutRelatedDocInput
+    connect?: ChatWhereUniqueInput
+  }
+
+  export type ChatUpdateOneWithoutRelatedDocNestedInput = {
+    create?: XOR<ChatCreateWithoutRelatedDocInput, ChatUncheckedCreateWithoutRelatedDocInput>
+    connectOrCreate?: ChatCreateOrConnectWithoutRelatedDocInput
+    upsert?: ChatUpsertWithoutRelatedDocInput
+    disconnect?: ChatWhereInput | boolean
+    delete?: ChatWhereInput | boolean
+    connect?: ChatWhereUniqueInput
+    update?: XOR<XOR<ChatUpdateToOneWithWhereWithoutRelatedDocInput, ChatUpdateWithoutRelatedDocInput>, ChatUncheckedUpdateWithoutRelatedDocInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutAllUploadedDocsNestedInput = {
+    create?: XOR<UserCreateWithoutAllUploadedDocsInput, UserUncheckedCreateWithoutAllUploadedDocsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAllUploadedDocsInput
+    upsert?: UserUpsertWithoutAllUploadedDocsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAllUploadedDocsInput, UserUpdateWithoutAllUploadedDocsInput>, UserUncheckedUpdateWithoutAllUploadedDocsInput>
+  }
+
+  export type ChatUncheckedUpdateOneWithoutRelatedDocNestedInput = {
+    create?: XOR<ChatCreateWithoutRelatedDocInput, ChatUncheckedCreateWithoutRelatedDocInput>
+    connectOrCreate?: ChatCreateOrConnectWithoutRelatedDocInput
+    upsert?: ChatUpsertWithoutRelatedDocInput
+    disconnect?: ChatWhereInput | boolean
+    delete?: ChatWhereInput | boolean
+    connect?: ChatWhereUniqueInput
+    update?: XOR<XOR<ChatUpdateToOneWithWhereWithoutRelatedDocInput, ChatUpdateWithoutRelatedDocInput>, ChatUncheckedUpdateWithoutRelatedDocInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -3989,6 +7039,396 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type ChatCreateWithoutUserInput = {
+    id?: number
+    messages?: ChatCreatemessagesInput | string[]
+    chatSummary: string
+    timestamp?: Date | string
+    relatedDoc: UploadedDocCreateNestedOneWithoutChatInstanceInput
+  }
+
+  export type ChatUncheckedCreateWithoutUserInput = {
+    id?: number
+    messages?: ChatCreatemessagesInput | string[]
+    chatSummary: string
+    uploadedDocId: number
+    timestamp?: Date | string
+  }
+
+  export type ChatCreateOrConnectWithoutUserInput = {
+    where: ChatWhereUniqueInput
+    create: XOR<ChatCreateWithoutUserInput, ChatUncheckedCreateWithoutUserInput>
+  }
+
+  export type ChatCreateManyUserInputEnvelope = {
+    data: ChatCreateManyUserInput | ChatCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UploadedDocCreateWithoutUserInput = {
+    id?: number
+    relatedFile: string
+    timestamp?: Date | string
+    chatInstance?: ChatCreateNestedOneWithoutRelatedDocInput
+  }
+
+  export type UploadedDocUncheckedCreateWithoutUserInput = {
+    id?: number
+    relatedFile: string
+    timestamp?: Date | string
+    chatInstance?: ChatUncheckedCreateNestedOneWithoutRelatedDocInput
+  }
+
+  export type UploadedDocCreateOrConnectWithoutUserInput = {
+    where: UploadedDocWhereUniqueInput
+    create: XOR<UploadedDocCreateWithoutUserInput, UploadedDocUncheckedCreateWithoutUserInput>
+  }
+
+  export type UploadedDocCreateManyUserInputEnvelope = {
+    data: UploadedDocCreateManyUserInput | UploadedDocCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ChatUpsertWithWhereUniqueWithoutUserInput = {
+    where: ChatWhereUniqueInput
+    update: XOR<ChatUpdateWithoutUserInput, ChatUncheckedUpdateWithoutUserInput>
+    create: XOR<ChatCreateWithoutUserInput, ChatUncheckedCreateWithoutUserInput>
+  }
+
+  export type ChatUpdateWithWhereUniqueWithoutUserInput = {
+    where: ChatWhereUniqueInput
+    data: XOR<ChatUpdateWithoutUserInput, ChatUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ChatUpdateManyWithWhereWithoutUserInput = {
+    where: ChatScalarWhereInput
+    data: XOR<ChatUpdateManyMutationInput, ChatUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ChatScalarWhereInput = {
+    AND?: ChatScalarWhereInput | ChatScalarWhereInput[]
+    OR?: ChatScalarWhereInput[]
+    NOT?: ChatScalarWhereInput | ChatScalarWhereInput[]
+    id?: IntFilter<"Chat"> | number
+    messages?: StringNullableListFilter<"Chat">
+    chatSummary?: StringFilter<"Chat"> | string
+    uploadedDocId?: IntFilter<"Chat"> | number
+    userId?: IntFilter<"Chat"> | number
+    timestamp?: DateTimeFilter<"Chat"> | Date | string
+  }
+
+  export type UploadedDocUpsertWithWhereUniqueWithoutUserInput = {
+    where: UploadedDocWhereUniqueInput
+    update: XOR<UploadedDocUpdateWithoutUserInput, UploadedDocUncheckedUpdateWithoutUserInput>
+    create: XOR<UploadedDocCreateWithoutUserInput, UploadedDocUncheckedCreateWithoutUserInput>
+  }
+
+  export type UploadedDocUpdateWithWhereUniqueWithoutUserInput = {
+    where: UploadedDocWhereUniqueInput
+    data: XOR<UploadedDocUpdateWithoutUserInput, UploadedDocUncheckedUpdateWithoutUserInput>
+  }
+
+  export type UploadedDocUpdateManyWithWhereWithoutUserInput = {
+    where: UploadedDocScalarWhereInput
+    data: XOR<UploadedDocUpdateManyMutationInput, UploadedDocUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type UploadedDocScalarWhereInput = {
+    AND?: UploadedDocScalarWhereInput | UploadedDocScalarWhereInput[]
+    OR?: UploadedDocScalarWhereInput[]
+    NOT?: UploadedDocScalarWhereInput | UploadedDocScalarWhereInput[]
+    id?: IntFilter<"UploadedDoc"> | number
+    relatedFile?: StringFilter<"UploadedDoc"> | string
+    timestamp?: DateTimeFilter<"UploadedDoc"> | Date | string
+    userId?: IntFilter<"UploadedDoc"> | number
+  }
+
+  export type UploadedDocCreateWithoutChatInstanceInput = {
+    id?: number
+    relatedFile: string
+    timestamp?: Date | string
+    user: UserCreateNestedOneWithoutAllUploadedDocsInput
+  }
+
+  export type UploadedDocUncheckedCreateWithoutChatInstanceInput = {
+    id?: number
+    relatedFile: string
+    timestamp?: Date | string
+    userId: number
+  }
+
+  export type UploadedDocCreateOrConnectWithoutChatInstanceInput = {
+    where: UploadedDocWhereUniqueInput
+    create: XOR<UploadedDocCreateWithoutChatInstanceInput, UploadedDocUncheckedCreateWithoutChatInstanceInput>
+  }
+
+  export type UserCreateWithoutAllChatsInput = {
+    emailAddress: string
+    userName: string
+    role?: $Enums.UserRole
+    uploadCount: number
+    password: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    plan?: $Enums.UserPlan
+    uploadLimit: number
+    allUploadedDocs?: UploadedDocCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutAllChatsInput = {
+    id?: number
+    emailAddress: string
+    userName: string
+    role?: $Enums.UserRole
+    uploadCount: number
+    password: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    plan?: $Enums.UserPlan
+    uploadLimit: number
+    allUploadedDocs?: UploadedDocUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutAllChatsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAllChatsInput, UserUncheckedCreateWithoutAllChatsInput>
+  }
+
+  export type UploadedDocUpsertWithoutChatInstanceInput = {
+    update: XOR<UploadedDocUpdateWithoutChatInstanceInput, UploadedDocUncheckedUpdateWithoutChatInstanceInput>
+    create: XOR<UploadedDocCreateWithoutChatInstanceInput, UploadedDocUncheckedCreateWithoutChatInstanceInput>
+    where?: UploadedDocWhereInput
+  }
+
+  export type UploadedDocUpdateToOneWithWhereWithoutChatInstanceInput = {
+    where?: UploadedDocWhereInput
+    data: XOR<UploadedDocUpdateWithoutChatInstanceInput, UploadedDocUncheckedUpdateWithoutChatInstanceInput>
+  }
+
+  export type UploadedDocUpdateWithoutChatInstanceInput = {
+    relatedFile?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAllUploadedDocsNestedInput
+  }
+
+  export type UploadedDocUncheckedUpdateWithoutChatInstanceInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    relatedFile?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type UserUpsertWithoutAllChatsInput = {
+    update: XOR<UserUpdateWithoutAllChatsInput, UserUncheckedUpdateWithoutAllChatsInput>
+    create: XOR<UserCreateWithoutAllChatsInput, UserUncheckedCreateWithoutAllChatsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAllChatsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAllChatsInput, UserUncheckedUpdateWithoutAllChatsInput>
+  }
+
+  export type UserUpdateWithoutAllChatsInput = {
+    emailAddress?: StringFieldUpdateOperationsInput | string
+    userName?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    uploadCount?: IntFieldUpdateOperationsInput | number
+    password?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
+    uploadLimit?: IntFieldUpdateOperationsInput | number
+    allUploadedDocs?: UploadedDocUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAllChatsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    emailAddress?: StringFieldUpdateOperationsInput | string
+    userName?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    uploadCount?: IntFieldUpdateOperationsInput | number
+    password?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
+    uploadLimit?: IntFieldUpdateOperationsInput | number
+    allUploadedDocs?: UploadedDocUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ChatCreateWithoutRelatedDocInput = {
+    id?: number
+    messages?: ChatCreatemessagesInput | string[]
+    chatSummary: string
+    timestamp?: Date | string
+    user: UserCreateNestedOneWithoutAllChatsInput
+  }
+
+  export type ChatUncheckedCreateWithoutRelatedDocInput = {
+    id?: number
+    messages?: ChatCreatemessagesInput | string[]
+    chatSummary: string
+    userId: number
+    timestamp?: Date | string
+  }
+
+  export type ChatCreateOrConnectWithoutRelatedDocInput = {
+    where: ChatWhereUniqueInput
+    create: XOR<ChatCreateWithoutRelatedDocInput, ChatUncheckedCreateWithoutRelatedDocInput>
+  }
+
+  export type UserCreateWithoutAllUploadedDocsInput = {
+    emailAddress: string
+    userName: string
+    role?: $Enums.UserRole
+    uploadCount: number
+    password: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    plan?: $Enums.UserPlan
+    uploadLimit: number
+    allChats?: ChatCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutAllUploadedDocsInput = {
+    id?: number
+    emailAddress: string
+    userName: string
+    role?: $Enums.UserRole
+    uploadCount: number
+    password: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    plan?: $Enums.UserPlan
+    uploadLimit: number
+    allChats?: ChatUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutAllUploadedDocsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAllUploadedDocsInput, UserUncheckedCreateWithoutAllUploadedDocsInput>
+  }
+
+  export type ChatUpsertWithoutRelatedDocInput = {
+    update: XOR<ChatUpdateWithoutRelatedDocInput, ChatUncheckedUpdateWithoutRelatedDocInput>
+    create: XOR<ChatCreateWithoutRelatedDocInput, ChatUncheckedCreateWithoutRelatedDocInput>
+    where?: ChatWhereInput
+  }
+
+  export type ChatUpdateToOneWithWhereWithoutRelatedDocInput = {
+    where?: ChatWhereInput
+    data: XOR<ChatUpdateWithoutRelatedDocInput, ChatUncheckedUpdateWithoutRelatedDocInput>
+  }
+
+  export type ChatUpdateWithoutRelatedDocInput = {
+    messages?: ChatUpdatemessagesInput | string[]
+    chatSummary?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAllChatsNestedInput
+  }
+
+  export type ChatUncheckedUpdateWithoutRelatedDocInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    messages?: ChatUpdatemessagesInput | string[]
+    chatSummary?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUpsertWithoutAllUploadedDocsInput = {
+    update: XOR<UserUpdateWithoutAllUploadedDocsInput, UserUncheckedUpdateWithoutAllUploadedDocsInput>
+    create: XOR<UserCreateWithoutAllUploadedDocsInput, UserUncheckedCreateWithoutAllUploadedDocsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAllUploadedDocsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAllUploadedDocsInput, UserUncheckedUpdateWithoutAllUploadedDocsInput>
+  }
+
+  export type UserUpdateWithoutAllUploadedDocsInput = {
+    emailAddress?: StringFieldUpdateOperationsInput | string
+    userName?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    uploadCount?: IntFieldUpdateOperationsInput | number
+    password?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
+    uploadLimit?: IntFieldUpdateOperationsInput | number
+    allChats?: ChatUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAllUploadedDocsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    emailAddress?: StringFieldUpdateOperationsInput | string
+    userName?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    uploadCount?: IntFieldUpdateOperationsInput | number
+    password?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
+    uploadLimit?: IntFieldUpdateOperationsInput | number
+    allChats?: ChatUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ChatCreateManyUserInput = {
+    id?: number
+    messages?: ChatCreatemessagesInput | string[]
+    chatSummary: string
+    uploadedDocId: number
+    timestamp?: Date | string
+  }
+
+  export type UploadedDocCreateManyUserInput = {
+    id?: number
+    relatedFile: string
+    timestamp?: Date | string
+  }
+
+  export type ChatUpdateWithoutUserInput = {
+    messages?: ChatUpdatemessagesInput | string[]
+    chatSummary?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    relatedDoc?: UploadedDocUpdateOneRequiredWithoutChatInstanceNestedInput
+  }
+
+  export type ChatUncheckedUpdateWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    messages?: ChatUpdatemessagesInput | string[]
+    chatSummary?: StringFieldUpdateOperationsInput | string
+    uploadedDocId?: IntFieldUpdateOperationsInput | number
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChatUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    messages?: ChatUpdatemessagesInput | string[]
+    chatSummary?: StringFieldUpdateOperationsInput | string
+    uploadedDocId?: IntFieldUpdateOperationsInput | number
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UploadedDocUpdateWithoutUserInput = {
+    relatedFile?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    chatInstance?: ChatUpdateOneWithoutRelatedDocNestedInput
+  }
+
+  export type UploadedDocUncheckedUpdateWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    relatedFile?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    chatInstance?: ChatUncheckedUpdateOneWithoutRelatedDocNestedInput
+  }
+
+  export type UploadedDocUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    relatedFile?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

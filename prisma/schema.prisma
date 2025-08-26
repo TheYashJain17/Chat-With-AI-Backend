@@ -19,7 +19,8 @@ model User {
   updatedAt    DateTime @updatedAt
   plan         UserPlan @default(FREE)
   uploadLimit  Int
-  uploadedDocs String[]
+  allChats Chat[]
+  allUploadedDocs UploadedDoc[]
 
 
 }
@@ -37,11 +38,28 @@ model Otp {
 
 model Chat{
 
-  id String @id
+  id Int @unique @default(autoincrement())
   messages String[]
-  associatedFilePath String
+  chatSummary String
+  uploadedDocId Int @unique
+  relatedDoc UploadedDoc @relation(fields: [uploadedDocId], references: [id])
+  userId Int
+  timestamp DateTime @default(now())
+  user User @relation(fields: [userId], references: [id])
 
 }
+
+model UploadedDoc{
+
+  id Int @unique @default(autoincrement())
+  relatedFile String
+  timestamp DateTime @default(now())
+  userId Int
+  chatInstance Chat? 
+  user User @relation(fields: [userId] , references: [id])
+
+}
+
 
 enum UserRole {
   USER
@@ -53,3 +71,26 @@ enum UserPlan {
   PRO
   ENTERPRISE
 }
+
+
+
+// model Chat{
+
+//   id String @id
+//   messages String[]
+//   associatedFilePath String
+//   chatSummary String
+//   userId Int 
+//   user User @relation(fields: [userId] , references: [id])
+
+// }
+
+// model UploadedDoc{
+
+//   id Int @id @default(autoincrement())
+//   time DateTime @default(now())
+//   filePath String
+//   userId Int
+//   user User @relation(fields: [userId], references: [id])
+
+// }
