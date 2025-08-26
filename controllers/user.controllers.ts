@@ -565,14 +565,13 @@ export const _updateUploadCountAndFilePath = async(userId: string, filePath: str
             },
             data: {
 
-                uploadedDocs: {
+                allUploadedDocs: {
 
-                    create: {
+                   create: {
 
-                        filePath
+                    relatedFile: filePath
 
-                    }
-
+                   }
                 },
 
                 uploadCount: {
