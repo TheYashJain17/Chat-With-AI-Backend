@@ -60,3 +60,41 @@ export const getAllChatInstances = async(req: Request, res: Response): Promise<v
     }
 
 }
+
+export const getAllChatMessages = async(req: Request, res: Response): Promise<void> => {
+
+    try {
+
+        const {chatId} = req.query;
+
+        if(!chatId){
+
+            errorResponse(req,res,400,"Please Provide Chat Id");
+            return;
+
+        }
+
+        const chatInstance = await prisma.chat.findFirst({
+
+            where: {id: +chatId},
+
+        });
+
+        if(!chatInstance){
+
+            errorResponse(req,res,404,"Couldnt Find The Chat Instance");
+            return;
+
+        }
+
+        successResponse(req,res,200,chatInstance);
+
+    } catch (error) {
+
+        console.log(error);
+
+        errorResponse(req,res,500,"Internal Server Error");
+        
+    }
+
+}
