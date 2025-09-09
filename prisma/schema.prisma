@@ -38,8 +38,8 @@ model Otp {
 
 model Chat{
 
-  id Int @unique @default(autoincrement())
-  messages String[]
+  id Int @id @default(autoincrement())
+  messages Json[]
   chatSummary String
   uploadedDocId Int @unique
   relatedDoc UploadedDoc @relation(fields: [uploadedDocId], references: [id])

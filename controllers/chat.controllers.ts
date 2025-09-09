@@ -1,20 +1,151 @@
 import { Request, Response } from "express";
 import {v4 as uuidV4} from "uuid";
 import errorResponse from "../src/utils/utilities/errorResponse";
-import { PrismaClient } from "../src/generated/prisma";
+import { Prisma, PrismaClient } from "../src/generated/prisma";
 import successResponse from "../src/utils/utilities/successResponse";
 
 const prisma = new PrismaClient();
 
-export const addUserMessgesToDb = async(req: Request, res: Response):Promise<void> => {
+// export const addUserMessgesToDb = async(req: Request, res: Response):Promise<void> => {
+
+//     try {
+        
+//         const userId = req.user?.id;
+
+//         if(!userId){
+
+//             errorResponse(req,res,401,"Not Authenticated");
+//             return;
+
+//         }
+
+//        const {uploadedDocId, message, chatId}: {uploadedDocId: string, message: {role: string, message: string}, chatId: string} = req.body;
+
+//         if(!uploadedDocId || !message || !chatId){
+
+//             errorResponse(req,res,400,"Please Provide All Data");
+//             return;
+
+//         }
+
+//         let chat = await prisma.chat.findUnique({
+
+//             where: {id: +chatId}
+
+//         })
+
+//         if(!chat){
+
+//             chat = await prisma.chat.create({
+
+//                 data:{
+
+//                     messages: [message],
+//                     uploadedDocId: +uploadedDocId,
+//                     userId: +userId,
+//                     chatSummary: ""
+
+
+//                 }
+
+//             })
+
+//         }else{
+
+//             chat = await prisma.chat.update({
+
+//                 where: {uploadedDocId: +uploadedDocId},
+
+//                 data:{
+
+//                     messages:{
+
+//                         push: message,
+
+//                     }
+
+//                 }
+
+//             })
+
+//         }
+
+
+
+//     } catch (error) {
+
+//         console.log(error);
+
+//         errorResponse(req,res,500,"Internal Server Error");
+        
+//     }
+
+// }
+
+export const addUserMessgesToDb = async(req: Request, res:Response): Promise<void> => {
 
     try {
+        
+        const userId = req.user?.id;
+
+        if(!userId){
+
+            errorResponse(req,res,401,"Not Authenticated");
+            return;
+
+        }
+
+        const {uploadedDocId, chatId, messageObj}: {uploadedDocId: string, chatId: string, messageObj: {role: string, message: string}} = req.body;
+
+        if(!uploadedDocId || !chatId || !messageObj){
+
+            errorResponse(req,res,400,"Please Provide All Data");
+            return;
+
+        }
+
+        let chat = await prisma.chat.findUnique({where: {id: +chatId}});
+
+        if(!chat){
+
+            chat = await prisma.chat.create({
+
+                data: {
+
+                    userId: +userId,
+                    messages: [messageObj as Prisma.InputJsonValue],
+                    uploadedDocId: +uploadedDocId,
+                    chatSummary: "",
+
+                }
+
+            })
+
+        }else{
+
+            const updatedMessages = [...chat.messages, messageObj];
+
+            chat = await prisma.chat.update({
+
+                where: {id: +chatId},
+                data:{
+
+                    messages: updatedMessages as Prisma.InputJsonValue[],
+                    uploadedDocId: +uploadedDocId,
+                    userId: +userId,
+
+                }
+
+            })
+
+        }
+
+        successResponse(req,res,201,chat);
 
 
     } catch (error) {
 
         console.log(error);
-
         errorResponse(req,res,500,"Internal Server Error");
         
     }

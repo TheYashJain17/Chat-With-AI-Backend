@@ -279,8 +279,8 @@ export namespace Prisma {
   export import Exact = $Public.Exact
 
   /**
-   * Prisma Client JS version: 6.14.0
-   * Query Engine version: 717184b7b35ea05dfa71a3236b7af656013e1e49
+   * Prisma Client JS version: 6.15.0
+   * Query Engine version: 85179d7826409ee107a6ba334b5e305ae3fba9fb
    */
   export type PrismaVersion = {
     client: string
@@ -3622,7 +3622,7 @@ export namespace Prisma {
 
   export type ChatGroupByOutputType = {
     id: number
-    messages: string[]
+    messages: JsonValue[]
     chatSummary: string
     uploadedDocId: number
     userId: number
@@ -3712,7 +3712,7 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
-      messages: string[]
+      messages: Prisma.JsonValue[]
       chatSummary: string
       uploadedDocId: number
       userId: number
@@ -4143,7 +4143,7 @@ export namespace Prisma {
    */
   interface ChatFieldRefs {
     readonly id: FieldRef<"Chat", 'Int'>
-    readonly messages: FieldRef<"Chat", 'String[]'>
+    readonly messages: FieldRef<"Chat", 'Json[]'>
     readonly chatSummary: FieldRef<"Chat", 'String'>
     readonly uploadedDocId: FieldRef<"Chat", 'Int'>
     readonly userId: FieldRef<"Chat", 'Int'>
@@ -5831,6 +5831,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Json[]'
+   */
+  export type ListJsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -5996,7 +6010,7 @@ export namespace Prisma {
     OR?: ChatWhereInput[]
     NOT?: ChatWhereInput | ChatWhereInput[]
     id?: IntFilter<"Chat"> | number
-    messages?: StringNullableListFilter<"Chat">
+    messages?: JsonNullableListFilter<"Chat">
     chatSummary?: StringFilter<"Chat"> | string
     uploadedDocId?: IntFilter<"Chat"> | number
     userId?: IntFilter<"Chat"> | number
@@ -6022,7 +6036,7 @@ export namespace Prisma {
     AND?: ChatWhereInput | ChatWhereInput[]
     OR?: ChatWhereInput[]
     NOT?: ChatWhereInput | ChatWhereInput[]
-    messages?: StringNullableListFilter<"Chat">
+    messages?: JsonNullableListFilter<"Chat">
     chatSummary?: StringFilter<"Chat"> | string
     userId?: IntFilter<"Chat"> | number
     timestamp?: DateTimeFilter<"Chat"> | Date | string
@@ -6049,7 +6063,7 @@ export namespace Prisma {
     OR?: ChatScalarWhereWithAggregatesInput[]
     NOT?: ChatScalarWhereWithAggregatesInput | ChatScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Chat"> | number
-    messages?: StringNullableListFilter<"Chat">
+    messages?: JsonNullableListFilter<"Chat">
     chatSummary?: StringWithAggregatesFilter<"Chat"> | string
     uploadedDocId?: IntWithAggregatesFilter<"Chat"> | number
     userId?: IntWithAggregatesFilter<"Chat"> | number
@@ -6269,7 +6283,7 @@ export namespace Prisma {
 
   export type ChatCreateInput = {
     id?: number
-    messages?: ChatCreatemessagesInput | string[]
+    messages?: ChatCreatemessagesInput | InputJsonValue[]
     chatSummary: string
     timestamp?: Date | string
     relatedDoc: UploadedDocCreateNestedOneWithoutChatInstanceInput
@@ -6278,7 +6292,7 @@ export namespace Prisma {
 
   export type ChatUncheckedCreateInput = {
     id?: number
-    messages?: ChatCreatemessagesInput | string[]
+    messages?: ChatCreatemessagesInput | InputJsonValue[]
     chatSummary: string
     uploadedDocId: number
     userId: number
@@ -6286,7 +6300,7 @@ export namespace Prisma {
   }
 
   export type ChatUpdateInput = {
-    messages?: ChatUpdatemessagesInput | string[]
+    messages?: ChatUpdatemessagesInput | InputJsonValue[]
     chatSummary?: StringFieldUpdateOperationsInput | string
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
     relatedDoc?: UploadedDocUpdateOneRequiredWithoutChatInstanceNestedInput
@@ -6295,7 +6309,7 @@ export namespace Prisma {
 
   export type ChatUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
-    messages?: ChatUpdatemessagesInput | string[]
+    messages?: ChatUpdatemessagesInput | InputJsonValue[]
     chatSummary?: StringFieldUpdateOperationsInput | string
     uploadedDocId?: IntFieldUpdateOperationsInput | number
     userId?: IntFieldUpdateOperationsInput | number
@@ -6304,7 +6318,7 @@ export namespace Prisma {
 
   export type ChatCreateManyInput = {
     id?: number
-    messages?: ChatCreatemessagesInput | string[]
+    messages?: ChatCreatemessagesInput | InputJsonValue[]
     chatSummary: string
     uploadedDocId: number
     userId: number
@@ -6312,14 +6326,14 @@ export namespace Prisma {
   }
 
   export type ChatUpdateManyMutationInput = {
-    messages?: ChatUpdatemessagesInput | string[]
+    messages?: ChatUpdatemessagesInput | InputJsonValue[]
     chatSummary?: StringFieldUpdateOperationsInput | string
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ChatUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
-    messages?: ChatUpdatemessagesInput | string[]
+    messages?: ChatUpdatemessagesInput | InputJsonValue[]
     chatSummary?: StringFieldUpdateOperationsInput | string
     uploadedDocId?: IntFieldUpdateOperationsInput | number
     userId?: IntFieldUpdateOperationsInput | number
@@ -6613,12 +6627,18 @@ export namespace Prisma {
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
   }
+  export type JsonNullableListFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableListFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableListFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableListFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableListFilterBase<$PrismaModel>>, 'path'>>
 
-  export type StringNullableListFilter<$PrismaModel = never> = {
-    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    has?: string | StringFieldRefInput<$PrismaModel> | null
-    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
-    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+  export type JsonNullableListFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel> | null
+    has?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    hasEvery?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel>
+    hasSome?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel>
     isEmpty?: boolean
   }
 
@@ -6818,7 +6838,7 @@ export namespace Prisma {
   }
 
   export type ChatCreatemessagesInput = {
-    set: string[]
+    set: InputJsonValue[]
   }
 
   export type UploadedDocCreateNestedOneWithoutChatInstanceInput = {
@@ -6834,8 +6854,8 @@ export namespace Prisma {
   }
 
   export type ChatUpdatemessagesInput = {
-    set?: string[]
-    push?: string | string[]
+    set?: InputJsonValue[]
+    push?: InputJsonValue | InputJsonValue[]
   }
 
   export type UploadedDocUpdateOneRequiredWithoutChatInstanceNestedInput = {
@@ -7043,7 +7063,7 @@ export namespace Prisma {
 
   export type ChatCreateWithoutUserInput = {
     id?: number
-    messages?: ChatCreatemessagesInput | string[]
+    messages?: ChatCreatemessagesInput | InputJsonValue[]
     chatSummary: string
     timestamp?: Date | string
     relatedDoc: UploadedDocCreateNestedOneWithoutChatInstanceInput
@@ -7051,7 +7071,7 @@ export namespace Prisma {
 
   export type ChatUncheckedCreateWithoutUserInput = {
     id?: number
-    messages?: ChatCreatemessagesInput | string[]
+    messages?: ChatCreatemessagesInput | InputJsonValue[]
     chatSummary: string
     uploadedDocId: number
     timestamp?: Date | string
@@ -7112,7 +7132,7 @@ export namespace Prisma {
     OR?: ChatScalarWhereInput[]
     NOT?: ChatScalarWhereInput | ChatScalarWhereInput[]
     id?: IntFilter<"Chat"> | number
-    messages?: StringNullableListFilter<"Chat">
+    messages?: JsonNullableListFilter<"Chat">
     chatSummary?: StringFilter<"Chat"> | string
     uploadedDocId?: IntFilter<"Chat"> | number
     userId?: IntFilter<"Chat"> | number
@@ -7260,7 +7280,7 @@ export namespace Prisma {
 
   export type ChatCreateWithoutRelatedDocInput = {
     id?: number
-    messages?: ChatCreatemessagesInput | string[]
+    messages?: ChatCreatemessagesInput | InputJsonValue[]
     chatSummary: string
     timestamp?: Date | string
     user: UserCreateNestedOneWithoutAllChatsInput
@@ -7268,7 +7288,7 @@ export namespace Prisma {
 
   export type ChatUncheckedCreateWithoutRelatedDocInput = {
     id?: number
-    messages?: ChatCreatemessagesInput | string[]
+    messages?: ChatCreatemessagesInput | InputJsonValue[]
     chatSummary: string
     userId: number
     timestamp?: Date | string
@@ -7323,7 +7343,7 @@ export namespace Prisma {
   }
 
   export type ChatUpdateWithoutRelatedDocInput = {
-    messages?: ChatUpdatemessagesInput | string[]
+    messages?: ChatUpdatemessagesInput | InputJsonValue[]
     chatSummary?: StringFieldUpdateOperationsInput | string
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAllChatsNestedInput
@@ -7331,7 +7351,7 @@ export namespace Prisma {
 
   export type ChatUncheckedUpdateWithoutRelatedDocInput = {
     id?: IntFieldUpdateOperationsInput | number
-    messages?: ChatUpdatemessagesInput | string[]
+    messages?: ChatUpdatemessagesInput | InputJsonValue[]
     chatSummary?: StringFieldUpdateOperationsInput | string
     userId?: IntFieldUpdateOperationsInput | number
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -7377,7 +7397,7 @@ export namespace Prisma {
 
   export type ChatCreateManyUserInput = {
     id?: number
-    messages?: ChatCreatemessagesInput | string[]
+    messages?: ChatCreatemessagesInput | InputJsonValue[]
     chatSummary: string
     uploadedDocId: number
     timestamp?: Date | string
@@ -7390,7 +7410,7 @@ export namespace Prisma {
   }
 
   export type ChatUpdateWithoutUserInput = {
-    messages?: ChatUpdatemessagesInput | string[]
+    messages?: ChatUpdatemessagesInput | InputJsonValue[]
     chatSummary?: StringFieldUpdateOperationsInput | string
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
     relatedDoc?: UploadedDocUpdateOneRequiredWithoutChatInstanceNestedInput
@@ -7398,7 +7418,7 @@ export namespace Prisma {
 
   export type ChatUncheckedUpdateWithoutUserInput = {
     id?: IntFieldUpdateOperationsInput | number
-    messages?: ChatUpdatemessagesInput | string[]
+    messages?: ChatUpdatemessagesInput | InputJsonValue[]
     chatSummary?: StringFieldUpdateOperationsInput | string
     uploadedDocId?: IntFieldUpdateOperationsInput | number
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -7406,7 +7426,7 @@ export namespace Prisma {
 
   export type ChatUncheckedUpdateManyWithoutUserInput = {
     id?: IntFieldUpdateOperationsInput | number
-    messages?: ChatUpdatemessagesInput | string[]
+    messages?: ChatUpdatemessagesInput | InputJsonValue[]
     chatSummary?: StringFieldUpdateOperationsInput | string
     uploadedDocId?: IntFieldUpdateOperationsInput | number
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
