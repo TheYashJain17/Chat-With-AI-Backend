@@ -545,6 +545,44 @@ export const updateUserPlan = async (req: Request, res: Response): Promise<void>
 
 }
 
+export const getUploadedDocumentId = async(req: Request, res: Response): Promise<void> => {
+
+    try {
+        
+        const {eventId} = req.query;
+
+        if(!eventId){
+
+            errorResponse(req,res,400,"Please Provide Event Id");
+            return;
+
+        }
+
+        const uploadedDocumentId = await prisma.uploadedDocResult.findFirst({
+
+            where: {eventId: eventId as string}
+
+        })
+
+        if(!uploadedDocumentId){
+
+            errorResponse(req,res,404,"There is no document id with this event id");
+            return;
+
+        }
+
+        successResponse(req,res,200,{documentId: uploadedDocumentId?.uploadedDocumentId})
+
+    } catch (error) {
+
+        console.log(error);
+
+        errorResponse(req,res,500,"Internal Server Error");
+        
+    }
+
+}
+
 export const _updateUploadCountAndFilePath = async(userId: string, filePath: string): Promise<number | void> => {
 
     try {
@@ -600,6 +638,41 @@ export const _updateUploadCountAndFilePath = async(userId: string, filePath: str
         console.log(error);
 
         throw new Error(JSON.stringify(error));
+        
+    }
+
+}
+
+
+export const _addDocumentIdInRespectOfEventId = async(userId: number , uploadedDocumentId: number , eventId: string): Promise<void> => {
+
+    try {
+        
+        if(!userId || !uploadedDocumentId || !eventId){
+
+            throw new Error("Please Provide User Id , Uploaded Document Id And Event Id");
+            
+        }
+
+        console.log("The data i am getting from _addDocumentIdInRespectOfEventId is", userId, uploadedDocumentId, eventId);
+
+        await prisma.uploadedDocResult.create({
+
+            data: {
+
+                eventId,
+                userId,
+                uploadedDocumentId
+
+            }
+
+        })
+
+    } catch (error) {
+
+        console.log(error);
+
+        throw error;
         
     }
 

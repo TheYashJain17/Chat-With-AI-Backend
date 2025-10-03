@@ -136,7 +136,7 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 
         }
 
-        successResponse(req, res, 200, "File Uploaded Successfully");
+        successResponse(req, res, 200, {message: "File Uploaded Successfully", id: ids[0]});
 
         let fileExentsion = path.extname(file.originalname).toLowerCase();
         console.log("file extension is", fileExentsion)

@@ -3,7 +3,7 @@ import getInngestClient from "../inngestClient/innngest.client";
 import fs from "fs";
 
 import { config } from "dotenv";
-import { _updateUploadCountAndFilePath } from "../../../../controllers/user.controllers";
+import { _addDocumentIdInRespectOfEventId, _updateUploadCountAndFilePath } from "../../../../controllers/user.controllers";
 
 config();
 
@@ -17,6 +17,8 @@ export const onFileUpload = getInngestClient?.createFunction(
         try {
 
             const {file, userId} = event?.data;
+
+            const eventId = event.id;
 
             // console.log("The file we are getting is line 20 inngest event",file);
 
@@ -45,20 +47,22 @@ export const onFileUpload = getInngestClient?.createFunction(
 
             if(data){
 
-                const updatedUser = await _updateUploadCountAndFilePath(userId, data?.path);
+                const uploadedDocumentId = await _updateUploadCountAndFilePath(userId, data?.path);
 
-                if(!updatedUser){
+                if(!uploadedDocumentId){
 
                     console.log("Failed to add the file");
 
                 }
 
                 console.log("File added successfully");
-
+                
+                await _addDocumentIdInRespectOfEventId(userId, uploadedDocumentId as number, eventId as string);
             }
 
 
             console.log("The bucket is", data);
+
             // console.log("The error is", error);
 
             return {data,error};
