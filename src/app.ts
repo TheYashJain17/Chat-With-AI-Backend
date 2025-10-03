@@ -3,6 +3,7 @@ import morgan from "morgan";
 import cors from "cors";
 import userRouter from "./routes/user.routes";
 import fileRouter from "./routes/file.routes";
+import chatRouter from "./routes/chat.routes";
 import {serve} from "inngest/express";
 import { onFileUpload } from "./utils/inngest/inngestEvents/uploadToSupabase.event";
 import getInngestClient from "./utils/inngest/inngestClient/innngest.client";
@@ -21,6 +22,7 @@ app?.use(morgan("dev"));
 
 app?.use("/api/v1/rag", userRouter);
 app?.use("/api/v1/rag", fileRouter);
+app?.use("/api/v1/rag", chatRouter);
 
 app?.use("/api/inngest", serve({
 

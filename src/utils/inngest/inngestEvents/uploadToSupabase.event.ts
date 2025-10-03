@@ -56,6 +56,8 @@ export const onFileUpload = getInngestClient?.createFunction(
                 }
 
                 console.log("File added successfully");
+
+                console.log("The event id i am adding in the below function is", eventId);
                 
                 await _addDocumentIdInRespectOfEventId(userId, uploadedDocumentId as number, eventId as string);
             }
