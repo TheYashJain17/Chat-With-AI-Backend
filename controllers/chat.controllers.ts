@@ -95,16 +95,16 @@ export const addUserMessgesToDb = async(req: Request, res:Response): Promise<voi
 
         }
 
-        const {uploadedDocId, chatId, messageObj}: {uploadedDocId: string, chatId: string, messageObj: {role: string, message: string}} = req.body;
+        const {uploadedDocId, chatId, messageObj}: {uploadedDocId: string, chatId?: string, messageObj: {role: string, message: string}} = req.body;
 
-        if(!uploadedDocId || !chatId || !messageObj){
+        if(!uploadedDocId || !messageObj){
 
             errorResponse(req,res,400,"Please Provide All Data");
             return;
 
         }
 
-        let chat = await prisma.chat.findUnique({where: {id: +chatId}});
+        let chat = await prisma.chat.findUnique({where: {id: Number(chatId?.toString())}});
 
         if(!chat){
 
@@ -127,7 +127,7 @@ export const addUserMessgesToDb = async(req: Request, res:Response): Promise<voi
 
             chat = await prisma.chat.update({
 
-                where: {id: +chatId},
+                where: {id: +chatId!},
                 data:{
 
                     messages: updatedMessages as Prisma.InputJsonValue[],

@@ -58,7 +58,6 @@ export const onFileUpload = getInngestClient?.createFunction(
             }
 
 
-
             console.log("The bucket is", data);
             // console.log("The error is", error);
 

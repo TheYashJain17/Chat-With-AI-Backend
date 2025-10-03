@@ -545,7 +545,7 @@ export const updateUserPlan = async (req: Request, res: Response): Promise<void>
 
 }
 
-export const _updateUploadCountAndFilePath = async(userId: string, filePath: string): Promise<User | void> => {
+export const _updateUploadCountAndFilePath = async(userId: string, filePath: string): Promise<number | void> => {
 
     try {
         
@@ -556,7 +556,18 @@ export const _updateUploadCountAndFilePath = async(userId: string, filePath: str
 
         }
 
-        const updatedDoc = await prisma.user.update({
+        const uploadedDoc = await prisma.uploadedDoc.create({
+
+            data: {
+
+                relatedFile: filePath,
+                userId: +userId
+
+            }
+
+        });
+
+        await prisma.user.update({
 
             where: {
 
@@ -564,15 +575,6 @@ export const _updateUploadCountAndFilePath = async(userId: string, filePath: str
 
             },
             data: {
-
-                allUploadedDocs: {
-
-                   create: {
-
-                    relatedFile: filePath
-
-                   }
-                },
 
                 uploadCount: {
 
@@ -584,13 +586,13 @@ export const _updateUploadCountAndFilePath = async(userId: string, filePath: str
 
         })
 
-        if(!updatedDoc){
+        if(!uploadedDoc){
 
             throw new Error("Failed To Add The Doc To User Profile");
 
         }
 
-        return updatedDoc;
+        return uploadedDoc?.id;
 
 
     } catch (error) {
