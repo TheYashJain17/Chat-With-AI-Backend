@@ -61,6 +61,15 @@ model UploadedDoc{
 }
 
 
+model UploadedDocResult{
+
+  eventId String @id
+  uploadedDocumentId Int @unique
+  createdAt DateTime @default(now())
+  userId Int
+
+}
+
 enum UserRole {
   USER
   ADMIN
@@ -74,23 +83,3 @@ enum UserPlan {
 
 
 
-// model Chat{
-
-//   id String @id
-//   messages String[]
-//   associatedFilePath String
-//   chatSummary String
-//   userId Int 
-//   user User @relation(fields: [userId] , references: [id])
-
-// }
-
-// model UploadedDoc{
-
-//   id Int @id @default(autoincrement())
-//   time DateTime @default(now())
-//   filePath String
-//   userId Int
-//   user User @relation(fields: [userId], references: [id])
-
-// }
