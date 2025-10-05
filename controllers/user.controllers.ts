@@ -461,6 +461,8 @@ export const loginUser = async (req: Request, res: Response): Promise<void> => {
 
         console.log("the login token we are getting is", loginToken)
 
+        res.cookie("jwt", loginToken, {httpOnly: true, secure: false, maxAge: 24 * 60 * 60 * 1000,path: "/"})
+
         successResponse(req, res, 200, { isLoggedIn: true, loginToken });
 
 

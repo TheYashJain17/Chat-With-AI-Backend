@@ -104,7 +104,14 @@ export const addUserMessgesToDb = async(req: Request, res:Response): Promise<voi
 
         }
 
-        let chat = await prisma.chat.findUnique({where: {id: Number(chatId?.toString())}});
+        let chat;
+
+        if(chatId){
+
+            chat = await prisma.chat.findUnique({where: {id: Number(chatId?.toString())}});
+
+        }
+
 
         if(!chat){
 
