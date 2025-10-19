@@ -15,6 +15,9 @@ import getAIEmbeddings from "../src/utils/utilities/getAIEmbeddings";
 import getQdrantClient from "../src/utils/utilities/getQdrantClient";
 import { GENERATE_SUMMARY } from "../src/utils/prompts/prompts";
 
+import {YoutubeLoader} from "@langchain/community/document_loaders/web/youtube";
+
+
 config();
 
 
@@ -191,6 +194,8 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
 
         const query: string = userQuery?.toString()?.toLowerCase() as string;
 
+        console.log("The query we are getting is", query);
+
         if (!query) {
 
             errorResponse(req, res, 400, "Please Provide Your query");
@@ -293,6 +298,43 @@ export const getSummaryOfUploadedFile = async (req: Request, res: Response): Pro
 
         errorResponse(req, res, 500, error ? JSON.stringify(error) : "Internal Server Error");
 
+    }
+
+}
+
+
+export const getYoutubeVideoScript = async(req: Request, res: Response): Promise<void> => {
+
+    try {
+        
+        const {url}: {url: string} = req.body;
+
+        if(!url){
+
+            errorResponse(req,res,400,"Please Provide Video URL");
+            return;
+
+        }
+
+        const loader = YoutubeLoader.createFromUrl(url, {addVideoInfo: true});
+
+        const docs = await loader.load();
+
+        if(!docs){
+
+            errorResponse(req,res,404,"There are no docs for this video");
+            return;
+
+        }
+
+        successResponse(req,res,200,docs);
+
+    } catch (error) {
+
+        console.log(error);
+
+        errorResponse(req,res,500,"Internal Server Error");
+        
     }
 
 }

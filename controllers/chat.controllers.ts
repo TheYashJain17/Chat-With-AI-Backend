@@ -97,9 +97,9 @@ export const addUserMessgesToDb = async(req: Request, res:Response): Promise<voi
 
         const {uploadedDocId, chatId, messageObj}: {uploadedDocId: string, chatId?: string, messageObj: {role: string, message: string}} = req.body;
 
-        if(!uploadedDocId || !messageObj){
+        if(!messageObj){
 
-            errorResponse(req,res,400,"Please Provide All Data");
+            errorResponse(req,res,400,"Please Provide Message");
             return;
 
         }
@@ -138,8 +138,6 @@ export const addUserMessgesToDb = async(req: Request, res:Response): Promise<voi
                 data:{
 
                     messages: updatedMessages as Prisma.InputJsonValue[],
-                    uploadedDocId: +uploadedDocId,
-                    userId: +userId,
 
                 }
 
