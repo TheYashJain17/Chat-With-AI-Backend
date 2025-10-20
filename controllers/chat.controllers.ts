@@ -162,6 +162,7 @@ export const getAllChatInstances = async(req: Request, res: Response): Promise<v
     try {
         
         const userId = req?.user?.id;
+        console.log("The user id we are getting is", userId);
 
         if(!userId){
 
