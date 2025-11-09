@@ -185,7 +185,17 @@ export const getAllChatInstances = async(req: Request, res: Response): Promise<v
 
         }
 
-        const allChatInstances = user?.allChats?.map((chat) => chat?.messages[0]);
+        const allChatInstances = user?.allChats?.map((chat) => {
+
+            return {
+
+                chatInstances: chat?.messages[0],
+                chatId: chat?.id
+
+            }
+
+        });
+
 
         successResponse(req,res,200,allChatInstances);
 
