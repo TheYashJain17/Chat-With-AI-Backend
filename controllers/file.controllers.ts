@@ -10,12 +10,16 @@ import successResponse from "../src/utils/utilities/successResponse";
 import { QdrantVectorStore } from "@langchain/qdrant";
 import getInngestClient from "../src/utils/inngest/inngestClient/innngest.client";
 import getAIResponse from "../src/utils/utilities/generateAIClient";
-import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
+import { ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
 import getAIEmbeddings from "../src/utils/utilities/getAIEmbeddings";
 import getQdrantClient from "../src/utils/utilities/getQdrantClient";
 import { GENERATE_SUMMARY } from "../src/utils/prompts/prompts";
 
-import {YoutubeLoader} from "@langchain/community/document_loaders/web/youtube";
+import { YoutubeLoader } from "@langchain/community/document_loaders/web/youtube";
+
+import { RunnableSequence } from "@langchain/core/runnables";
+import { StringOutputParser } from "@langchain/core/output_parsers";
+import { ChatPromptTemplate } from "@langchain/core/prompts";
 
 
 config();
@@ -139,7 +143,7 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 
         }
 
-        successResponse(req, res, 200, {message: "File Uploaded Successfully", id: ids[0]});
+        successResponse(req, res, 200, { message: "File Uploaded Successfully", id: ids[0] });
 
         let fileExentsion = path.extname(file.originalname).toLowerCase();
         console.log("file extension is", fileExentsion)
@@ -188,6 +192,8 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 
 export const contentRetrieverFromUploadedFile = async (req: Request, res: Response): Promise<void> => {
 
+    let streamingStarted = false;
+
     try {
 
         const { userQuery } = req.query;
@@ -205,11 +211,11 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
 
         const userId: string = req.user?.id as string;
 
-        if(!userId){
+        if (!userId) {
 
-            errorResponse(req,res,401,"Invalid User");
+            errorResponse(req, res, 401, "Invalid User");
             return;
-                
+
         }
 
         const embeddings = getAIEmbeddings();
@@ -218,32 +224,99 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
 
         const retriever = (quadrantClient as QdrantVectorStore).asRetriever({ k: 2 })
 
-        const result = await retriever.invoke(query?.toString());
+        const retrievedDocs = await retriever.invoke(query);
 
-        if (!result) {
+        console.log("The retrieved docs are", retrievedDocs);
 
-            errorResponse(req, res, 404, "There is no data to match with your query");
+
+        if (!retrievedDocs || retrievedDocs.length === 0) {
+            res.status(404).json({ message: "No data found for your query" });
             return;
-
         }
 
-        successResponse(req, res, 200, {
-            
-            role: "AI",
-            message: result,
+        const llm = new ChatGoogleGenerativeAI({
 
-        });
+            model: "gemini-2.0-flash",
+            streaming: true,
+            apiKey: process.env.GEMINI_API_KEY
 
-        return;
+        })
 
+        res.setHeader("Content-Type", "text/event-stream");
+        res.setHeader("Cache-Control", "no-cache");
+        res.setHeader("Connection", "keep-alive");
+
+        res.flushHeaders();
+
+        streamingStarted = true;
+
+        const prompt = ChatPromptTemplate.fromMessages([
+
+            [
+                "system",
+                "You are a helpful AI assistant used in a RAG system. Use the following context to answer the user:\n\n{context}"
+            ],
+            [
+                "human",
+                "{question}"
+            ]
+        ]);
+
+
+
+        const chain = RunnableSequence.from([
+            prompt,
+            llm,
+            new StringOutputParser(),
+
+        ])
+
+        await chain.invoke(
+            {
+                context: retrievedDocs.map(d => d.pageContent).join("\n"),
+                question: query
+            }
+
+            , {
+
+                callbacks: [
+
+                    {
+
+                        handleLLMNewToken(token, idx, runId, parentRunId, tags, fields) {
+
+                            res.write(`data: ${token}\n\n`)
+                        },
+                        handleLLMEnd(output, runId, parentRunId, tags, extraParams) {
+                            res.write("data: [DONE]\n\n");
+                            res.end();
+                        },
+
+                    }
+
+                ]
+
+            })
 
 
     } catch (error) {
-
         console.log(error);
-        errorResponse(req, res, 500, error ? JSON.stringify(error) : "Internal Server Error");
 
+        if (!streamingStarted) {
+            return errorResponse(
+                req,
+                res,
+                500,
+                error ? JSON.stringify(error) : "Internal Server Error"
+            );
+        } else {
+            // Stream-safe error
+            res.write(`data: [ERROR] ${error}\n\n`);
+            res.write("data: [DONE]\n\n");
+            res.end();
+        }
     }
+
 
 }
 
@@ -253,9 +326,9 @@ export const getSummaryOfUploadedFile = async (req: Request, res: Response): Pro
 
         const userId: string = req.user?.id as string;
 
-        if(!userId){
+        if (!userId) {
 
-            errorResponse(req,res,401,"Invalid User");
+            errorResponse(req, res, 401, "Invalid User");
             return;
 
         }
@@ -284,7 +357,7 @@ export const getSummaryOfUploadedFile = async (req: Request, res: Response): Pro
         }
 
         successResponse(req, res, 200, {
-            
+
             role: "AI",
             message: response
 
@@ -303,38 +376,38 @@ export const getSummaryOfUploadedFile = async (req: Request, res: Response): Pro
 }
 
 
-export const getYoutubeVideoScript = async(req: Request, res: Response): Promise<void> => {
+export const getYoutubeVideoScript = async (req: Request, res: Response): Promise<void> => {
 
     try {
-        
-        const {url}: {url: string} = req.body;
 
-        if(!url){
+        const { url }: { url: string } = req.body;
 
-            errorResponse(req,res,400,"Please Provide Video URL");
+        if (!url) {
+
+            errorResponse(req, res, 400, "Please Provide Video URL");
             return;
 
         }
 
-        const loader = YoutubeLoader.createFromUrl(url, {addVideoInfo: true});
+        const loader = YoutubeLoader.createFromUrl(url, { addVideoInfo: true });
 
         const docs = await loader.load();
 
-        if(!docs){
+        if (!docs) {
 
-            errorResponse(req,res,404,"There are no docs for this video");
+            errorResponse(req, res, 404, "There are no docs for this video");
             return;
 
         }
 
-        successResponse(req,res,200,docs);
+        successResponse(req, res, 200, docs);
 
     } catch (error) {
 
         console.log(error);
 
-        errorResponse(req,res,500,"Internal Server Error");
-        
+        errorResponse(req, res, 500, "Internal Server Error");
+
     }
 
 }
