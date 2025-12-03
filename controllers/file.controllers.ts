@@ -24,6 +24,8 @@ import { ChatPromptTemplate } from "@langchain/core/prompts";
 
 config();
 
+let counter = 0;
+
 
 
 
@@ -193,8 +195,9 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 export const contentRetrieverFromUploadedFile = async (req: Request, res: Response): Promise<void> => {
 
     let streamingStarted = false;
-
     try {
+
+        console.log("Inside contentReteiver function to reply user query , number of hits", ++counter);
 
         const { userQuery } = req.query;
 
@@ -226,7 +229,7 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
 
         const retrievedDocs = await retriever.invoke(query);
 
-        console.log("The retrieved docs are", retrievedDocs);
+        // console.log("The retrieved docs are", retrievedDocs);
 
 
         if (!retrievedDocs || retrievedDocs.length === 0) {
@@ -310,7 +313,7 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
                 error ? JSON.stringify(error) : "Internal Server Error"
             );
         } else {
-            // Stream-safe error
+
             res.write(`data: [ERROR] ${error}\n\n`);
             res.write("data: [DONE]\n\n");
             res.end();

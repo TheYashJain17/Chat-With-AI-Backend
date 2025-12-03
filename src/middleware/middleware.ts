@@ -36,9 +36,9 @@ export const authMiddleware = async(req: Request, res: Response, next: NextFunct
 
         }
 
-        console.log("The token i am getitng is ", token);
+        // console.log("The token i am getitng is ", token);
 
-        console.log("The jwt secret i am getting is ", process.env.JWT_SECRET_KEY!)
+        // console.log("The jwt secret i am getting is ", process.env.JWT_SECRET_KEY!)
 
         jwt?.verify(token, process.env.JWT_SECRET_KEY!, (err, decoded) => {
 
