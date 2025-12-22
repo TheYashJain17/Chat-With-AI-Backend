@@ -250,17 +250,19 @@ export const registerUser = async (req: Request, res: Response): Promise<void> =
                 emailAddress: emailAddress?.trim()?.toLowerCase(),
                 userName: userName,
                 password: hashedPassword,
-                uploadCount: 0,
-                uploadLimit: 5,
 
             },
             select: {
 
                 emailAddress: true,
                 userName: true,
-                uploadCount: true,
-                uploadLimit: true,
+                messageLimit: true,
+                messageCount: true,
+                uploadFileLimit: true,
+                uploadFileCount: true,
                 createdAt: true,
+
+
             }
 
         })
@@ -507,15 +509,18 @@ export const updateUserPlan = async (req: Request, res: Response): Promise<void>
 
         }
 
-        let userUploadLimit = user.uploadLimit;
+        let userUploadFileLimit = 2;
+        let userMessageLimit = 5;
 
         if (plan === UserPlan.PRO) {
 
-            userUploadLimit = 30
+            userUploadFileLimit = 20
+            userMessageLimit = 90
 
         } else if (plan === UserPlan.ENTERPRISE) {
 
-            userUploadLimit = 50
+            userUploadFileLimit = 50
+            userMessageLimit = 200
 
         }
 
@@ -529,7 +534,8 @@ export const updateUserPlan = async (req: Request, res: Response): Promise<void>
             data: {
 
                 plan,
-                uploadLimit: userUploadLimit,
+                uploadFileLimit: userUploadFileLimit,
+                messageLimit: userMessageLimit
 
             }
 
@@ -585,7 +591,7 @@ export const getUploadedDocumentId = async(req: Request, res: Response): Promise
 
 }
 
-export const _updateUploadCountAndFilePath = async(userId: string, filePath: string): Promise<number | void> => {
+export const _updateUploadFileCountAndFilePath = async(userId: string, filePath: string): Promise<number | void> => {
 
     try {
         
@@ -596,7 +602,8 @@ export const _updateUploadCountAndFilePath = async(userId: string, filePath: str
 
         }
 
-        const uploadedDoc = await prisma.uploadedDoc.create({
+        const [uploadedDoc] = await prisma.$transaction([
+        prisma.uploadedDoc.create({
 
             data: {
 
@@ -605,9 +612,9 @@ export const _updateUploadCountAndFilePath = async(userId: string, filePath: str
 
             }
 
-        });
+        }),
 
-        await prisma.user.update({
+        prisma.user.update({
 
             where: {
 
@@ -616,7 +623,7 @@ export const _updateUploadCountAndFilePath = async(userId: string, filePath: str
             },
             data: {
 
-                uploadCount: {
+                uploadFileCount: {
 
                     increment: 1
 
@@ -625,6 +632,8 @@ export const _updateUploadCountAndFilePath = async(userId: string, filePath: str
             }
 
         })
+    
+    ])
 
         if(!uploadedDoc){
 

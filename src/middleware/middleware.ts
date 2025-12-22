@@ -2,6 +2,7 @@ import { NextFunction, Request, Response } from "express";
 import jwt, { JwtPayload } from "jsonwebtoken";
 
 import errorResponse from "../utils/utilities/errorResponse";
+import { PrismaClient, User } from "../generated/prisma";
 
 declare global{
 
@@ -9,11 +10,13 @@ declare global{
 
         interface Request{
 
-            user?:{
+            // user?:{
 
-                id?: string | jwt.JwtPayload,
+            //     id?: string | jwt.JwtPayload,
 
-            } 
+            // } 
+
+            user?: User
 
         }
 
@@ -40,7 +43,7 @@ export const authMiddleware = async(req: Request, res: Response, next: NextFunct
 
         // console.log("The jwt secret i am getting is ", process.env.JWT_SECRET_KEY!)
 
-        jwt?.verify(token, process.env.JWT_SECRET_KEY!, (err, decoded) => {
+        jwt?.verify(token, process.env.JWT_SECRET_KEY!, async(err, decoded) => {
 
             if(err){
 
@@ -62,7 +65,18 @@ export const authMiddleware = async(req: Request, res: Response, next: NextFunct
 
             }
 
-            req.user = {id};
+            const prisma = new PrismaClient();
+
+            const user = await prisma.user.findUnique({where: {id}});
+
+            if(!user){
+
+                errorResponse(req,res,404,"Invalid User");
+                return;
+
+            }
+
+            req.user = user;
 
             next();
 
