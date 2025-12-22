@@ -212,7 +212,7 @@ export const contentRetrieverFromUploadedFile = async (req: Request, res: Respon
 
         }
 
-        const userId: string = req.user?.id as string;
+        const userId: string = req.user?.id?.toString() as string;
 
         if (!userId) {
 
@@ -327,7 +327,7 @@ export const getSummaryOfUploadedFile = async (req: Request, res: Response): Pro
 
     try {
 
-        const userId: string = req.user?.id as string;
+        const userId: string = req.user?.id?.toString() as string;
 
         if (!userId) {
 
