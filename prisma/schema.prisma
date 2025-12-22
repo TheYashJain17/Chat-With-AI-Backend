@@ -13,15 +13,15 @@ model User {
   emailAddress String   @unique
   userName     String   @unique
   role         UserRole @default(USER)
-  uploadFileCount  Int
-  messageCount Int
+  uploadFileCount  Int @default(0)
+  messageCount Int @default(0)
   password     String 
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   plan         UserPlan @default(FREE)
   // uploadLimit  Int
-  uploadFileLimit Int 
-  messageLimit Int
+  uploadFileLimit Int @default(2)
+  messageLimit Int @default(5)
   allChats Chat[]
   allUploadedDocs UploadedDoc[]
 

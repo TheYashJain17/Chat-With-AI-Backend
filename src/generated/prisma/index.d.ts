@@ -7350,14 +7350,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadFileCount: number
-    messageCount: number
+    uploadFileCount?: number
+    messageCount?: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadFileLimit: number
-    messageLimit: number
+    uploadFileLimit?: number
+    messageLimit?: number
     allChats?: ChatCreateNestedManyWithoutUserInput
     allUploadedDocs?: UploadedDocCreateNestedManyWithoutUserInput
   }
@@ -7367,14 +7367,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadFileCount: number
-    messageCount: number
+    uploadFileCount?: number
+    messageCount?: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadFileLimit: number
-    messageLimit: number
+    uploadFileLimit?: number
+    messageLimit?: number
     allChats?: ChatUncheckedCreateNestedManyWithoutUserInput
     allUploadedDocs?: UploadedDocUncheckedCreateNestedManyWithoutUserInput
   }
@@ -7417,14 +7417,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadFileCount: number
-    messageCount: number
+    uploadFileCount?: number
+    messageCount?: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadFileLimit: number
-    messageLimit: number
+    uploadFileLimit?: number
+    messageLimit?: number
   }
 
   export type UserUpdateManyMutationInput = {
@@ -8511,14 +8511,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadFileCount: number
-    messageCount: number
+    uploadFileCount?: number
+    messageCount?: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadFileLimit: number
-    messageLimit: number
+    uploadFileLimit?: number
+    messageLimit?: number
     allUploadedDocs?: UploadedDocCreateNestedManyWithoutUserInput
   }
 
@@ -8527,14 +8527,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadFileCount: number
-    messageCount: number
+    uploadFileCount?: number
+    messageCount?: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadFileLimit: number
-    messageLimit: number
+    uploadFileLimit?: number
+    messageLimit?: number
     allUploadedDocs?: UploadedDocUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -8633,14 +8633,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadFileCount: number
-    messageCount: number
+    uploadFileCount?: number
+    messageCount?: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadFileLimit: number
-    messageLimit: number
+    uploadFileLimit?: number
+    messageLimit?: number
     allChats?: ChatCreateNestedManyWithoutUserInput
   }
 
@@ -8649,14 +8649,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadFileCount: number
-    messageCount: number
+    uploadFileCount?: number
+    messageCount?: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadFileLimit: number
-    messageLimit: number
+    uploadFileLimit?: number
+    messageLimit?: number
     allChats?: ChatUncheckedCreateNestedManyWithoutUserInput
   }
 

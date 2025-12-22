@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "User" ALTER COLUMN "messageCount" SET DEFAULT 0,
+ALTER COLUMN "messageLimit" SET DEFAULT 5,
+ALTER COLUMN "uploadFileCount" SET DEFAULT 0,
+ALTER COLUMN "uploadFileLimit" SET DEFAULT 2;
