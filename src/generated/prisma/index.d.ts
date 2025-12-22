@@ -294,8 +294,8 @@ export namespace Prisma {
   export import Exact = $Public.Exact
 
   /**
-   * Prisma Client JS version: 6.16.3
-   * Query Engine version: bb420e667c1820a8c05a38023385f6cc7ef8e83a
+   * Prisma Client JS version: 6.19.1
+   * Query Engine version: c2990dca591cba766e3b7ef5d9e8a84796e47ab7
    */
   export type PrismaVersion = {
     client: string
@@ -308,6 +308,7 @@ export namespace Prisma {
    */
 
 
+  export import Bytes = runtime.Bytes
   export import JsonObject = runtime.JsonObject
   export import JsonArray = runtime.JsonArray
   export import JsonValue = runtime.JsonValue
@@ -1307,14 +1308,18 @@ export namespace Prisma {
 
   export type UserAvgAggregateOutputType = {
     id: number | null
-    uploadCount: number | null
-    uploadLimit: number | null
+    uploadFileCount: number | null
+    messageCount: number | null
+    uploadFileLimit: number | null
+    messageLimit: number | null
   }
 
   export type UserSumAggregateOutputType = {
     id: number | null
-    uploadCount: number | null
-    uploadLimit: number | null
+    uploadFileCount: number | null
+    messageCount: number | null
+    uploadFileLimit: number | null
+    messageLimit: number | null
   }
 
   export type UserMinAggregateOutputType = {
@@ -1322,12 +1327,14 @@ export namespace Prisma {
     emailAddress: string | null
     userName: string | null
     role: $Enums.UserRole | null
-    uploadCount: number | null
+    uploadFileCount: number | null
+    messageCount: number | null
     password: string | null
     createdAt: Date | null
     updatedAt: Date | null
     plan: $Enums.UserPlan | null
-    uploadLimit: number | null
+    uploadFileLimit: number | null
+    messageLimit: number | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -1335,12 +1342,14 @@ export namespace Prisma {
     emailAddress: string | null
     userName: string | null
     role: $Enums.UserRole | null
-    uploadCount: number | null
+    uploadFileCount: number | null
+    messageCount: number | null
     password: string | null
     createdAt: Date | null
     updatedAt: Date | null
     plan: $Enums.UserPlan | null
-    uploadLimit: number | null
+    uploadFileLimit: number | null
+    messageLimit: number | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -1348,26 +1357,32 @@ export namespace Prisma {
     emailAddress: number
     userName: number
     role: number
-    uploadCount: number
+    uploadFileCount: number
+    messageCount: number
     password: number
     createdAt: number
     updatedAt: number
     plan: number
-    uploadLimit: number
+    uploadFileLimit: number
+    messageLimit: number
     _all: number
   }
 
 
   export type UserAvgAggregateInputType = {
     id?: true
-    uploadCount?: true
-    uploadLimit?: true
+    uploadFileCount?: true
+    messageCount?: true
+    uploadFileLimit?: true
+    messageLimit?: true
   }
 
   export type UserSumAggregateInputType = {
     id?: true
-    uploadCount?: true
-    uploadLimit?: true
+    uploadFileCount?: true
+    messageCount?: true
+    uploadFileLimit?: true
+    messageLimit?: true
   }
 
   export type UserMinAggregateInputType = {
@@ -1375,12 +1390,14 @@ export namespace Prisma {
     emailAddress?: true
     userName?: true
     role?: true
-    uploadCount?: true
+    uploadFileCount?: true
+    messageCount?: true
     password?: true
     createdAt?: true
     updatedAt?: true
     plan?: true
-    uploadLimit?: true
+    uploadFileLimit?: true
+    messageLimit?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -1388,12 +1405,14 @@ export namespace Prisma {
     emailAddress?: true
     userName?: true
     role?: true
-    uploadCount?: true
+    uploadFileCount?: true
+    messageCount?: true
     password?: true
     createdAt?: true
     updatedAt?: true
     plan?: true
-    uploadLimit?: true
+    uploadFileLimit?: true
+    messageLimit?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -1401,12 +1420,14 @@ export namespace Prisma {
     emailAddress?: true
     userName?: true
     role?: true
-    uploadCount?: true
+    uploadFileCount?: true
+    messageCount?: true
     password?: true
     createdAt?: true
     updatedAt?: true
     plan?: true
-    uploadLimit?: true
+    uploadFileLimit?: true
+    messageLimit?: true
     _all?: true
   }
 
@@ -1501,12 +1522,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role: $Enums.UserRole
-    uploadCount: number
+    uploadFileCount: number
+    messageCount: number
     password: string
     createdAt: Date
     updatedAt: Date
     plan: $Enums.UserPlan
-    uploadLimit: number
+    uploadFileLimit: number
+    messageLimit: number
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -1533,12 +1556,14 @@ export namespace Prisma {
     emailAddress?: boolean
     userName?: boolean
     role?: boolean
-    uploadCount?: boolean
+    uploadFileCount?: boolean
+    messageCount?: boolean
     password?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     plan?: boolean
-    uploadLimit?: boolean
+    uploadFileLimit?: boolean
+    messageLimit?: boolean
     allChats?: boolean | User$allChatsArgs<ExtArgs>
     allUploadedDocs?: boolean | User$allUploadedDocsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1549,12 +1574,14 @@ export namespace Prisma {
     emailAddress?: boolean
     userName?: boolean
     role?: boolean
-    uploadCount?: boolean
+    uploadFileCount?: boolean
+    messageCount?: boolean
     password?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     plan?: boolean
-    uploadLimit?: boolean
+    uploadFileLimit?: boolean
+    messageLimit?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1562,12 +1589,14 @@ export namespace Prisma {
     emailAddress?: boolean
     userName?: boolean
     role?: boolean
-    uploadCount?: boolean
+    uploadFileCount?: boolean
+    messageCount?: boolean
     password?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     plan?: boolean
-    uploadLimit?: boolean
+    uploadFileLimit?: boolean
+    messageLimit?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -1575,15 +1604,17 @@ export namespace Prisma {
     emailAddress?: boolean
     userName?: boolean
     role?: boolean
-    uploadCount?: boolean
+    uploadFileCount?: boolean
+    messageCount?: boolean
     password?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     plan?: boolean
-    uploadLimit?: boolean
+    uploadFileLimit?: boolean
+    messageLimit?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emailAddress" | "userName" | "role" | "uploadCount" | "password" | "createdAt" | "updatedAt" | "plan" | "uploadLimit", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emailAddress" | "userName" | "role" | "uploadFileCount" | "messageCount" | "password" | "createdAt" | "updatedAt" | "plan" | "uploadFileLimit" | "messageLimit", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     allChats?: boolean | User$allChatsArgs<ExtArgs>
     allUploadedDocs?: boolean | User$allUploadedDocsArgs<ExtArgs>
@@ -1603,12 +1634,14 @@ export namespace Prisma {
       emailAddress: string
       userName: string
       role: $Enums.UserRole
-      uploadCount: number
+      uploadFileCount: number
+      messageCount: number
       password: string
       createdAt: Date
       updatedAt: Date
       plan: $Enums.UserPlan
-      uploadLimit: number
+      uploadFileLimit: number
+      messageLimit: number
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -2038,12 +2071,14 @@ export namespace Prisma {
     readonly emailAddress: FieldRef<"User", 'String'>
     readonly userName: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'UserRole'>
-    readonly uploadCount: FieldRef<"User", 'Int'>
+    readonly uploadFileCount: FieldRef<"User", 'Int'>
+    readonly messageCount: FieldRef<"User", 'Int'>
     readonly password: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
     readonly plan: FieldRef<"User", 'UserPlan'>
-    readonly uploadLimit: FieldRef<"User", 'Int'>
+    readonly uploadFileLimit: FieldRef<"User", 'Int'>
+    readonly messageLimit: FieldRef<"User", 'Int'>
   }
     
 
@@ -6802,12 +6837,14 @@ export namespace Prisma {
     emailAddress: 'emailAddress',
     userName: 'userName',
     role: 'role',
-    uploadCount: 'uploadCount',
+    uploadFileCount: 'uploadFileCount',
+    messageCount: 'messageCount',
     password: 'password',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     plan: 'plan',
-    uploadLimit: 'uploadLimit'
+    uploadFileLimit: 'uploadFileLimit',
+    messageLimit: 'messageLimit'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -6994,12 +7031,14 @@ export namespace Prisma {
     emailAddress?: StringFilter<"User"> | string
     userName?: StringFilter<"User"> | string
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
-    uploadCount?: IntFilter<"User"> | number
+    uploadFileCount?: IntFilter<"User"> | number
+    messageCount?: IntFilter<"User"> | number
     password?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     plan?: EnumUserPlanFilter<"User"> | $Enums.UserPlan
-    uploadLimit?: IntFilter<"User"> | number
+    uploadFileLimit?: IntFilter<"User"> | number
+    messageLimit?: IntFilter<"User"> | number
     allChats?: ChatListRelationFilter
     allUploadedDocs?: UploadedDocListRelationFilter
   }
@@ -7009,12 +7048,14 @@ export namespace Prisma {
     emailAddress?: SortOrder
     userName?: SortOrder
     role?: SortOrder
-    uploadCount?: SortOrder
+    uploadFileCount?: SortOrder
+    messageCount?: SortOrder
     password?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     plan?: SortOrder
-    uploadLimit?: SortOrder
+    uploadFileLimit?: SortOrder
+    messageLimit?: SortOrder
     allChats?: ChatOrderByRelationAggregateInput
     allUploadedDocs?: UploadedDocOrderByRelationAggregateInput
   }
@@ -7027,12 +7068,14 @@ export namespace Prisma {
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
-    uploadCount?: IntFilter<"User"> | number
+    uploadFileCount?: IntFilter<"User"> | number
+    messageCount?: IntFilter<"User"> | number
     password?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     plan?: EnumUserPlanFilter<"User"> | $Enums.UserPlan
-    uploadLimit?: IntFilter<"User"> | number
+    uploadFileLimit?: IntFilter<"User"> | number
+    messageLimit?: IntFilter<"User"> | number
     allChats?: ChatListRelationFilter
     allUploadedDocs?: UploadedDocListRelationFilter
   }, "id" | "emailAddress" | "userName">
@@ -7042,12 +7085,14 @@ export namespace Prisma {
     emailAddress?: SortOrder
     userName?: SortOrder
     role?: SortOrder
-    uploadCount?: SortOrder
+    uploadFileCount?: SortOrder
+    messageCount?: SortOrder
     password?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     plan?: SortOrder
-    uploadLimit?: SortOrder
+    uploadFileLimit?: SortOrder
+    messageLimit?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -7063,12 +7108,14 @@ export namespace Prisma {
     emailAddress?: StringWithAggregatesFilter<"User"> | string
     userName?: StringWithAggregatesFilter<"User"> | string
     role?: EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
-    uploadCount?: IntWithAggregatesFilter<"User"> | number
+    uploadFileCount?: IntWithAggregatesFilter<"User"> | number
+    messageCount?: IntWithAggregatesFilter<"User"> | number
     password?: StringWithAggregatesFilter<"User"> | string
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     plan?: EnumUserPlanWithAggregatesFilter<"User"> | $Enums.UserPlan
-    uploadLimit?: IntWithAggregatesFilter<"User"> | number
+    uploadFileLimit?: IntWithAggregatesFilter<"User"> | number
+    messageLimit?: IntWithAggregatesFilter<"User"> | number
   }
 
   export type OtpWhereInput = {
@@ -7303,12 +7350,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadCount: number
+    uploadFileCount: number
+    messageCount: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadLimit: number
+    uploadFileLimit: number
+    messageLimit: number
     allChats?: ChatCreateNestedManyWithoutUserInput
     allUploadedDocs?: UploadedDocCreateNestedManyWithoutUserInput
   }
@@ -7318,12 +7367,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadCount: number
+    uploadFileCount: number
+    messageCount: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadLimit: number
+    uploadFileLimit: number
+    messageLimit: number
     allChats?: ChatUncheckedCreateNestedManyWithoutUserInput
     allUploadedDocs?: UploadedDocUncheckedCreateNestedManyWithoutUserInput
   }
@@ -7332,12 +7383,14 @@ export namespace Prisma {
     emailAddress?: StringFieldUpdateOperationsInput | string
     userName?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-    uploadCount?: IntFieldUpdateOperationsInput | number
+    uploadFileCount?: IntFieldUpdateOperationsInput | number
+    messageCount?: IntFieldUpdateOperationsInput | number
     password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
-    uploadLimit?: IntFieldUpdateOperationsInput | number
+    uploadFileLimit?: IntFieldUpdateOperationsInput | number
+    messageLimit?: IntFieldUpdateOperationsInput | number
     allChats?: ChatUpdateManyWithoutUserNestedInput
     allUploadedDocs?: UploadedDocUpdateManyWithoutUserNestedInput
   }
@@ -7347,12 +7400,14 @@ export namespace Prisma {
     emailAddress?: StringFieldUpdateOperationsInput | string
     userName?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-    uploadCount?: IntFieldUpdateOperationsInput | number
+    uploadFileCount?: IntFieldUpdateOperationsInput | number
+    messageCount?: IntFieldUpdateOperationsInput | number
     password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
-    uploadLimit?: IntFieldUpdateOperationsInput | number
+    uploadFileLimit?: IntFieldUpdateOperationsInput | number
+    messageLimit?: IntFieldUpdateOperationsInput | number
     allChats?: ChatUncheckedUpdateManyWithoutUserNestedInput
     allUploadedDocs?: UploadedDocUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -7362,24 +7417,28 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadCount: number
+    uploadFileCount: number
+    messageCount: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadLimit: number
+    uploadFileLimit: number
+    messageLimit: number
   }
 
   export type UserUpdateManyMutationInput = {
     emailAddress?: StringFieldUpdateOperationsInput | string
     userName?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-    uploadCount?: IntFieldUpdateOperationsInput | number
+    uploadFileCount?: IntFieldUpdateOperationsInput | number
+    messageCount?: IntFieldUpdateOperationsInput | number
     password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
-    uploadLimit?: IntFieldUpdateOperationsInput | number
+    uploadFileLimit?: IntFieldUpdateOperationsInput | number
+    messageLimit?: IntFieldUpdateOperationsInput | number
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -7387,12 +7446,14 @@ export namespace Prisma {
     emailAddress?: StringFieldUpdateOperationsInput | string
     userName?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-    uploadCount?: IntFieldUpdateOperationsInput | number
+    uploadFileCount?: IntFieldUpdateOperationsInput | number
+    messageCount?: IntFieldUpdateOperationsInput | number
     password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
-    uploadLimit?: IntFieldUpdateOperationsInput | number
+    uploadFileLimit?: IntFieldUpdateOperationsInput | number
+    messageLimit?: IntFieldUpdateOperationsInput | number
   }
 
   export type OtpCreateInput = {
@@ -7688,18 +7749,22 @@ export namespace Prisma {
     emailAddress?: SortOrder
     userName?: SortOrder
     role?: SortOrder
-    uploadCount?: SortOrder
+    uploadFileCount?: SortOrder
+    messageCount?: SortOrder
     password?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     plan?: SortOrder
-    uploadLimit?: SortOrder
+    uploadFileLimit?: SortOrder
+    messageLimit?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
     id?: SortOrder
-    uploadCount?: SortOrder
-    uploadLimit?: SortOrder
+    uploadFileCount?: SortOrder
+    messageCount?: SortOrder
+    uploadFileLimit?: SortOrder
+    messageLimit?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -7707,12 +7772,14 @@ export namespace Prisma {
     emailAddress?: SortOrder
     userName?: SortOrder
     role?: SortOrder
-    uploadCount?: SortOrder
+    uploadFileCount?: SortOrder
+    messageCount?: SortOrder
     password?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     plan?: SortOrder
-    uploadLimit?: SortOrder
+    uploadFileLimit?: SortOrder
+    messageLimit?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -7720,18 +7787,22 @@ export namespace Prisma {
     emailAddress?: SortOrder
     userName?: SortOrder
     role?: SortOrder
-    uploadCount?: SortOrder
+    uploadFileCount?: SortOrder
+    messageCount?: SortOrder
     password?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     plan?: SortOrder
-    uploadLimit?: SortOrder
+    uploadFileLimit?: SortOrder
+    messageLimit?: SortOrder
   }
 
   export type UserSumOrderByAggregateInput = {
     id?: SortOrder
-    uploadCount?: SortOrder
-    uploadLimit?: SortOrder
+    uploadFileCount?: SortOrder
+    messageCount?: SortOrder
+    uploadFileLimit?: SortOrder
+    messageLimit?: SortOrder
   }
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -8440,12 +8511,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadCount: number
+    uploadFileCount: number
+    messageCount: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadLimit: number
+    uploadFileLimit: number
+    messageLimit: number
     allUploadedDocs?: UploadedDocCreateNestedManyWithoutUserInput
   }
 
@@ -8454,12 +8527,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadCount: number
+    uploadFileCount: number
+    messageCount: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadLimit: number
+    uploadFileLimit: number
+    messageLimit: number
     allUploadedDocs?: UploadedDocUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -8507,12 +8582,14 @@ export namespace Prisma {
     emailAddress?: StringFieldUpdateOperationsInput | string
     userName?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-    uploadCount?: IntFieldUpdateOperationsInput | number
+    uploadFileCount?: IntFieldUpdateOperationsInput | number
+    messageCount?: IntFieldUpdateOperationsInput | number
     password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
-    uploadLimit?: IntFieldUpdateOperationsInput | number
+    uploadFileLimit?: IntFieldUpdateOperationsInput | number
+    messageLimit?: IntFieldUpdateOperationsInput | number
     allUploadedDocs?: UploadedDocUpdateManyWithoutUserNestedInput
   }
 
@@ -8521,12 +8598,14 @@ export namespace Prisma {
     emailAddress?: StringFieldUpdateOperationsInput | string
     userName?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-    uploadCount?: IntFieldUpdateOperationsInput | number
+    uploadFileCount?: IntFieldUpdateOperationsInput | number
+    messageCount?: IntFieldUpdateOperationsInput | number
     password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
-    uploadLimit?: IntFieldUpdateOperationsInput | number
+    uploadFileLimit?: IntFieldUpdateOperationsInput | number
+    messageLimit?: IntFieldUpdateOperationsInput | number
     allUploadedDocs?: UploadedDocUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -8554,12 +8633,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadCount: number
+    uploadFileCount: number
+    messageCount: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadLimit: number
+    uploadFileLimit: number
+    messageLimit: number
     allChats?: ChatCreateNestedManyWithoutUserInput
   }
 
@@ -8568,12 +8649,14 @@ export namespace Prisma {
     emailAddress: string
     userName: string
     role?: $Enums.UserRole
-    uploadCount: number
+    uploadFileCount: number
+    messageCount: number
     password: string
     createdAt?: Date | string
     updatedAt?: Date | string
     plan?: $Enums.UserPlan
-    uploadLimit: number
+    uploadFileLimit: number
+    messageLimit: number
     allChats?: ChatUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -8623,12 +8706,14 @@ export namespace Prisma {
     emailAddress?: StringFieldUpdateOperationsInput | string
     userName?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-    uploadCount?: IntFieldUpdateOperationsInput | number
+    uploadFileCount?: IntFieldUpdateOperationsInput | number
+    messageCount?: IntFieldUpdateOperationsInput | number
     password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
-    uploadLimit?: IntFieldUpdateOperationsInput | number
+    uploadFileLimit?: IntFieldUpdateOperationsInput | number
+    messageLimit?: IntFieldUpdateOperationsInput | number
     allChats?: ChatUpdateManyWithoutUserNestedInput
   }
 
@@ -8637,12 +8722,14 @@ export namespace Prisma {
     emailAddress?: StringFieldUpdateOperationsInput | string
     userName?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-    uploadCount?: IntFieldUpdateOperationsInput | number
+    uploadFileCount?: IntFieldUpdateOperationsInput | number
+    messageCount?: IntFieldUpdateOperationsInput | number
     password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plan?: EnumUserPlanFieldUpdateOperationsInput | $Enums.UserPlan
-    uploadLimit?: IntFieldUpdateOperationsInput | number
+    uploadFileLimit?: IntFieldUpdateOperationsInput | number
+    messageLimit?: IntFieldUpdateOperationsInput | number
     allChats?: ChatUncheckedUpdateManyWithoutUserNestedInput
   }
 

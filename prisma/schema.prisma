@@ -5,7 +5,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url = env("DATABASE_URL")
 }
 
 model User {
@@ -13,12 +13,15 @@ model User {
   emailAddress String   @unique
   userName     String   @unique
   role         UserRole @default(USER)
-  uploadCount  Int
-  password     String
+  uploadFileCount  Int
+  messageCount Int
+  password     String 
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   plan         UserPlan @default(FREE)
-  uploadLimit  Int
+  // uploadLimit  Int
+  uploadFileLimit Int 
+  messageLimit Int
   allChats Chat[]
   allUploadedDocs UploadedDoc[]
 
