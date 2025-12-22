@@ -113,6 +113,13 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 
     try {
 
+        if(req?.user?.uploadFileCount! >= req.user?.uploadFileLimit!){
+
+            errorResponse(req,res,500,"You Have Already Reached Your Limit , Please Upgrade Your Plan");
+            return;
+
+        }
+
         const file = req.file;
 
         console.log("The file we are getting is", file)
@@ -193,6 +200,13 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 }
 
 export const contentRetrieverFromUploadedFile = async (req: Request, res: Response): Promise<void> => {
+
+    if(req.user?.messageCount! >= req.user?.messageLimit!){
+
+        errorResponse(req,res,500,"You have already reached your limit , please upgrade your plan");
+        return;
+
+    }
 
     let streamingStarted = false;
     try {

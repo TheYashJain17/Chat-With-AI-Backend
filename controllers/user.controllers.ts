@@ -654,6 +654,44 @@ export const _updateUploadFileCountAndFilePath = async(userId: string, filePath:
 
 }
 
+export const _updateMessageCount = async(userId: string): Promise<number> => {
+
+    try {
+        
+        if(!userId){
+
+            throw new Error("please provide user id");
+
+        }
+
+        const updatedUser = await prisma.user.update({
+
+            where: {id: +userId},
+            data:{
+
+                messageCount:{
+
+                    increment: 1
+
+                }
+
+            }
+
+        })
+
+        return updatedUser?.messageCount;
+
+
+    } catch (error) {
+
+        console.log(error);
+
+        throw error;
+        
+    }
+
+}
+
 
 export const _addDocumentIdInRespectOfEventId = async(userId: number , uploadedDocumentId: number , eventId: string): Promise<void> => {
 
