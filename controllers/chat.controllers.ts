@@ -110,7 +110,7 @@ export const addUserMessgesToDb = async (req: Request, res: Response): Promise<v
 
             if (req.user?.messageCount! >= req?.user?.messageLimit!) {
 
-                errorResponse(req, res, 500, "You have already reached your limit , please upgrade your plan");
+                errorResponse(req, res, 403, "You have already reached your limit , please upgrade your plan");
                 return
 
             }

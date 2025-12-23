@@ -115,7 +115,7 @@ export const handleUploadFile = async (req: Request, res: Response): Promise<voi
 
         if(req?.user?.uploadFileCount! >= req.user?.uploadFileLimit!){
 
-            errorResponse(req,res,500,"You Have Already Reached Your Limit , Please Upgrade Your Plan");
+            errorResponse(req,res,403,"You Have Already Reached Your Limit , Please Upgrade Your Plan");
             return;
 
         }
