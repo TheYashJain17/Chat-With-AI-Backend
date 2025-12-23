@@ -3,7 +3,7 @@ import getInngestClient from "../inngestClient/innngest.client";
 import fs from "fs";
 
 import { config } from "dotenv";
-import { _addDocumentIdInRespectOfEventId, _updateUploadCountAndFilePath } from "../../../../controllers/user.controllers";
+import { _addDocumentIdInRespectOfEventId, _updateUploadFileCountAndFilePath } from "../../../../controllers/user.controllers";
 
 config();
 
@@ -47,7 +47,7 @@ export const onFileUpload = getInngestClient?.createFunction(
 
             if(data){
 
-                const uploadedDocumentId = await _updateUploadCountAndFilePath(userId, data?.path);
+                const uploadedDocumentId = await _updateUploadFileCountAndFilePath(userId, data?.path);
 
                 if(!uploadedDocumentId){
 

@@ -24,6 +24,9 @@ declare global{
 
 }
 
+const prisma = new PrismaClient();
+
+
 export const authMiddleware = async(req: Request, res: Response, next: NextFunction): Promise<void> => {
 
     try {
@@ -64,8 +67,6 @@ export const authMiddleware = async(req: Request, res: Response, next: NextFunct
                 return;
 
             }
-
-            const prisma = new PrismaClient();
 
             const user = await prisma.user.findUnique({where: {id}});
 
